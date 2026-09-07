@@ -1,0 +1,1855 @@
+{
+  "document_name": "en_HSR-Overhead.pdf",
+  "total_pages": 1,
+  "statistics": {
+    "total_text_blocks": 100,
+    "total_pictures": 0,
+    "total_tables": 2
+  },
+  "annotated_pages": [
+    "extracted_content/annotated_pages/page_1_annotated.png"
+  ],
+  "tables": [
+    {
+      "id": 78,
+      "category": "TABLE",
+      "page_number": 1,
+      "bbox": [
+        469,
+        623,
+        575,
+        654
+      ],
+      "bbox_scaled": [
+        938,
+        1246,
+        1150,
+        1308
+      ],
+      "crop_image_path": "extracted_content/tables/table_p1_78.png",
+      "raw_text": "164.4 (*1)\n406.53\n364.32\n287.62\n142.4 (*1)\n194.0\n375\n275\n205"
+    },
+    {
+      "id": 87,
+      "category": "TABLE",
+      "page_number": 1,
+      "bbox": [
+        471,
+        697,
+        521,
+        718
+      ],
+      "bbox_scaled": [
+        942,
+        1394,
+        1042,
+        1436
+      ],
+      "crop_image_path": "extracted_content/tables/table_p1_87.png",
+      "raw_text": "687.5\n587.5\n152.3"
+    }
+  ],
+  "pictures": [],
+  "text_blocks": [
+    {
+      "id": 1,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        196,
+        237,
+        209,
+        247
+      ],
+      "bbox_scaled": [
+        392,
+        474,
+        418,
+        494
+      ],
+      "text": "A"
+    },
+    {
+      "id": 2,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        300,
+        68,
+        304,
+        80
+      ],
+      "bbox_scaled": [
+        600,
+        136,
+        608,
+        160
+      ],
+      "text": "E"
+    },
+    {
+      "id": 3,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        199,
+        188,
+        210,
+        200
+      ],
+      "bbox_scaled": [
+        398,
+        376,
+        420,
+        400
+      ],
+      "text": "C"
+    },
+    {
+      "id": 4,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        372,
+        160,
+        384,
+        177
+      ],
+      "bbox_scaled": [
+        744,
+        320,
+        768,
+        354
+      ],
+      "text": "282.6"
+    },
+    {
+      "id": 5,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        57,
+        161,
+        69,
+        172
+      ],
+      "bbox_scaled": [
+        114,
+        322,
+        138,
+        344
+      ],
+      "text": "136"
+    },
+    {
+      "id": 6,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        177,
+        94,
+        182,
+        106
+      ],
+      "bbox_scaled": [
+        354,
+        188,
+        364,
+        212
+      ],
+      "text": "D"
+    },
+    {
+      "id": 7,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        119,
+        111,
+        158,
+        123
+      ],
+      "bbox_scaled": [
+        238,
+        222,
+        316,
+        246
+      ],
+      "text": "180\n30"
+    },
+    {
+      "id": 8,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        244,
+        88,
+        261,
+        100
+      ],
+      "bbox_scaled": [
+        488,
+        176,
+        522,
+        200
+      ],
+      "text": "260°"
+    },
+    {
+      "id": 9,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        49,
+        161,
+        61,
+        172
+      ],
+      "bbox_scaled": [
+        98,
+        322,
+        122,
+        344
+      ],
+      "text": "160"
+    },
+    {
+      "id": 10,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        133,
+        162,
+        145,
+        170
+      ],
+      "bbox_scaled": [
+        266,
+        324,
+        290,
+        340
+      ],
+      "text": "50"
+    },
+    {
+      "id": 11,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        54,
+        481,
+        66,
+        488
+      ],
+      "bbox_scaled": [
+        108,
+        962,
+        132,
+        976
+      ],
+      "text": "L1"
+    },
+    {
+      "id": 12,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        241,
+        412,
+        357,
+        431
+      ],
+      "bbox_scaled": [
+        482,
+        824,
+        714,
+        862
+      ],
+      "text": "E\nE"
+    },
+    {
+      "id": 13,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        241,
+        362,
+        245,
+        373
+      ],
+      "bbox_scaled": [
+        482,
+        724,
+        490,
+        746
+      ],
+      "text": "B"
+    },
+    {
+      "id": 14,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        151,
+        433,
+        163,
+        444
+      ],
+      "bbox_scaled": [
+        302,
+        866,
+        326,
+        888
+      ],
+      "text": "325"
+    },
+    {
+      "id": 15,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        76,
+        484,
+        87,
+        500
+      ],
+      "bbox_scaled": [
+        152,
+        968,
+        174,
+        1000
+      ],
+      "text": "169.1"
+    },
+    {
+      "id": 16,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        163,
+        362,
+        174,
+        373
+      ],
+      "bbox_scaled": [
+        326,
+        724,
+        348,
+        746
+      ],
+      "text": "275"
+    },
+    {
+      "id": 17,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        76,
+        425,
+        87,
+        441
+      ],
+      "bbox_scaled": [
+        152,
+        850,
+        174,
+        882
+      ],
+      "text": "270.4"
+    },
+    {
+      "id": 18,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        183,
+        413,
+        195,
+        425
+      ],
+      "bbox_scaled": [
+        366,
+        826,
+        390,
+        850
+      ],
+      "text": "179"
+    },
+    {
+      "id": 19,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        86,
+        398,
+        98,
+        405
+      ],
+      "bbox_scaled": [
+        172,
+        796,
+        196,
+        810
+      ],
+      "text": "L2"
+    },
+    {
+      "id": 20,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        65,
+        463,
+        77,
+        554
+      ],
+      "bbox_scaled": [
+        130,
+        926,
+        154,
+        1108
+      ],
+      "text": "L3\nST"
+    },
+    {
+      "id": 21,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        90,
+        507,
+        98,
+        527
+      ],
+      "bbox_scaled": [
+        180,
+        1014,
+        196,
+        1054
+      ],
+      "text": "G"
+    },
+    {
+      "id": 22,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        119,
+        362,
+        372,
+        373
+      ],
+      "bbox_scaled": [
+        238,
+        724,
+        744,
+        746
+      ],
+      "text": "190\n68"
+    },
+    {
+      "id": 23,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        163,
+        532,
+        169,
+        551
+      ],
+      "bbox_scaled": [
+        326,
+        1064,
+        338,
+        1102
+      ],
+      "text": "F"
+    },
+    {
+      "id": 24,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        366,
+        450,
+        378,
+        461
+      ],
+      "bbox_scaled": [
+        732,
+        900,
+        756,
+        922
+      ],
+      "text": "449"
+    },
+    {
+      "id": 25,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        377,
+        455,
+        388,
+        466
+      ],
+      "bbox_scaled": [
+        754,
+        910,
+        776,
+        932
+      ],
+      "text": "488"
+    },
+    {
+      "id": 26,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        301,
+        362,
+        313,
+        373
+      ],
+      "bbox_scaled": [
+        602,
+        724,
+        626,
+        746
+      ],
+      "text": "205"
+    },
+    {
+      "id": 27,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        53,
+        308,
+        70,
+        319
+      ],
+      "bbox_scaled": [
+        106,
+        616,
+        140,
+        638
+      ],
+      "text": "275\n(\n)"
+    },
+    {
+      "id": 28,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        39,
+        272,
+        51,
+        279
+      ],
+      "bbox_scaled": [
+        78,
+        544,
+        102,
+        558
+      ],
+      "text": "42"
+    },
+    {
+      "id": 29,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        76,
+        297,
+        87,
+        309
+      ],
+      "bbox_scaled": [
+        152,
+        594,
+        174,
+        618
+      ],
+      "text": "133"
+    },
+    {
+      "id": 30,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        179,
+        627,
+        191,
+        639
+      ],
+      "bbox_scaled": [
+        358,
+        1254,
+        382,
+        1278
+      ],
+      "text": "225"
+    },
+    {
+      "id": 31,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        50,
+        735,
+        63,
+        747
+      ],
+      "bbox_scaled": [
+        100,
+        1470,
+        126,
+        1494
+      ],
+      "text": "160"
+    },
+    {
+      "id": 32,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        189,
+        819,
+        222,
+        831
+      ],
+      "bbox_scaled": [
+        378,
+        1638,
+        444,
+        1662
+      ],
+      "text": "124 ±0.05"
+    },
+    {
+      "id": 33,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        130,
+        638,
+        138,
+        651
+      ],
+      "bbox_scaled": [
+        260,
+        1276,
+        276,
+        1302
+      ],
+      "text": "80"
+    },
+    {
+      "id": 34,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        273,
+        815,
+        323,
+        832
+      ],
+      "bbox_scaled": [
+        546,
+        1630,
+        646,
+        1664
+      ],
+      "text": "2Xφ6H7\n+0.012\n 0\n(\n)"
+    },
+    {
+      "id": 35,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        39,
+        735,
+        51,
+        747
+      ],
+      "bbox_scaled": [
+        78,
+        1470,
+        102,
+        1494
+      ],
+      "text": "200"
+    },
+    {
+      "id": 36,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        343,
+        724,
+        355,
+        758
+      ],
+      "bbox_scaled": [
+        686,
+        1448,
+        710,
+        1516
+      ],
+      "text": "176 ±0.05"
+    },
+    {
+      "id": 37,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        121,
+        819,
+        133,
+        831
+      ],
+      "bbox_scaled": [
+        242,
+        1638,
+        266,
+        1662
+      ],
+      "text": "100"
+    },
+    {
+      "id": 38,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        514,
+        577,
+        554,
+        593
+      ],
+      "bbox_scaled": [
+        1028,
+        1154,
+        1108,
+        1186
+      ],
+      "text": "φ25h7\n 0\n-0.021\n(\n)"
+    },
+    {
+      "id": 39,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        485,
+        461,
+        500,
+        473
+      ],
+      "bbox_scaled": [
+        970,
+        922,
+        1000,
+        946
+      ],
+      "text": "φ46"
+    },
+    {
+      "id": 40,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        485,
+        569,
+        500,
+        581
+      ],
+      "bbox_scaled": [
+        970,
+        1138,
+        1000,
+        1162
+      ],
+      "text": "φ18"
+    },
+    {
+      "id": 41,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        437,
+        531,
+        449,
+        538
+      ],
+      "bbox_scaled": [
+        874,
+        1062,
+        898,
+        1076
+      ],
+      "text": "36"
+    },
+    {
+      "id": 42,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        449,
+        560,
+        467,
+        578
+      ],
+      "bbox_scaled": [
+        898,
+        1120,
+        934,
+        1156
+      ],
+      "text": "C0.5"
+    },
+    {
+      "id": 43,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        448,
+        531,
+        460,
+        554
+      ],
+      "bbox_scaled": [
+        896,
+        1062,
+        920,
+        1108
+      ],
+      "text": "13\n10"
+    },
+    {
+      "id": 44,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        487,
+        71,
+        501,
+        83
+      ],
+      "bbox_scaled": [
+        974,
+        142,
+        1002,
+        166
+      ],
+      "text": "φ48"
+    },
+    {
+      "id": 45,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        437,
+        376,
+        450,
+        389
+      ],
+      "bbox_scaled": [
+        874,
+        752,
+        900,
+        778
+      ],
+      "text": "60"
+    },
+    {
+      "id": 46,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        445,
+        262,
+        473,
+        291
+      ],
+      "bbox_scaled": [
+        890,
+        524,
+        946,
+        582
+      ],
+      "text": "28 ±0.02"
+    },
+    {
+      "id": 47,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        461,
+        381,
+        479,
+        397
+      ],
+      "bbox_scaled": [
+        922,
+        762,
+        958,
+        794
+      ],
+      "text": "45°"
+    },
+    {
+      "id": 48,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        506,
+        380,
+        523,
+        397
+      ],
+      "bbox_scaled": [
+        1012,
+        760,
+        1046,
+        794
+      ],
+      "text": "45°"
+    },
+    {
+      "id": 49,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        533,
+        376,
+        547,
+        390
+      ],
+      "bbox_scaled": [
+        1066,
+        752,
+        1094,
+        780
+      ],
+      "text": "60"
+    },
+    {
+      "id": 50,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        562,
+        337,
+        586,
+        349
+      ],
+      "bbox_scaled": [
+        1124,
+        674,
+        1172,
+        698
+      ],
+      "text": "4Xφ5.5"
+    },
+    {
+      "id": 51,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        485,
+        191,
+        500,
+        203
+      ],
+      "bbox_scaled": [
+        970,
+        382,
+        1000,
+        406
+      ],
+      "text": "φ70"
+    },
+    {
+      "id": 52,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        557,
+        126,
+        569,
+        133
+      ],
+      "bbox_scaled": [
+        1114,
+        252,
+        1138,
+        266
+      ],
+      "text": "36"
+    },
+    {
+      "id": 53,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        481,
+        180,
+        503,
+        192
+      ],
+      "bbox_scaled": [
+        962,
+        360,
+        1006,
+        384
+      ],
+      "text": "φ34h7"
+    },
+    {
+      "id": 54,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        557,
+        163,
+        569,
+        167
+      ],
+      "bbox_scaled": [
+        1114,
+        326,
+        1138,
+        334
+      ],
+      "text": "2"
+    },
+    {
+      "id": 55,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        546,
+        130,
+        558,
+        139
+      ],
+      "bbox_scaled": [
+        1092,
+        260,
+        1116,
+        278
+      ],
+      "text": "6.5"
+    },
+    {
+      "id": 56,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        535,
+        291,
+        572,
+        303
+      ],
+      "bbox_scaled": [
+        1070,
+        582,
+        1144,
+        606
+      ],
+      "text": "φ5H7\n+0.012\n 0(\n)"
+    },
+    {
+      "id": 57,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        520,
+        266,
+        548,
+        294
+      ],
+      "bbox_scaled": [
+        1040,
+        532,
+        1096,
+        588
+      ],
+      "text": "12 ±0.02"
+    },
+    {
+      "id": 58,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        32,
+        629,
+        79,
+        647
+      ],
+      "bbox_scaled": [
+        64,
+        1258,
+        158,
+        1294
+      ],
+      "text": "4-φ12 hole\nfor M10 screw"
+    },
+    {
+      "id": 59,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        5,
+        110,
+        103,
+        123
+      ],
+      "bbox_scaled": [
+        10,
+        220,
+        206,
+        246
+      ],
+      "text": "Existing screws for wiring 4XM3"
+    },
+    {
+      "id": 60,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        76,
+        119,
+        101,
+        131
+      ],
+      "bbox_scaled": [
+        152,
+        238,
+        202,
+        262
+      ],
+      "text": "Depth 6"
+    },
+    {
+      "id": 61,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        79,
+        46,
+        135,
+        60
+      ],
+      "bbox_scaled": [
+        158,
+        92,
+        270,
+        120
+      ],
+      "text": "Workable space"
+    },
+    {
+      "id": 62,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        346,
+        368,
+        396,
+        382
+      ],
+      "bbox_scaled": [
+        692,
+        736,
+        792,
+        764
+      ],
+      "text": "Cabling space"
+    },
+    {
+      "id": 63,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        246,
+        529,
+        302,
+        543
+      ],
+      "bbox_scaled": [
+        492,
+        1058,
+        604,
+        1086
+      ],
+      "text": "Workable space"
+    },
+    {
+      "id": 64,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        77,
+        239,
+        101,
+        251
+      ],
+      "bbox_scaled": [
+        154,
+        478,
+        202,
+        502
+      ],
+      "text": "Depth 7"
+    },
+    {
+      "id": 65,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        20,
+        231,
+        111,
+        243
+      ],
+      "bbox_scaled": [
+        40,
+        462,
+        222,
+        486
+      ],
+      "text": "Existing screws for wiring 2XM4"
+    },
+    {
+      "id": 66,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        40,
+        218,
+        87,
+        231
+      ],
+      "bbox_scaled": [
+        80,
+        436,
+        174,
+        462
+      ],
+      "text": "Viewed from F"
+    },
+    {
+      "id": 67,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        105,
+        608,
+        279,
+        624
+      ],
+      "bbox_scaled": [
+        210,
+        1216,
+        558,
+        1248
+      ],
+      "text": "Base mounting dimensions (Cross section E - E)"
+    },
+    {
+      "id": 68,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        424,
+        434,
+        570,
+        457
+      ],
+      "bbox_scaled": [
+        848,
+        868,
+        1140,
+        914
+      ],
+      "text": "Detailed drawing of hand mounting face\n(Viewed from G)"
+    },
+    {
+      "id": 69,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        444,
+        17,
+        567,
+        32
+      ],
+      "bbox_scaled": [
+        888,
+        34,
+        1134,
+        64
+      ],
+      "text": "Flange (option) mounting face"
+    },
+    {
+      "id": 70,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        433,
+        232,
+        560,
+        255
+      ],
+      "bbox_scaled": [
+        866,
+        464,
+        1120,
+        510
+      ],
+      "text": "0°\n-360°\n（Workable space）\n+360°\n（Workable space）"
+    },
+    {
+      "id": 71,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        375,
+        777,
+        581,
+        799
+      ],
+      "bbox_scaled": [
+        750,
+        1554,
+        1162,
+        1598
+      ],
+      "text": "Note2) If the length of the Z-axis is 290, 320,450,510 mm, the top end of the \n　　　Z-axis motion range reaches the higher position than the robot mount surface. \n 　　　Make sure that the Z-axis does not contact with other objects."
+    },
+    {
+      "id": 72,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        556,
+        803,
+        587,
+        812
+      ],
+      "bbox_scaled": [
+        1112,
+        1606,
+        1174,
+        1624
+      ],
+      "text": "Unit：mm"
+    },
+    {
+      "id": 73,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        9,
+        453,
+        39,
+        462
+      ],
+      "bbox_scaled": [
+        18,
+        906,
+        78,
+        924
+      ],
+      "text": "Bellows Type"
+    },
+    {
+      "id": 74,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        0,
+        589,
+        57,
+        598
+      ],
+      "bbox_scaled": [
+        0,
+        1178,
+        114,
+        1196
+      ],
+      "text": "Dust- & splash-proof Type"
+    },
+    {
+      "id": 75,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        398,
+        612,
+        567,
+        622
+      ],
+      "bbox_scaled": [
+        796,
+        1224,
+        1134,
+        1244
+      ],
+      "text": "B\nModel\nC\nD\nE\nA"
+    },
+    {
+      "id": 76,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        529,
+        624,
+        544,
+        644
+      ],
+      "bbox_scaled": [
+        1058,
+        1248,
+        1088,
+        1288
+      ],
+      "text": "300°\n287°"
+    },
+    {
+      "id": 77,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        529,
+        645,
+        544,
+        654
+      ],
+      "bbox_scaled": [
+        1058,
+        1290,
+        1088,
+        1308
+      ],
+      "text": "300°"
+    },
+    {
+      "id": 79,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        380,
+        644,
+        439,
+        654
+      ],
+      "bbox_scaled": [
+        760,
+        1288,
+        878,
+        1308
+      ],
+      "text": "HSSR065A1-S*"
+    },
+    {
+      "id": 80,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        380,
+        623,
+        460,
+        654
+      ],
+      "bbox_scaled": [
+        760,
+        1246,
+        920,
+        1308
+      ],
+      "text": "HSSR048A1-S*\nHSSR055A1-S*\n480\n550\n650"
+    },
+    {
+      "id": 81,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        393,
+        683,
+        550,
+        694
+      ],
+      "bbox_scaled": [
+        786,
+        1366,
+        1100,
+        1388
+      ],
+      "text": "ST(mm)\nType\nL1\nL2\nL3"
+    },
+    {
+      "id": 82,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        434,
+        697,
+        465,
+        706
+      ],
+      "bbox_scaled": [
+        868,
+        1394,
+        930,
+        1412
+      ],
+      "text": "*=10:100"
+    },
+    {
+      "id": 83,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        433,
+        718,
+        464,
+        727
+      ],
+      "bbox_scaled": [
+        866,
+        1436,
+        928,
+        1454
+      ],
+      "text": "*=32:320"
+    },
+    {
+      "id": 84,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        377,
+        740,
+        464,
+        766
+      ],
+      "bbox_scaled": [
+        754,
+        1480,
+        928,
+        1532
+      ],
+      "text": "*=17:170\n*=29:290\nBellows\nDust- & splash-proof\nH1 grease"
+    },
+    {
+      "id": 85,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        387,
+        708,
+        489,
+        728
+      ],
+      "bbox_scaled": [
+        774,
+        1416,
+        978,
+        1456
+      ],
+      "text": "*=20:200\nStandard\n807.5"
+    },
+    {
+      "id": 86,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        471,
+        740,
+        489,
+        759
+      ],
+      "bbox_scaled": [
+        942,
+        1480,
+        978,
+        1518
+      ],
+      "text": "687.5\n807.5"
+    },
+    {
+      "id": 88,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        536,
+        713,
+        553,
+        722
+      ],
+      "bbox_scaled": [
+        1072,
+        1426,
+        1106,
+        1444
+      ],
+      "text": "487.5"
+    },
+    {
+      "id": 89,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        535,
+        745,
+        553,
+        754
+      ],
+      "bbox_scaled": [
+        1070,
+        1490,
+        1106,
+        1508
+      ],
+      "text": "517.5"
+    },
+    {
+      "id": 90,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        535,
+        761,
+        553,
+        770
+      ],
+      "bbox_scaled": [
+        1070,
+        1522,
+        1106,
+        1540
+      ],
+      "text": "532.5"
+    },
+    {
+      "id": 91,
+      "category": "LIST",
+      "page_number": 1,
+      "bbox": [
+        498,
+        718,
+        529,
+        727
+      ],
+      "bbox_scaled": [
+        996,
+        1436,
+        1058,
+        1454
+      ],
+      "text": "-67.7 (*2)"
+    },
+    {
+      "id": 92,
+      "category": "LIST",
+      "page_number": 1,
+      "bbox": [
+        497,
+        750,
+        529,
+        759
+      ],
+      "bbox_scaled": [
+        994,
+        1500,
+        1058,
+        1518
+      ],
+      "text": "-74.6 (*2)"
+    },
+    {
+      "id": 93,
+      "category": "LIST",
+      "page_number": 1,
+      "bbox": [
+        506,
+        709,
+        520,
+        717
+      ],
+      "bbox_scaled": [
+        1012,
+        1418,
+        1040,
+        1434
+      ],
+      "text": "52.3"
+    },
+    {
+      "id": 94,
+      "category": "LIST",
+      "page_number": 1,
+      "bbox": [
+        506,
+        740,
+        520,
+        749
+      ],
+      "bbox_scaled": [
+        1012,
+        1480,
+        1040,
+        1498
+      ],
+      "text": "45.4"
+    },
+    {
+      "id": 95,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        376,
+        658,
+        526,
+        673
+      ],
+      "bbox_scaled": [
+        752,
+        1316,
+        1052,
+        1346
+      ],
+      "text": "Note1) Some changes to the model.\n           See below for the operating range after the change."
+    },
+    {
+      "id": 96,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        558,
+        682,
+        587,
+        696
+      ],
+      "bbox_scaled": [
+        1116,
+        1364,
+        1174,
+        1392
+      ],
+      "text": "UL-Listed\nmodels"
+    },
+    {
+      "id": 97,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        558,
+        705,
+        587,
+        719
+      ],
+      "bbox_scaled": [
+        1116,
+        1410,
+        1174,
+        1438
+      ],
+      "text": "UL-Listed\nmodels"
+    },
+    {
+      "id": 98,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        558,
+        743,
+        587,
+        757
+      ],
+      "bbox_scaled": [
+        1116,
+        1486,
+        1174,
+        1514
+      ],
+      "text": "UL-Listed\nmodels"
+    },
+    {
+      "id": 99,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        434,
+        730,
+        587,
+        739
+      ],
+      "bbox_scaled": [
+        868,
+        1460,
+        1174,
+        1478
+      ],
+      "text": "not prepared\n*=51:510\n-257.7 (*2)"
+    },
+    {
+      "id": 100,
+      "category": "LIST",
+      "page_number": 1,
+      "bbox": [
+        495,
+        761,
+        530,
+        770
+      ],
+      "bbox_scaled": [
+        990,
+        1522,
+        1060,
+        1540
+      ],
+      "text": "-249.6 (*2)"
+    },
+    {
+      "id": 101,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        471,
+        731,
+        489,
+        739
+      ],
+      "bbox_scaled": [
+        942,
+        1462,
+        978,
+        1478
+      ],
+      "text": "997.5"
+    },
+    {
+      "id": 102,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        433,
+        762,
+        587,
+        771
+      ],
+      "bbox_scaled": [
+        866,
+        1524,
+        1174,
+        1542
+      ],
+      "text": "982.5\nnot prepared\n*=45:450"
+    }
+  ]
+}

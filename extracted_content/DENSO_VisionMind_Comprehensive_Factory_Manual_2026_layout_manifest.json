@@ -1,0 +1,352 @@
+{
+  "document_name": "DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf",
+  "total_pages": 4,
+  "statistics": {
+    "total_text_blocks": 10,
+    "total_pictures": 1,
+    "total_tables": 7
+  },
+  "annotated_pages": [
+    "extracted_content/annotated_pages/page_1_annotated.png",
+    "extracted_content/annotated_pages/page_2_annotated.png",
+    "extracted_content/annotated_pages/page_3_annotated.png",
+    "extracted_content/annotated_pages/page_4_annotated.png"
+  ],
+  "tables": [
+    {
+      "id": 4,
+      "category": "TABLE",
+      "page_number": 1,
+      "bbox": [
+        30,
+        310,
+        565,
+        390
+      ],
+      "bbox_scaled": [
+        60,
+        620,
+        1130,
+        780
+      ],
+      "crop_image_path": "extracted_content/tables/table_p1_1.png",
+      "raw_text": "CANH BAO AN TOAN (SAFETY ALERT):\nKhi Nut Ngat Khan Cap Emergency Stop duoc kich hoac, toan bo r·-le K1 se ngat nguon Servo."
+    },
+    {
+      "id": 3,
+      "category": "TABLE",
+      "page_number": 1,
+      "bbox": [
+        30,
+        124,
+        532,
+        241
+      ],
+      "bbox_scaled": [
+        60,
+        248,
+        1064,
+        482
+      ],
+      "crop_image_path": "extracted_content/tables/table_p1_2.png",
+      "raw_text": "Tai lieu nay la Huong dan Ky thuat Tong hop (Comprehensive Technical Manual) cho Robot DENSO RC8.\n    He thong duoc trang bi bo dieu khien trung tam ECU 24V DC, cam bien nhiet do truc Axis 3 va cong\n    truyen thong RS485 toc do cao.\nCAC QUY TAC AN TOAN BAT BUOC:\n    - Khi phat hien ma loi E-404 (Motor Overheat) hoac E-500 (RS485 Timeout), lap tuc nhan nut Emergency Stop.\n    - Kiem tra dien ap cap truoc khi khoi dong lai: Dien ap dinh muc Supply Voltage = 24.0V DC.\n    - Sai so dien ap cho phat Tolerance trong khoang +/- 5% (22.8V - 25.2V DC)."
+    },
+    {
+      "id": 3,
+      "category": "TABLE",
+      "page_number": 2,
+      "bbox": [
+        50,
+        110,
+        250,
+        200
+      ],
+      "bbox_scaled": [
+        100,
+        220,
+        500,
+        400
+      ],
+      "crop_image_path": "extracted_content/tables/table_p2_1.png",
+      "raw_text": "[SCHEMATIC DIAGRAM 1]\nEmergency Stop Switch (S1)\nRelay K1 -> 24V DC Line"
+    },
+    {
+      "id": 5,
+      "category": "TABLE",
+      "page_number": 2,
+      "bbox": [
+        50,
+        230,
+        540,
+        360
+      ],
+      "bbox_scaled": [
+        100,
+        460,
+        1080,
+        720
+      ],
+      "crop_image_path": "extracted_content/tables/table_p2_2.png",
+      "raw_text": "[SENSOR SCHEMATIC DIAGRAM - AXIS 3]\nVi tri Cam bien Nhiet do TH1 duoc dat tai dau noi Servo Motor Axis 3.\nNhiet do toi da cho phep: 85 C. Khi vuot qua 85 C, he thong se phat Ma loi E-404."
+    },
+    {
+      "id": 3,
+      "category": "TABLE",
+      "page_number": 3,
+      "bbox": [
+        30,
+        110,
+        565,
+        289
+      ],
+      "bbox_scaled": [
+        60,
+        220,
+        1130,
+        578
+      ],
+      "crop_image_path": "extracted_content/tables/table_p3_1.png",
+      "raw_text": "STT\nTen Thông So (Parameter)\nGia Tri Dinh Muc\nGioi Han An Toan\nTrang Thai\n1\nSupply Voltage\n24.0V DC\n22.8V - 25.2V\nNORMAL\n2\nRated Current\n5.5 Amp\nMax 7.0A\nNORMAL\n3\nOperating Temp\n-10 C to +60 C\n-15 C to +75 C\nNORMAL\n4\nMotor Speed\n3000 RPM\nMax 3600 RPM\nNORMAL\n5\nVoltage Tolerance\n+/- 5%\nMax +/- 8%\nNORMAL\n6\nRS485 Baud Rate\n115200 bps\n9600-115200 bps\nACTIVE\n7\nThermal Limit E-404\n85.0 C\nMax 90.0 C\nPROTECTED"
+    },
+    {
+      "id": 3,
+      "category": "TABLE",
+      "page_number": 4,
+      "bbox": [
+        30,
+        100,
+        565,
+        240
+      ],
+      "bbox_scaled": [
+        60,
+        200,
+        1130,
+        480
+      ],
+      "crop_image_path": "extracted_content/tables/table_p4_1.png",
+      "raw_text": "[2026-09-01 08:30:11] WARN - Voltage drop detected on 24V Line Drop: Supply voltage fell to 21.8V DC.\n    [2026-09-01 09:12:45] ERROR - Code E-404: Motor Overheat Warning on Axis 3 Servo Motor. Temp: 87.5C.\n    [2026-09-01 09:13:00] ACTION - Emergency Stop triggered automatically by Safety Relay K1.\n    [2026-09-01 09:25:30] ERROR - Code E-500: RS485 communication timeout error between Mainboard & Pendant.\n    [2026-09-01 10:05:12] WARN - Payload Exceeded: Manipulator arm overload warning during pick-and-place.\n    [2026-09-01 10:30:00] RESOLVED - Reset Emergency state recovery completed. System restored."
+    },
+    {
+      "id": 5,
+      "category": "TABLE",
+      "page_number": 4,
+      "bbox": [
+        30,
+        304,
+        318,
+        401
+      ],
+      "bbox_scaled": [
+        60,
+        608,
+        636,
+        802
+      ],
+      "crop_image_path": "extracted_content/tables/table_p4_2.png",
+      "raw_text": "1. Khi xuat hien loi E-404 Motor Overheat:\n       - T?t ngu?n, ch? mô t? Axis 3 ngu?i d??i 50 C.\n       - Ki?m tra qu?t t?n nhi?t va c?m bi?n nhi?t ?? TH1 t?i Pinout J3.\n2. Khi xuat hien loi E-500 RS485 Timeout:\n       - Ki?m tra dây truy?n thông Pin 3-4 tren ECU Controller.\n       - ??m b?o ?i?n tr? tr? kháng ??t 120 Ohm."
+    }
+  ],
+  "pictures": [
+    {
+      "id": 4,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        300,
+        110,
+        540,
+        200
+      ],
+      "bbox_scaled": [
+        600,
+        220,
+        1080,
+        400
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_1.png"
+    }
+  ],
+  "text_blocks": [
+    {
+      "id": 1,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        30,
+        18,
+        487,
+        43
+      ],
+      "bbox_scaled": [
+        60,
+        36,
+        974,
+        86
+      ],
+      "text": "DENSO FACTORY AUTOMATION 2026\nSOP MANUAL v4.2"
+    },
+    {
+      "id": 2,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        30,
+        74,
+        408,
+        94
+      ],
+      "bbox_scaled": [
+        60,
+        148,
+        816,
+        188
+      ],
+      "text": "1. TONG QUAN HE THONG ROBOT & AN TOAN NHA MAY"
+    },
+    {
+      "id": 1,
+      "category": "TITLE",
+      "page_number": 2,
+      "bbox": [
+        30,
+        16,
+        373,
+        36
+      ],
+      "bbox_scaled": [
+        60,
+        32,
+        746,
+        72
+      ],
+      "text": "2. SO DO MACH DIEN & CAP NOI WIRING DIAGRAM"
+    },
+    {
+      "id": 2,
+      "category": "TITLE",
+      "page_number": 2,
+      "bbox": [
+        30,
+        68,
+        418,
+        83
+      ],
+      "bbox_scaled": [
+        60,
+        136,
+        836,
+        166
+      ],
+      "text": "SO DO MACH NGAT KHAN CAP EMERGENCY STOP & CHAN WIRING ECU:"
+    },
+    {
+      "id": 1,
+      "category": "TITLE",
+      "page_number": 3,
+      "bbox": [
+        30,
+        16,
+        436,
+        36
+      ],
+      "bbox_scaled": [
+        60,
+        32,
+        872,
+        72
+      ],
+      "text": "3. BANG THONG SO KY THUAT CONTROLLER (SPEC TABLE)"
+    },
+    {
+      "id": 2,
+      "category": "TITLE",
+      "page_number": 3,
+      "bbox": [
+        30,
+        68,
+        350,
+        83
+      ],
+      "bbox_scaled": [
+        60,
+        136,
+        700,
+        166
+      ],
+      "text": "BANG MATRIX GIATI THONG SO DINH MUC THIET BI DENSO:"
+    },
+    {
+      "id": 1,
+      "category": "TITLE",
+      "page_number": 4,
+      "bbox": [
+        30,
+        16,
+        420,
+        36
+      ],
+      "bbox_scaled": [
+        60,
+        32,
+        840,
+        72
+      ],
+      "text": "4. NHAT KY MA LOI & QUY TRINH KHOP LOI (LOGS & SOP)"
+    },
+    {
+      "id": 2,
+      "category": "TITLE",
+      "page_number": 4,
+      "bbox": [
+        30,
+        68,
+        322,
+        83
+      ],
+      "bbox_scaled": [
+        60,
+        136,
+        644,
+        166
+      ],
+      "text": "NHAT KY LOI HE THONG FACTORY ERROR LOGS 2026:"
+    },
+    {
+      "id": 4,
+      "category": "TITLE",
+      "page_number": 4,
+      "bbox": [
+        30,
+        258,
+        346,
+        273
+      ],
+      "bbox_scaled": [
+        60,
+        516,
+        692,
+        546
+      ],
+      "text": "QUY TRINH KHAC PHUC SU CO (TROUBLESHOOTING SOP):"
+    },
+    {
+      "id": 6,
+      "category": "LIST",
+      "page_number": 4,
+      "bbox": [
+        30,
+        416,
+        463,
+        443
+      ],
+      "bbox_scaled": [
+        60,
+        832,
+        926,
+        886
+      ],
+      "text": "3. Khi ng?t kh?n c?p Emergency Stop:\n       - Xoay núm reset ng?t kh?n c?p theo chi?u kim ??ng h? ?? khôi ph?c tr?ng thái Reset Emergency."
+    }
+  ]
+}

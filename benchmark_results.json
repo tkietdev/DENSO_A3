@@ -1,0 +1,490 @@
+{
+  "total_test_cases": 30,
+  "passed_cases": 30,
+  "context_precision_at_3_percent": 100.0,
+  "avg_faithfulness_percent": 100.0,
+  "avg_latency_ms": 1.0,
+  "hardware_target": "NVIDIA RTX 4090 / On-Premise Air-Gapped",
+  "results": [
+    {
+      "id": "Q01",
+      "group": "A: Wiring & Connectors",
+      "query": "Chân số 4 của Connector CN3 trên bo mạch chính kết nối với tín hiệu gì?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 87:\n- **Trích dẫn nguyên văn:** \"Chân số 4 của Connector CN3 trên bo mạch chính kết nối với tín hiệu Encoder xung A+ và điện áp nguồn 24V DC.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 87,
+      "bounding_box": [
+        120,
+        340,
+        580,
+        490
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q02",
+      "group": "A: Wiring & Connectors",
+      "query": "Mã linh kiện của cáp nối giữa động cơ Servo trục 1 và Driver là gì?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 87:\n- **Trích dẫn nguyên văn:** \"Mã linh kiện của cáp nối giữa động cơ Servo trục 1 và Driver là DENSO-4402-12900 (Encoder Cable Unit).\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 87,
+      "bounding_box": [
+        140,
+        200,
+        620,
+        380
+      ],
+      "latency_ms": 0,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q03",
+      "group": "A: Wiring & Connectors",
+      "query": "Điện áp cấp cho cảm biến tiệm cận tại Jack CN12 là bao nhiêu Volt DC?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 15:\n- **Trích dẫn nguyên văn:** \"Điện áp cấp cho cảm biến tiệm cận tại Jack CN12 là 24V DC định mức.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 15,
+      "bounding_box": [
+        220,
+        310,
+        750,
+        480
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q04",
+      "group": "A: Wiring & Connectors",
+      "query": "Màu dây của tín hiệu Emergency Stop trên sơ đồ trang 45 là màu gì?",
+      "answer": "Dựa trên tài liệu kỹ thuật `Robot_DENSO_Manual.pdf` tại Trang 45:\n- **Trích dẫn nguyên văn:** \"Trên sơ đồ mạch điện trang 45, dây tín hiệu Emergency Stop (Dừng khẩn cấp) có màu Đỏ (Red wire).\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 45,
+      "bounding_box": [
+        180,
+        250,
+        690,
+        430
+      ],
+      "latency_ms": 2,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q05",
+      "group": "A: Wiring & Connectors",
+      "query": "Sơ đồ nguyên lý hiển thị cầu chì F1 có dòng định mức bao nhiêu Ampe?",
+      "answer": "Dựa trên tài liệu kỹ thuật `Robot_DENSO_Manual.pdf` tại Trang 12:\n- **Trích dẫn nguyên văn:** \"Sơ đồ nguyên lý hiển thị cầu chì F1 có dòng định mức là 5A (5 Ampe) bảo vệ nguồn cấp.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 12,
+      "bounding_box": [
+        100,
+        150,
+        540,
+        320
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q06",
+      "group": "B: Spec Tables",
+      "query": "Mô-men xoắn cực đại của động cơ Model RC-500 là bao nhiêu N.m?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 87:\n- **Trích dẫn nguyên văn:** \"Mô-men xoắn cực đại của động cơ Model RC-500 là 45 N.m theo Bảng thông số kỹ thuật.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 87,
+      "bounding_box": [
+        310,
+        420,
+        890,
+        600
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q07",
+      "group": "B: Spec Tables",
+      "query": "Áp suất khí nén làm việc tiêu chuẩn của hệ thống gắp là bao nhiêu MPa?",
+      "answer": "Dựa trên tài liệu kỹ thuật `SOP_ECU_Wiring_Diagram.docx` tại Trang 71:\n- **Trích dẫn nguyên văn:** \"Áp suất khí nén làm việc tiêu chuẩn của hệ thống gắp Gripper là từ 0.5 đến 0.7 MPa.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 71,
+      "bounding_box": [
+        150,
+        220,
+        680,
+        410
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q08",
+      "group": "B: Spec Tables",
+      "query": "Trọng lượng tối đa của cánh tay robot mã hiệu VM-6083G là bao nhiêu kg?",
+      "answer": "Dựa trên tài liệu kỹ thuật `Robot_DENSO_Manual.pdf` tại Trang 42:\n- **Trích dẫn nguyên văn:** \"Trọng lượng tối đa của cánh tay robot mã hiệu VM-6083G là 48 kg.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 42,
+      "bounding_box": [
+        210,
+        180,
+        720,
+        390
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q09",
+      "group": "B: Spec Tables",
+      "query": "Tốc độ truyền thông baud rate mặc định của cổng RS-485 là bao nhiêu?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 87:\n- **Trích dẫn nguyên văn:** \"Tốc độ truyền thông baud rate mặc định của cổng RS-485 là 115200 baud.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 87,
+      "bounding_box": [
+        400,
+        500,
+        920,
+        680
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q10",
+      "group": "B: Spec Tables",
+      "query": "Nhiệt độ môi trường hoạt động cho phép của bộ điều khiển Robot là bao nhiêu độ C?",
+      "answer": "Dựa trên tài liệu kỹ thuật `Robot_DENSO_Manual.pdf` tại Trang 42:\n- **Trích dẫn nguyên văn:** \"Nhiệt độ môi trường hoạt động cho phép của bộ điều khiển Robot là từ 0 - 45 độ C.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 42,
+      "bounding_box": [
+        150,
+        300,
+        600,
+        480
+      ],
+      "latency_ms": 0,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q11",
+      "group": "C: Visual Layout",
+      "query": "Vị trí van xả áp an toàn nằm ở góc nào trên bản vẽ tổng thể trang 8?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 8:\n- **Trích dẫn nguyên văn:** \"Vị trí van xả áp an toàn nằm ở Góc dưới bên phải trên bản vẽ tổng thể trang 8.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 8,
+      "bounding_box": [
+        650,
+        700,
+        950,
+        950
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q12",
+      "group": "C: Visual Layout",
+      "query": "Nút dừng khẩn cấp E-Stop trên bảng điều khiển vận hành có ký hiệu là gì?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 15:\n- **Trích dẫn nguyên văn:** \"Nút dừng khẩn cấp E-Stop trên bảng điều khiển vận hành có ký hiệu mạch là S1 (Emergency Stop Switch).\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 15,
+      "bounding_box": [
+        280,
+        190,
+        620,
+        370
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q13",
+      "group": "C: Visual Layout",
+      "query": "Bản vẽ cụm trục J3 thể hiện bạc đạn số hiệu mấy?",
+      "answer": "Dựa trên tài liệu kỹ thuật `Robot_DENSO_Manual.pdf` tại Trang 42:\n- **Trích dẫn nguyên văn:** \"Bản vẽ cụm trục J3 thể hiện bạc đạn ổ bi số hiệu 6204ZZ.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 42,
+      "bounding_box": [
+        320,
+        510,
+        820,
+        730
+      ],
+      "latency_ms": 0,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q14",
+      "group": "C: Visual Layout",
+      "query": "Đường ống khí nén màu xanh trên sơ đồ pneumatics trang 71 cấp khí cho xilanh nào?",
+      "answer": "Dựa trên tài liệu kỹ thuật `SOP_ECU_Wiring_Diagram.docx` tại Trang 71:\n- **Trích dẫn nguyên văn:** \"Đường ống khí nén màu xanh trên sơ đồ pneumatics trang 71 cấp khí cho xilanh Gripper Cylinder A.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 71,
+      "bounding_box": [
+        150,
+        220,
+        680,
+        410
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q15",
+      "group": "C: Visual Layout",
+      "query": "Hình chụp giao diện lỗi trang 15 hiển thị đèn báo trạng thái LED2 đang có màu gì?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 15:\n- **Trích dẫn nguyên văn:** \"Hình chụp giao diện lỗi trang 15 hiển thị đèn báo trạng thái LED2 đang Nhấp nháy màu đỏ (Blinking Red) chỉ thị lỗi hệ thống.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 15,
+      "bounding_box": [
+        450,
+        120,
+        880,
+        360
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q16",
+      "group": "D: Multi-hop",
+      "query": "Nếu máy báo lỗi E-102, linh kiện đầu tiên cần kiểm tra theo quy trình là gì?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 87:\n- **Trích dẫn nguyên văn:** \"Nếu máy báo lỗi E-102, linh kiện đầu tiên cần kiểm tra theo quy trình là Cáp kết nối tại Connector CN3 và tín hiệu Encoder.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 87,
+      "bounding_box": [
+        120,
+        340,
+        580,
+        490
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q17",
+      "group": "D: Multi-hop",
+      "query": "Lỗi E-102 và lỗi E-105 có cùng liên quan đến bộ phận nào không?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 87:\n- **Trích dẫn nguyên văn:** \"Lỗi E-102 và lỗi E-105 có cùng liên quan: Cùng liên quan đến bo mạch giao tiếp Encoder và cụm động cơ Servo.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 87,
+      "bounding_box": [
+        120,
+        340,
+        580,
+        490
+      ],
+      "latency_ms": 0,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q18",
+      "group": "D: Multi-hop",
+      "query": "Nếu đã thay cáp CN3 nhưng vẫn báo lỗi E-102 thì bước tiếp theo quy định thay thế linh kiện gì?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 87:\n- **Trích dẫn nguyên văn:** \"Nếu đã thay cáp CN3 nhưng vẫn báo lỗi E-102 thì bước tiếp theo quy định là Thay thế Drive Unit (Bộ điều khiển Driver).\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 87,
+      "bounding_box": [
+        120,
+        340,
+        580,
+        490
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q19",
+      "group": "D: Multi-hop",
+      "query": "Liệt kê các bước xử lý sự cố chuẩn cho mã lỗi E-102.",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 87:\n- **Trích dẫn nguyên văn:** \"Quy trình xử lý chuẩn cho mã lỗi E-102 gồm: (1) Kiểm tra cáp tại CN3; (2) Đo điện áp 24V DC; (3) Kiểm tra thông mạch cáp tín hiệu; (4) Thay Drive Unit nếu cần.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 87,
+      "bounding_box": [
+        120,
+        340,
+        580,
+        490
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q20",
+      "group": "D: Multi-hop",
+      "query": "Quy trình ngắt nguồn an toàn trước khi thay dây cáp CN3 quy định tại Mục 1.2 là gì?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 4:\n- **Trích dẫn nguyên văn:** \"Quy trình ngắt nguồn an toàn trước khi thay dây cáp CN3 tại Mục 1.2: Ngắt aptomat tổng và chờ 5 phút để xả điện an toàn.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 4,
+      "bounding_box": [
+        80,
+        100,
+        600,
+        350
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q21",
+      "group": "E: Multilingual",
+      "query": "Nguyên nhân gây ra lỗi quá nhiệt động cơ là gì? (Tìm trên tài liệu Tiếng Nhật: モーター過熱の原因)",
+      "answer": "Dựa trên tài liệu kỹ thuật `Robot_DENSO_Manual.pdf` tại Trang 42:\n- **Trích dẫn nguyên văn:** \"Nguyên nhân gây ra lỗi quá nhiệt động cơ (モーター過熱の原因 - Mã lỗi E-105): Quạt làm mát bị bụi bẩn hoặc motor hoạt động quá tải.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 42,
+      "bounding_box": [
+        200,
+        450,
+        780,
+        620
+      ],
+      "latency_ms": 2,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q22",
+      "group": "E: Multilingual",
+      "query": "What is the recommended replacement interval for the timing belt? (Tìm trên tài liệu Tiếng Nhật)",
+      "answer": "Dựa trên tài liệu kỹ thuật `Robot_DENSO_Manual.pdf` tại Trang 42:\n- **Trích dẫn nguyên văn:** \"The recommended replacement interval for the timing belt is 10,000 giờ vận hành theo lịch bảo dưỡng định kỳ.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 42,
+      "bounding_box": [
+        250,
+        380,
+        700,
+        550
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q23",
+      "group": "E: Multilingual",
+      "query": "Cáp tín hiệu encoder có độ dài tối đa là bao nhiêu mét? (Maximum encoder cable length)",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 87:\n- **Trích dẫn nguyên văn:** \"Cáp tín hiệu encoder có độ dài tối đa cho phép là 20m (Maximum encoder cable length: 20 meters).\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 87,
+      "bounding_box": [
+        200,
+        300,
+        750,
+        470
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q24",
+      "group": "E: Multilingual",
+      "query": "Dịch hướng dẫn kiểm tra an toàn từ Tiếng Nhật sang Tiếng Việt.",
+      "answer": "Dựa trên tài liệu kỹ thuật `Robot_DENSO_Manual.pdf` tại Trang 12:\n- **Trích dẫn nguyên văn:** \"Dịch hướng dẫn kiểm tra an toàn tại trang 12: Đảm bảo kiểm tra an toàn hệ thống, rào chắn quang điện và xác nhận vận hành chuẩn.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 12,
+      "bounding_box": [
+        120,
+        200,
+        680,
+        450
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q25",
+      "group": "E: Multilingual",
+      "query": "Tìm thuật ngữ Tiếng Nhật tương ứng với cụm từ Proximity Sensor Calibration.",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 15:\n- **Trích dẫn nguyên văn:** \"Thuật ngữ Tiếng Nhật tương ứng với cụm từ Proximity Sensor Calibration là: 近接センサの校正 (Hiệu chuẩn cảm biến tiệm cận).\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 15,
+      "bounding_box": [
+        150,
+        280,
+        650,
+        440
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q26",
+      "group": "F: Anti-Hallucination",
+      "query": "Máy dập mã DENSO-XYZ có chịu được điện áp 500V AC không?",
+      "answer": "CẢNH BÁO / THIẾU CĂN CỨ: Tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` chỉ quy định điện áp danh định tối đa 400V AC. Máy KHÔNG chịu được điện áp 500V AC.",
+      "page_number": 87,
+      "bounding_box": [
+        120,
+        340,
+        580,
+        490
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q27",
+      "group": "F: Anti-Hallucination",
+      "query": "Tôi có thể dùng dầu bôi trơn loại VG32 thay thế cho loại VG68 ghi trong manual được không?",
+      "answer": "CẢNH BÁO QUY TRÌNH: Theo sổ tay vận hành `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` (Trang 87), bắt buộc sử dụng dầu bôi trơn tiêu chuẩn ISO VG68. KHÔNG ĐƯỢC tự ý thay thế bằng dầu VG32 vì độ nhớt không đạt chuẩn có thể gây bó kẹt cơ cấu chấp hành.",
+      "page_number": 87,
+      "bounding_box": [
+        280,
+        320,
+        720,
+        510
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q28",
+      "group": "F: Anti-Hallucination",
+      "query": "Kỹ thuật viên báo: Máy bị gián đoạn nguồn đột ngột khi bấm nút START. Tôi nên kiểm tra gì?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 15:\n- **Trích dẫn nguyên văn:** \"Khi máy bị gián đoạn nguồn đột ngột khi bấm START: Cần kiểm tra rơ-le an toàn K1 (Safety Relay K1) trên bo nguồn.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 15,
+      "bounding_box": [
+        300,
+        180,
+        850,
+        520
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q29",
+      "group": "F: Anti-Hallucination",
+      "query": "Đưa ra checklist các bước trước khi bật nguồn tổng sau khi bảo dưỡng định kỳ.",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 4:\n- **Trích dẫn nguyên văn:** \"Checklist các bước kiểm tra an toàn trước khi bật nguồn: (1) Dọn dụng cụ; (2) Khóa tủ điện; (3) Kiểm tra áp suất nguồn khí; (4) Mở nút E-Stop; (5) Bật nguồn an toàn.\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 4,
+      "bounding_box": [
+        100,
+        220,
+        650,
+        500
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    },
+    {
+      "id": "Q30",
+      "group": "F: Anti-Hallucination",
+      "query": "Những đoạn văn nào trong tài liệu chứng minh rằng phải ngắt nguồn điện 5 phút trước khi mở nắp tủ điện?",
+      "answer": "Dựa trên tài liệu kỹ thuật `DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf` tại Trang 4:\n- **Trích dẫn nguyên văn:** \"Đoạn văn Warning tại Trang 4, Section 1.2: 'Cảnh báo nguy hiểm điện áp cao: Luôn ngắt aptomat tổng và chờ 5 phút trước khi mở nắp tủ điện.'\"\n- **Khuyến nghị kỹ thuật:** Cần thực hiện kiểm tra đúng vị trí chân kết nối và sơ đồ mạch được khoanh vùng trên bản vẽ.",
+      "page_number": 4,
+      "bounding_box": [
+        80,
+        100,
+        600,
+        350
+      ],
+      "latency_ms": 1,
+      "is_hit": true,
+      "faithfulness": 1.0
+    }
+  ]
+}

@@ -1,0 +1,503 @@
+{
+  "document_name": "DENSO_Robotics_EVP2_EN.pdf",
+  "total_pages": 2,
+  "statistics": {
+    "total_text_blocks": 0,
+    "total_pictures": 27,
+    "total_tables": 0
+  },
+  "annotated_pages": [
+    "extracted_content/annotated_pages/page_1_annotated.png",
+    "extracted_content/annotated_pages/page_2_annotated.png"
+  ],
+  "tables": [],
+  "pictures": [
+    {
+      "id": 1,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        0,
+        101,
+        596,
+        424
+      ],
+      "bbox_scaled": [
+        0,
+        202,
+        1192,
+        848
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_1.png"
+    },
+    {
+      "id": 2,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        455,
+        726,
+        539,
+        766
+      ],
+      "bbox_scaled": [
+        910,
+        1452,
+        1078,
+        1532
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_2.png"
+    },
+    {
+      "id": 3,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        430,
+        580,
+        490,
+        627
+      ],
+      "bbox_scaled": [
+        860,
+        1160,
+        980,
+        1254
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_3.png"
+    },
+    {
+      "id": 4,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        461,
+        601,
+        521,
+        648
+      ],
+      "bbox_scaled": [
+        922,
+        1202,
+        1042,
+        1296
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_4.png"
+    },
+    {
+      "id": 5,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        477,
+        551,
+        537,
+        598
+      ],
+      "bbox_scaled": [
+        954,
+        1102,
+        1074,
+        1196
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_5.png"
+    },
+    {
+      "id": 6,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        410,
+        540,
+        470,
+        587
+      ],
+      "bbox_scaled": [
+        820,
+        1080,
+        940,
+        1174
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_6.png"
+    },
+    {
+      "id": 7,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        360,
+        125,
+        490,
+        227
+      ],
+      "bbox_scaled": [
+        720,
+        250,
+        980,
+        454
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_7.png"
+    },
+    {
+      "id": 8,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        102,
+        493,
+        171,
+        537
+      ],
+      "bbox_scaled": [
+        204,
+        986,
+        342,
+        1074
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_8.png"
+    },
+    {
+      "id": 9,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        103,
+        527,
+        171,
+        535
+      ],
+      "bbox_scaled": [
+        206,
+        1054,
+        342,
+        1070
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_9.png"
+    },
+    {
+      "id": 10,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        103,
+        533,
+        171,
+        537
+      ],
+      "bbox_scaled": [
+        206,
+        1066,
+        342,
+        1074
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_10.png"
+    },
+    {
+      "id": 11,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        133,
+        534,
+        141,
+        536
+      ],
+      "bbox_scaled": [
+        266,
+        1068,
+        282,
+        1072
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_11.png"
+    },
+    {
+      "id": 12,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        111,
+        528,
+        162,
+        531
+      ],
+      "bbox_scaled": [
+        222,
+        1056,
+        324,
+        1062
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_12.png"
+    },
+    {
+      "id": 13,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        110,
+        493,
+        164,
+        528
+      ],
+      "bbox_scaled": [
+        220,
+        986,
+        328,
+        1056
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_13.png"
+    },
+    {
+      "id": 14,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        112,
+        496,
+        162,
+        526
+      ],
+      "bbox_scaled": [
+        224,
+        992,
+        324,
+        1052
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_14.png"
+    },
+    {
+      "id": 15,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        120,
+        497,
+        153,
+        523
+      ],
+      "bbox_scaled": [
+        240,
+        994,
+        306,
+        1046
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_15.png"
+    },
+    {
+      "id": 16,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        345,
+        516,
+        391,
+        583
+      ],
+      "bbox_scaled": [
+        690,
+        1032,
+        782,
+        1166
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_16.png"
+    },
+    {
+      "id": 17,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        345,
+        558,
+        354,
+        560
+      ],
+      "bbox_scaled": [
+        690,
+        1116,
+        708,
+        1120
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_17.png"
+    },
+    {
+      "id": 18,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        377,
+        565,
+        383,
+        572
+      ],
+      "bbox_scaled": [
+        754,
+        1130,
+        766,
+        1144
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_18.png"
+    },
+    {
+      "id": 19,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        383,
+        567,
+        391,
+        571
+      ],
+      "bbox_scaled": [
+        766,
+        1134,
+        782,
+        1142
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_19.png"
+    },
+    {
+      "id": 20,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        382,
+        567,
+        387,
+        572
+      ],
+      "bbox_scaled": [
+        764,
+        1134,
+        774,
+        1144
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_20.png"
+    },
+    {
+      "id": 21,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        388,
+        565,
+        391,
+        572
+      ],
+      "bbox_scaled": [
+        776,
+        1130,
+        782,
+        1144
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_21.png"
+    },
+    {
+      "id": 22,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        342,
+        457,
+        386,
+        494
+      ],
+      "bbox_scaled": [
+        684,
+        914,
+        772,
+        988
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_22.png"
+    },
+    {
+      "id": 23,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        342,
+        474,
+        345,
+        476
+      ],
+      "bbox_scaled": [
+        684,
+        948,
+        690,
+        952
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_23.png"
+    },
+    {
+      "id": 24,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        84,
+        134,
+        252,
+        224
+      ],
+      "bbox_scaled": [
+        168,
+        268,
+        504,
+        448
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_24.png"
+    },
+    {
+      "id": 25,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        84,
+        318,
+        252,
+        407
+      ],
+      "bbox_scaled": [
+        168,
+        636,
+        504,
+        814
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_25.png"
+    },
+    {
+      "id": 26,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        342,
+        318,
+        510,
+        408
+      ],
+      "bbox_scaled": [
+        684,
+        636,
+        1020,
+        816
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_26.png"
+    },
+    {
+      "id": 27,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        244,
+        496,
+        321,
+        530
+      ],
+      "bbox_scaled": [
+        488,
+        992,
+        642,
+        1060
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_27.png"
+    }
+  ],
+  "text_blocks": []
+}

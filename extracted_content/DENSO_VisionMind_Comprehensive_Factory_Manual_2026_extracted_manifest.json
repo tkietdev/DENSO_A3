@@ -1,0 +1,459 @@
+{
+  "document_name": "DENSO_VisionMind_Comprehensive_Factory_Manual_2026.pdf",
+  "total_pages": 4,
+  "statistics": {
+    "total_text_blocks": 34,
+    "total_tables": 0,
+    "total_images": 0
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "width": 595,
+      "height": 842,
+      "page_image": "extracted_content\\pages\\page_1.png",
+      "text_count": 6,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 2,
+      "width": 595,
+      "height": 842,
+      "page_image": "extracted_content\\pages\\page_2.png",
+      "text_count": 11,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 3,
+      "width": 595,
+      "height": 842,
+      "page_image": "extracted_content\\pages\\page_3.png",
+      "text_count": 10,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 4,
+      "width": 595,
+      "height": 842,
+      "page_image": "extracted_content\\pages\\page_4.png",
+      "text_count": 7,
+      "table_count": 0,
+      "image_count": 0
+    }
+  ],
+  "text_blocks": [
+    {
+      "id": "text_p1_b0",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        30,
+        18,
+        487,
+        43
+      ],
+      "text": "DENSO FACTORY AUTOMATION 2026\nSOP MANUAL v4.2"
+    },
+    {
+      "id": "text_p1_b1",
+      "page_number": 1,
+      "layout_type": "heading",
+      "bbox": [
+        30,
+        74,
+        408,
+        94
+      ],
+      "text": "1. TONG QUAN HE THONG ROBOT & AN TOAN NHA MAY"
+    },
+    {
+      "id": "text_p1_b2",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        30,
+        124,
+        511,
+        168
+      ],
+      "text": "Tai lieu nay la Huong dan Ky thuat Tong hop (Comprehensive Technical Manual) cho Robot DENSO RC8.\n    He thong duoc trang bi bo dieu khien trung tam ECU 24V DC, cam bien nhiet do truc Axis 3 va cong\n    truyen thong RS485 toc do cao."
+    },
+    {
+      "id": "text_p1_b3",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        30,
+        183,
+        532,
+        241
+      ],
+      "text": "CAC QUY TAC AN TOAN BAT BUOC:\n    - Khi phat hien ma loi E-404 (Motor Overheat) hoac E-500 (RS485 Timeout), lap tuc nhan nut Emergency Stop.\n    - Kiem tra dien ap cap truoc khi khoi dong lai: Dien ap dinh muc Supply Voltage = 24.0V DC.\n    - Sai so dien ap cho phat Tolerance trong khoang +/- 5% (22.8V - 25.2V DC)."
+    },
+    {
+      "id": "text_p1_b4",
+      "page_number": 1,
+      "layout_type": "heading",
+      "bbox": [
+        45,
+        323,
+        249,
+        338
+      ],
+      "text": "CANH BAO AN TOAN (SAFETY ALERT):"
+    },
+    {
+      "id": "text_p1_b5",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        45,
+        350,
+        424,
+        362
+      ],
+      "text": "Khi Nut Ngat Khan Cap Emergency Stop duoc kich hoac, toan bo r·-le K1 se ngat nguon Servo."
+    },
+    {
+      "id": "text_p2_b0",
+      "page_number": 2,
+      "layout_type": "heading",
+      "bbox": [
+        30,
+        16,
+        373,
+        36
+      ],
+      "text": "2. SO DO MACH DIEN & CAP NOI WIRING DIAGRAM"
+    },
+    {
+      "id": "text_p2_b1",
+      "page_number": 2,
+      "layout_type": "heading",
+      "bbox": [
+        30,
+        68,
+        418,
+        83
+      ],
+      "text": "SO DO MACH NGAT KHAN CAP EMERGENCY STOP & CHAN WIRING ECU:"
+    },
+    {
+      "id": "text_p2_b2",
+      "page_number": 2,
+      "layout_type": "heading",
+      "bbox": [
+        60,
+        125,
+        170,
+        137
+      ],
+      "text": "[SCHEMATIC DIAGRAM 1]"
+    },
+    {
+      "id": "text_p2_b3",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        60,
+        144,
+        187,
+        157
+      ],
+      "text": "Emergency Stop Switch (S1)"
+    },
+    {
+      "id": "text_p2_b4",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        60,
+        165,
+        160,
+        177
+      ],
+      "text": "Relay K1 -> 24V DC Line"
+    },
+    {
+      "id": "text_p2_b5",
+      "page_number": 2,
+      "layout_type": "heading",
+      "bbox": [
+        310,
+        125,
+        443,
+        137
+      ],
+      "text": "[ECU CONNECTOR J3 PINOUT]"
+    },
+    {
+      "id": "text_p2_b6",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        310,
+        145,
+        425,
+        157
+      ],
+      "text": "Pin 1-2: 24V DC Power Input"
+    },
+    {
+      "id": "text_p2_b7",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        310,
+        165,
+        427,
+        177
+      ],
+      "text": "Pin 3-4: RS485 TX/RX Signal"
+    },
+    {
+      "id": "text_p2_b8",
+      "page_number": 2,
+      "layout_type": "heading",
+      "bbox": [
+        65,
+        244,
+        263,
+        257
+      ],
+      "text": "[SENSOR SCHEMATIC DIAGRAM - AXIS 3]"
+    },
+    {
+      "id": "text_p2_b9",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        65,
+        270,
+        341,
+        282
+      ],
+      "text": "Vi tri Cam bien Nhiet do TH1 duoc dat tai dau noi Servo Motor Axis 3."
+    },
+    {
+      "id": "text_p2_b10",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        65,
+        295,
+        390,
+        307
+      ],
+      "text": "Nhiet do toi da cho phep: 85 C. Khi vuot qua 85 C, he thong se phat Ma loi E-404."
+    },
+    {
+      "id": "text_p3_b0",
+      "page_number": 3,
+      "layout_type": "heading",
+      "bbox": [
+        30,
+        16,
+        436,
+        36
+      ],
+      "text": "3. BANG THONG SO KY THUAT CONTROLLER (SPEC TABLE)"
+    },
+    {
+      "id": "text_p3_b1",
+      "page_number": 3,
+      "layout_type": "heading",
+      "bbox": [
+        30,
+        68,
+        350,
+        83
+      ],
+      "text": "BANG MATRIX GIATI THONG SO DINH MUC THIET BI DENSO:"
+    },
+    {
+      "id": "text_p3_b2",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        40,
+        116,
+        538,
+        129
+      ],
+      "text": "STT\nTen Thông So (Parameter)\nGia Tri Dinh Muc\nGioi Han An Toan\nTrang Thai"
+    },
+    {
+      "id": "text_p3_b3",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        40,
+        140,
+        528,
+        152
+      ],
+      "text": "1\nSupply Voltage\n24.0V DC\n22.8V - 25.2V\nNORMAL"
+    },
+    {
+      "id": "text_p3_b4",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        40,
+        162,
+        528,
+        174
+      ],
+      "text": "2\nRated Current\n5.5 Amp\nMax 7.0A\nNORMAL"
+    },
+    {
+      "id": "text_p3_b5",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        40,
+        184,
+        528,
+        196
+      ],
+      "text": "3\nOperating Temp\n-10 C to +60 C\n-15 C to +75 C\nNORMAL"
+    },
+    {
+      "id": "text_p3_b6",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        40,
+        206,
+        528,
+        218
+      ],
+      "text": "4\nMotor Speed\n3000 RPM\nMax 3600 RPM\nNORMAL"
+    },
+    {
+      "id": "text_p3_b7",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        40,
+        228,
+        528,
+        240
+      ],
+      "text": "5\nVoltage Tolerance\n+/- 5%\nMax +/- 8%\nNORMAL"
+    },
+    {
+      "id": "text_p3_b8",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        40,
+        250,
+        522,
+        262
+      ],
+      "text": "6\nRS485 Baud Rate\n115200 bps\n9600-115200 bps\nACTIVE"
+    },
+    {
+      "id": "text_p3_b9",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        40,
+        272,
+        545,
+        284
+      ],
+      "text": "7\nThermal Limit E-404\n85.0 C\nMax 90.0 C\nPROTECTED"
+    },
+    {
+      "id": "text_p4_b0",
+      "page_number": 4,
+      "layout_type": "heading",
+      "bbox": [
+        30,
+        16,
+        420,
+        36
+      ],
+      "text": "4. NHAT KY MA LOI & QUY TRINH KHOP LOI (LOGS & SOP)"
+    },
+    {
+      "id": "text_p4_b1",
+      "page_number": 4,
+      "layout_type": "heading",
+      "bbox": [
+        30,
+        68,
+        322,
+        83
+      ],
+      "text": "NHAT KY LOI HE THONG FACTORY ERROR LOGS 2026:"
+    },
+    {
+      "id": "text_p4_b2",
+      "page_number": 4,
+      "layout_type": "paragraph",
+      "bbox": [
+        40,
+        117,
+        481,
+        192
+      ],
+      "text": "[2026-09-01 08:30:11] WARN - Voltage drop detected on 24V Line Drop: Supply voltage fell to 21.8V DC.\n    [2026-09-01 09:12:45] ERROR - Code E-404: Motor Overheat Warning on Axis 3 Servo Motor. Temp: 87.5C.\n    [2026-09-01 09:13:00] ACTION - Emergency Stop triggered automatically by Safety Relay K1.\n    [2026-09-01 09:25:30] ERROR - Code E-500: RS485 communication timeout error between Mainboard & Pendant.\n    [2026-09-01 10:05:12] WARN - Payload Exceeded: Manipulator arm overload warning during pick-and-place.\n    [2026-09-01 10:30:00] RESOLVED - Reset Emergency state recovery completed. System restored."
+    },
+    {
+      "id": "text_p4_b3",
+      "page_number": 4,
+      "layout_type": "heading",
+      "bbox": [
+        30,
+        258,
+        346,
+        273
+      ],
+      "text": "QUY TRINH KHAC PHUC SU CO (TROUBLESHOOTING SOP):"
+    },
+    {
+      "id": "text_p4_b4",
+      "page_number": 4,
+      "layout_type": "paragraph",
+      "bbox": [
+        30,
+        304,
+        318,
+        345
+      ],
+      "text": "1. Khi xuat hien loi E-404 Motor Overheat:\n       - T?t ngu?n, ch? mô t? Axis 3 ngu?i d??i 50 C.\n       - Ki?m tra qu?t t?n nhi?t va c?m bi?n nhi?t ?? TH1 t?i Pinout J3."
+    },
+    {
+      "id": "text_p4_b5",
+      "page_number": 4,
+      "layout_type": "paragraph",
+      "bbox": [
+        30,
+        360,
+        283,
+        401
+      ],
+      "text": "2. Khi xuat hien loi E-500 RS485 Timeout:\n       - Ki?m tra dây truy?n thông Pin 3-4 tren ECU Controller.\n       - ??m b?o ?i?n tr? tr? kháng ??t 120 Ohm."
+    },
+    {
+      "id": "text_p4_b6",
+      "page_number": 4,
+      "layout_type": "paragraph",
+      "bbox": [
+        30,
+        416,
+        463,
+        443
+      ],
+      "text": "3. Khi ng?t kh?n c?p Emergency Stop:\n       - Xoay núm reset ng?t kh?n c?p theo chi?u kim ??ng h? ?? khôi ph?c tr?ng thái Reset Emergency."
+    }
+  ],
+  "tables": [],
+  "images": []
+}

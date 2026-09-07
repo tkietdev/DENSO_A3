@@ -1,0 +1,124 @@
+{
+  "document_name": "DENSO_Robotics_WINCAPSp_EN.pdf",
+  "total_pages": 1,
+  "statistics": {
+    "total_text_blocks": 0,
+    "total_pictures": 6,
+    "total_tables": 0
+  },
+  "annotated_pages": [
+    "extracted_content/annotated_pages/page_1_annotated.png"
+  ],
+  "tables": [],
+  "pictures": [
+    {
+      "id": 1,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        56,
+        118,
+        528,
+        316
+      ],
+      "bbox_scaled": [
+        112,
+        236,
+        1056,
+        632
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_1.png"
+    },
+    {
+      "id": 5,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        57,
+        594,
+        199,
+        677
+      ],
+      "bbox_scaled": [
+        114,
+        1188,
+        398,
+        1354
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_2.png"
+    },
+    {
+      "id": 6,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        220,
+        594,
+        362,
+        683
+      ],
+      "bbox_scaled": [
+        440,
+        1188,
+        724,
+        1366
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_3.png"
+    },
+    {
+      "id": 2,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        384,
+        373,
+        527,
+        458
+      ],
+      "bbox_scaled": [
+        768,
+        746,
+        1054,
+        916
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_4.png"
+    },
+    {
+      "id": 4,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        220,
+        374,
+        363,
+        457
+      ],
+      "bbox_scaled": [
+        440,
+        748,
+        726,
+        914
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_5.png"
+    },
+    {
+      "id": 3,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        57,
+        374,
+        199,
+        457
+      ],
+      "bbox_scaled": [
+        114,
+        748,
+        398,
+        914
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_6.png"
+    }
+  ],
+  "text_blocks": []
+}

@@ -1,0 +1,161 @@
+{
+  "document_name": "COBOTTA_Optional_Products_E.pdf",
+  "total_pages": 2,
+  "statistics": {
+    "total_text_blocks": 0,
+    "total_pictures": 8,
+    "total_tables": 0
+  },
+  "annotated_pages": [
+    "extracted_content/annotated_pages/page_1_annotated.png",
+    "extracted_content/annotated_pages/page_2_annotated.png"
+  ],
+  "tables": [],
+  "pictures": [
+    {
+      "id": 1,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        42,
+        184,
+        552,
+        799
+      ],
+      "bbox_scaled": [
+        84,
+        368,
+        1104,
+        1598
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_1.png"
+    },
+    {
+      "id": 2,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        42,
+        202,
+        156,
+        316
+      ],
+      "bbox_scaled": [
+        84,
+        404,
+        312,
+        632
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_1.png"
+    },
+    {
+      "id": 4,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        42,
+        434,
+        155,
+        548
+      ],
+      "bbox_scaled": [
+        84,
+        868,
+        310,
+        1096
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_2.png"
+    },
+    {
+      "id": 5,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        174,
+        434,
+        288,
+        548
+      ],
+      "bbox_scaled": [
+        348,
+        868,
+        576,
+        1096
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_3.png"
+    },
+    {
+      "id": 6,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        306,
+        434,
+        420,
+        548
+      ],
+      "bbox_scaled": [
+        612,
+        868,
+        840,
+        1096
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_4.png"
+    },
+    {
+      "id": 3,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        373,
+        202,
+        486,
+        315
+      ],
+      "bbox_scaled": [
+        746,
+        404,
+        972,
+        630
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_5.png"
+    },
+    {
+      "id": 1,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        174,
+        201,
+        288,
+        315
+      ],
+      "bbox_scaled": [
+        348,
+        402,
+        576,
+        630
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_6.png"
+    },
+    {
+      "id": 7,
+      "category": "PICTURE",
+      "page_number": 2,
+      "bbox": [
+        438,
+        434,
+        552,
+        548
+      ],
+      "bbox_scaled": [
+        876,
+        868,
+        1104,
+        1096
+      ],
+      "crop_image_path": "extracted_content/images/picture_p2_7.png"
+    }
+  ],
+  "text_blocks": []
+}

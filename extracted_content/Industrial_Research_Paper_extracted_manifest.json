@@ -1,0 +1,2546 @@
+{
+  "document_name": "Industrial_Research_Paper.pdf",
+  "total_pages": 14,
+  "statistics": {
+    "total_text_blocks": 261,
+    "total_tables": 0,
+    "total_images": 9
+  },
+  "pages": [
+    {
+      "page_number": 1,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_1.png",
+      "text_count": 19,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 2,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_2.png",
+      "text_count": 42,
+      "table_count": 0,
+      "image_count": 7
+    },
+    {
+      "page_number": 3,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_3.png",
+      "text_count": 6,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 4,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_4.png",
+      "text_count": 6,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 5,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_5.png",
+      "text_count": 5,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 6,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_6.png",
+      "text_count": 35,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 7,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_7.png",
+      "text_count": 22,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 8,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_8.png",
+      "text_count": 22,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 9,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_9.png",
+      "text_count": 8,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 10,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_10.png",
+      "text_count": 31,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 11,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_11.png",
+      "text_count": 15,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 12,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_12.png",
+      "text_count": 7,
+      "table_count": 0,
+      "image_count": 0
+    },
+    {
+      "page_number": 13,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_13.png",
+      "text_count": 34,
+      "table_count": 0,
+      "image_count": 2
+    },
+    {
+      "page_number": 14,
+      "width": 612,
+      "height": 792,
+      "page_image": "extracted_content\\pages\\page_14.png",
+      "text_count": 9,
+      "table_count": 0,
+      "image_count": 0
+    }
+  ],
+  "text_blocks": [
+    {
+      "id": "text_p1_b0",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        80,
+        74,
+        529,
+        117
+      ],
+      "text": "Trace-based Just-in-Time Type Specialization for Dynamic\nLanguages"
+    },
+    {
+      "id": "text_p1_b1",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        68,
+        136,
+        541,
+        176
+      ],
+      "text": "Andreas Galâˆ—+, Brendan Eichâˆ—, Mike Shaverâˆ—, David Andersonâˆ—, David Mandelinâˆ—,\nMohammad R. Haghighat$, Blake Kaplanâˆ—, Graydon Hoareâˆ—, Boris Zbarskyâˆ—, Jason Orendorffâˆ—,\nJesse Rudermanâˆ—, Edwin Smith#, Rick Reitmaier#, Michael Bebenita+, Mason Chang+#, Michael Franz+"
+    },
+    {
+      "id": "text_p1_b2",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        266,
+        179,
+        343,
+        190
+      ],
+      "text": "Mozilla Corporationâˆ—"
+    },
+    {
+      "id": "text_p1_b3",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        90,
+        190,
+        519,
+        206
+      ],
+      "text": "{gal,brendan,shaver,danderson,dmandelin,mrbkap,graydon,bz,jorendorff,jruderman}@mozilla.com"
+    },
+    {
+      "id": "text_p1_b4",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        267,
+        205,
+        342,
+        216
+      ],
+      "text": "Adobe Corporation#"
+    },
+    {
+      "id": "text_p1_b5",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        236,
+        217,
+        373,
+        232
+      ],
+      "text": "{edwsmith,rreitmai}@adobe.com"
+    },
+    {
+      "id": "text_p1_b6",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        271,
+        232,
+        337,
+        243
+      ],
+      "text": "Intel Corporation$"
+    },
+    {
+      "id": "text_p1_b7",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        229,
+        243,
+        380,
+        259
+      ],
+      "text": "{mohammad.r.haghighat}@intel.com"
+    },
+    {
+      "id": "text_p1_b8",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        246,
+        258,
+        363,
+        268
+      ],
+      "text": "University of California, Irvine+"
+    },
+    {
+      "id": "text_p1_b9",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        232,
+        269,
+        377,
+        284
+      ],
+      "text": "{mbebenit,changm,franz}@uci.edu"
+    },
+    {
+      "id": "text_p1_b10",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        333,
+        94,
+        347
+      ],
+      "text": "Abstract"
+    },
+    {
+      "id": "text_p1_b11",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        349,
+        293,
+        490
+      ],
+      "text": "Dynamic languages such as JavaScript are more difï¬cult to com-\npile than statically typed ones. Since no concrete type information\nis available, traditional compilers need to emit generic code that can\nhandle all possible type combinations at runtime. We present an al-\nternative compilation technique for dynamically-typed languages\nthat identiï¬es frequently executed loop traces at run-time and then\ngenerates machine code on the ï¬‚y that is specialized for the ac-\ntual dynamic types occurring on each path through the loop. Our\nmethod provides cheap inter-procedural type specialization, and an\nelegant and efï¬cient way of incrementally compiling lazily discov-\nered alternative paths through nested loops. We have implemented\na dynamic compiler for JavaScript based on our technique and we\nhave measured speedups of 10x and more for certain benchmark\nprograms."
+    },
+    {
+      "id": "text_p1_b12",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        494,
+        293,
+        515
+      ],
+      "text": "Categories and Subject Descriptors\nD.3.4 [Programming Lan-\nguages]: Processors â€” Incremental compilers, code generation."
+    },
+    {
+      "id": "text_p1_b13",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        520,
+        293,
+        541
+      ],
+      "text": "General Terms\nDesign, Experimentation, Measurement, Perfor-\nmance."
+    },
+    {
+      "id": "text_p1_b14",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        545,
+        270,
+        557
+      ],
+      "text": "Keywords\nJavaScript, just-in-time compilation, trace trees."
+    },
+    {
+      "id": "text_p1_b15",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        566,
+        132,
+        580
+      ],
+      "text": "1.\nIntroduction"
+    },
+    {
+      "id": "text_p1_b16",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        582,
+        293,
+        633
+      ],
+      "text": "Dynamic languages such as JavaScript, Python, and Ruby, are pop-\nular since they are expressive, accessible to non-experts, and make\ndeployment as easy as distributing a source ï¬le. They are used for\nsmall scripts as well as for complex applications. JavaScript, for\nexample, is the de facto standard for client-side web programming"
+    },
+    {
+      "id": "text_p1_b17",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        665,
+        293,
+        728
+      ],
+      "text": "Permission to make digital or hard copies of all or part of this work for personal or\nclassroom use is granted without fee provided that copies are not made or distributed\nfor proï¬t or commercial advantage and that copies bear this notice and the full citation\non the ï¬rst page. To copy otherwise, to republish, to post on servers or to redistribute\nto lists, requires prior speciï¬c permission and/or a fee.\nPLDIâ€™09,\nJune 15â€“20, 2009, Dublin, Ireland.\nCopyright câƒ 2009 ACM 978-1-60558-392-1/09/06...$5.00"
+    },
+    {
+      "id": "text_p1_b18",
+      "page_number": 1,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        335,
+        556,
+        725
+      ],
+      "text": "and is used for the application logic of browser-based productivity\napplications such as Google Mail, Google Docs and Zimbra Col-\nlaboration Suite. In this domain, in order to provide a ï¬‚uid user\nexperience and enable a new generation of applications, virtual ma-\nchines must provide a low startup time and high performance.\nCompilers for statically typed languages rely on type informa-\ntion to generate efï¬cient machine code. In a dynamically typed pro-\ngramming language such as JavaScript, the types of expressions\nmay vary at runtime. This means that the compiler can no longer\neasily transform operations into machine instructions that operate\non one speciï¬c type. Without exact type information, the compiler\nmust emit slower generalized machine code that can deal with all\npotential type combinations. While compile-time static type infer-\nence might be able to gather type information to generate opti-\nmized machine code, traditional static analysis is very expensive\nand hence not well suited for the highly interactive environment of\na web browser.\nWe present a trace-based compilation technique for dynamic\nlanguages that reconciles speed of compilation with excellent per-\nformance of the generated machine code. Our system uses a mixed-\nmode execution approach: the system starts running JavaScript in a\nfast-starting bytecode interpreter. As the program runs, the system\nidentiï¬es hot (frequently executed) bytecode sequences, records\nthem, and compiles them to fast native code. We call such a se-\nquence of instructions a trace.\nUnlike method-based dynamic compilers, our dynamic com-\npiler operates at the granularity of individual loops. This design\nchoice is based on the expectation that programs spend most of\ntheir time in hot loops. Even in dynamically typed languages, we\nexpect hot loops to be mostly type-stable, meaning that the types of\nvalues are invariant. (12) For example, we would expect loop coun-\nters that start as integers to remain integers for all iterations. When\nboth of these expectations hold, a trace-based compiler can cover\nthe program execution with a small number of type-specialized, ef-\nï¬ciently compiled traces.\nEach compiled trace covers one path through the program with\none mapping of values to types. When the VM executes a compiled\ntrace, it cannot guarantee that the same path will be followed\nor that the same types will occur in subsequent loop iterations."
+    },
+    {
+      "id": "text_p2_b0",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        71,
+        293,
+        530
+      ],
+      "text": "Hence, recording and compiling a trace speculates that the path and\ntyping will be exactly as they were during recording for subsequent\niterations of the loop.\nEvery compiled trace contains all the guards (checks) required\nto validate the speculation. If one of the guards fails (if control\nï¬‚ow is different, or a value of a different type is generated), the\ntrace exits. If an exit becomes hot, the VM can record a branch\ntrace starting at the exit to cover the new path. In this way, the VM\nrecords a trace tree covering all the hot paths through the loop.\nNested loops can be difï¬cult to optimize for tracing VMs. In\na naÂ¨Ä±ve implementation, inner loops would become hot ï¬rst, and\nthe VM would start tracing there. When the inner loop exits, the\nVM would detect that a different branch was taken. The VM would\ntry to record a branch trace, and ï¬nd that the trace reaches not the\ninner loop header, but the outer loop header. At this point, the VM\ncould continue tracing until it reaches the inner loop header again,\nthus tracing the outer loop inside a trace tree for the inner loop.\nBut this requires tracing a copy of the outer loop for every side exit\nand type combination in the inner loop. In essence, this is a form\nof unintended tail duplication, which can easily overï¬‚ow the code\ncache. Alternatively, the VM could simply stop tracing, and give up\non ever tracing outer loops.\nWe solve the nested loop problem by recording nested trace\ntrees. Our system traces the inner loop exactly as the naÂ¨Ä±ve version.\nThe system stops extending the inner tree when it reaches an outer\nloop, but then it starts a new trace at the outer loop header. When\nthe outer loop reaches the inner loop header, the system tries to call\nthe trace tree for the inner loop. If the call succeeds, the VM records\nthe call to the inner tree as part of the outer trace and ï¬nishes\nthe outer trace as normal. In this way, our system can trace any\nnumber of loops nested to any depth without causing excessive tail\nduplication.\nThese techniques allow a VM to dynamically translate a pro-\ngram to nested, type-specialized trace trees. Because traces can\ncross function call boundaries, our techniques also achieve the ef-\nfects of inlining. Because traces have no internal control-ï¬‚ow joins,\nthey can be optimized in linear time by a simple compiler (10).\nThus, our tracing VM efï¬ciently performs the same kind of op-\ntimizations that would require interprocedural analysis in a static\noptimization setting. This makes tracing an attractive and effective\ntool to type specialize even complex function call-rich code.\nWe implemented these techniques for an existing JavaScript in-\nterpreter, SpiderMonkey. We call the resulting tracing VM Trace-\nMonkey. TraceMonkey supports all the JavaScript features of Spi-\nderMonkey, with a 2x-20x speedup for traceable programs.\nThis paper makes the following contributions:"
+    },
+    {
+      "id": "text_p2_b1",
+      "page_number": 2,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        538,
+        293,
+        559
+      ],
+      "text": "â€¢ We explain an algorithm for dynamically forming trace trees to\ncover a program, representing nested loops as nested trace trees."
+    },
+    {
+      "id": "text_p2_b2",
+      "page_number": 2,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        561,
+        303,
+        583
+      ],
+      "text": "â€¢ We explain how to speculatively generate efï¬cient type-specialized\ncode for traces from dynamic language programs."
+    },
+    {
+      "id": "text_p2_b3",
+      "page_number": 2,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        585,
+        293,
+        617
+      ],
+      "text": "â€¢ We validate our tracing techniques in an implementation based\non the SpiderMonkey JavaScript interpreter, achieving 2x-20x\nspeedups on many programs."
+    },
+    {
+      "id": "text_p2_b4",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        625,
+        293,
+        726
+      ],
+      "text": "The remainder of this paper is organized as follows. Section 3 is\na general overview of trace tree based compilation we use to cap-\nture and compile frequently executed code regions. In Section 4\nwe describe our approach of covering nested loops using a num-\nber of individual trace trees. In Section 5 we describe our trace-\ncompilation based speculative type specialization approach we use\nto generate efï¬cient machine code from recorded bytecode traces.\nOur implementation of a dynamic type-specializing compiler for\nJavaScript is described in Section 6. Related work is discussed in\nSection 8. In Section 7 we evaluate our dynamic compiler based on"
+    },
+    {
+      "id": "text_p2_b5",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        71,
+        505,
+        130
+      ],
+      "text": "1 for (var i = 2; i < 100; ++i) {\n2\nif (!primes[i])\n3\ncontinue;\n4\nfor (var k = i + i; i < 100; k += i)\n5\nprimes[k] = false;\n6 }"
+    },
+    {
+      "id": "text_p2_b6",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        141,
+        556,
+        172
+      ],
+      "text": "Figure 1. Sample program: sieve of Eratosthenes. primes is\ninitialized to an array of 100 false values on entry to this code\nsnippet."
+    },
+    {
+      "id": "text_p2_b17",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        403,
+        212,
+        427,
+        223
+      ],
+      "text": "Interpret \nBytecodes"
+    },
+    {
+      "id": "text_p2_b18",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        406,
+        258,
+        426,
+        263
+      ],
+      "text": "Monitor"
+    },
+    {
+      "id": "text_p2_b19",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        335,
+        274,
+        357,
+        285
+      ],
+      "text": "Record\nLIR Trace"
+    },
+    {
+      "id": "text_p2_b20",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        473,
+        314,
+        494,
+        319
+      ],
+      "text": "Execute"
+    },
+    {
+      "id": "text_p2_b21",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        465,
+        320,
+        501,
+        325
+      ],
+      "text": "Compiled Trace"
+    },
+    {
+      "id": "text_p2_b22",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        476,
+        274,
+        491,
+        279
+      ],
+      "text": "Enter"
+    },
+    {
+      "id": "text_p2_b23",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        465,
+        280,
+        501,
+        285
+      ],
+      "text": "Compiled Trace"
+    },
+    {
+      "id": "text_p2_b24",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        335,
+        314,
+        357,
+        325
+      ],
+      "text": "Compile\nLIR Trace"
+    },
+    {
+      "id": "text_p2_b25",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        475,
+        353,
+        492,
+        359
+      ],
+      "text": "Leave"
+    },
+    {
+      "id": "text_p2_b26",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        465,
+        359,
+        501,
+        365
+      ],
+      "text": "Compiled Trace"
+    },
+    {
+      "id": "text_p2_b27",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        401,
+        231,
+        413,
+        243
+      ],
+      "text": "loop \nedge"
+    },
+    {
+      "id": "text_p2_b28",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        383,
+        271,
+        391,
+        276
+      ],
+      "text": "hot"
+    },
+    {
+      "id": "text_p2_b29",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        377,
+        277,
+        397,
+        282
+      ],
+      "text": "loop/exit"
+    },
+    {
+      "id": "text_p2_b30",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        335,
+        256,
+        348,
+        261
+      ],
+      "text": "abort"
+    },
+    {
+      "id": "text_p2_b31",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        330,
+        262,
+        351,
+        267
+      ],
+      "text": "recording"
+    },
+    {
+      "id": "text_p2_b32",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        353,
+        290,
+        372,
+        296
+      ],
+      "text": "ï¬nish at"
+    },
+    {
+      "id": "text_p2_b33",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        348,
+        296,
+        376,
+        302
+      ],
+      "text": "loop header"
+    },
+    {
+      "id": "text_p2_b34",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        441,
+        237,
+        476,
+        242
+      ],
+      "text": "cold/blacklisted"
+    },
+    {
+      "id": "text_p2_b35",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        449,
+        243,
+        468,
+        248
+      ],
+      "text": "loop/exit"
+    },
+    {
+      "id": "text_p2_b36",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        444,
+        258,
+        479,
+        263
+      ],
+      "text": "compiled trace"
+    },
+    {
+      "id": "text_p2_b37",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        454,
+        264,
+        467,
+        269
+      ],
+      "text": "ready"
+    },
+    {
+      "id": "text_p2_b38",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        425,
+        295,
+        459,
+        301
+      ],
+      "text": "loop edge with"
+    },
+    {
+      "id": "text_p2_b39",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        428,
+        301,
+        454,
+        307
+      ],
+      "text": "same types"
+    },
+    {
+      "id": "text_p2_b40",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        518,
+        343,
+        544,
+        348
+      ],
+      "text": "side exit to"
+    },
+    {
+      "id": "text_p2_b41",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        515,
+        349,
+        546,
+        354
+      ],
+      "text": "existing trace"
+    },
+    {
+      "id": "text_p2_b42",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        427,
+        340,
+        447,
+        346
+      ],
+      "text": "side exit,"
+    },
+    {
+      "id": "text_p2_b43",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        418,
+        346,
+        456,
+        352
+      ],
+      "text": "no existing trace"
+    },
+    {
+      "id": "text_p2_b44",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        507,
+        216,
+        531,
+        221
+      ],
+      "text": "Overhead"
+    },
+    {
+      "id": "text_p2_b45",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        505,
+        229,
+        531,
+        234
+      ],
+      "text": "Interpreting"
+    },
+    {
+      "id": "text_p2_b46",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        511,
+        241,
+        525,
+        247
+      ],
+      "text": "Native"
+    },
+    {
+      "id": "text_p2_b47",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        504,
+        205,
+        534,
+        210
+      ],
+      "text": "Symbol Key"
+    },
+    {
+      "id": "text_p2_b48",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        390,
+        556,
+        480
+      ],
+      "text": "Figure 2. State machine describing the major activities of Trace-\nMonkey and the conditions that cause transitions to a new activ-\nity. In the dark box, TM executes JS as compiled traces. In the\nlight gray boxes, TM executes JS in the standard interpreter. White\nboxes are overhead. Thus, to maximize performance, we need to\nmaximize time spent in the darkest box and minimize time spent in\nthe white boxes. The best case is a loop where the types at the loop\nedge are the same as the types on entryâ€“then TM can stay in native\ncode until the loop is done."
+    },
+    {
+      "id": "text_p2_b49",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        498,
+        556,
+        519
+      ],
+      "text": "a set of industry benchmarks. The paper ends with conclusions in\nSection 9 and an outlook on future work is presented in Section 10."
+    },
+    {
+      "id": "text_p2_b50",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        529,
+        490,
+        543
+      ],
+      "text": "2.\nOverview: Example Tracing Run"
+    },
+    {
+      "id": "text_p2_b51",
+      "page_number": 2,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        545,
+        556,
+        726
+      ],
+      "text": "This section provides an overview of our system by describing\nhow TraceMonkey executes an example program. The example\nprogram, shown in Figure 1, computes the ï¬rst 100 prime numbers\nwith nested loops. The narrative should be read along with Figure 2,\nwhich describes the activities TraceMonkey performs and when it\ntransitions between the loops.\nTraceMonkey always begins executing a program in the byte-\ncode interpreter. Every loop back edge is a potential trace point.\nWhen the interpreter crosses a loop edge, TraceMonkey invokes\nthe trace monitor, which may decide to record or execute a native\ntrace. At the start of execution, there are no compiled traces yet, so\nthe trace monitor counts the number of times each loop back edge is\nexecuted until a loop becomes hot, currently after 2 crossings. Note\nthat the way our loops are compiled, the loop edge is crossed before\nentering the loop, so the second crossing occurs immediately after\nthe ï¬rst iteration.\nHere is the sequence of events broken down by outer loop\niteration:"
+    },
+    {
+      "id": "text_p3_b0",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        71,
+        392,
+        200
+      ],
+      "text": "v0 := ld state[748]\n// load primes from the trace activation record\nst sp[0], v0\n// store primes to interpreter stack\nv1 := ld state[764]\n// load k from the trace activation record\nv2 := i2f(v1)\n// convert k from int to double\nst sp[8], v1\n// store k to interpreter stack\nst sp[16], 0\n// store false to interpreter stack\nv3 := ld v0[4]\n// load class word for primes\nv4 := and v3, -4\n// mask out object class tag for primes\nv5 := eq v4, Array\n// test whether primes is an array\nxf v5\n// side exit if v5 is false\nv6 := js_Array_set(v0, v2, false)\n// call function to set array element\nv7 := eq v6, 0\n// test return value from call\nxt v7\n// side exit if js_Array_set returns false."
+    },
+    {
+      "id": "text_p3_b1",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        212,
+        556,
+        253
+      ],
+      "text": "Figure 3. LIR snippet for sample program. This is the LIR recorded for line 5 of the sample program in Figure 1. The LIR encodes\nthe semantics in SSA form using temporary variables. The LIR also encodes all the stores that the interpreter would do to its data stack.\nSometimes these stores can be optimized away as the stack locations are live only on exits to the interpreter. Finally, the LIR records guards\nand side exits to verify the assumptions made in this recording: that primes is an array and that the call to set its element succeeds."
+    },
+    {
+      "id": "text_p3_b2",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        270,
+        383,
+        488
+      ],
+      "text": "mov edx, ebx(748)\n// load primes from the trace activation record\nmov edi(0), edx\n// (*) store primes to interpreter stack\nmov esi, ebx(764)\n// load k from the trace activation record\nmov edi(8), esi\n// (*) store k to interpreter stack\nmov edi(16), 0\n// (*) store false to interpreter stack\nmov eax, edx(4)\n// (*) load object class word for primes\nand eax, -4\n// (*) mask out object class tag for primes\ncmp eax, Array\n// (*) test whether primes is an array\njne side_exit_1\n// (*) side exit if primes is not an array\nsub esp, 8\n// bump stack for call alignment convention\npush false\n// push last argument for call\npush esi\n// push first argument for call\ncall js_Array_set\n// call function to set array element\nadd esp, 8\n// clean up extra stack space\nmov ecx, ebx\n// (*) created by register allocator\ntest eax, eax\n// (*) test return value of js_Array_set\nje side_exit_2\n// (*) side exit if call failed\n...\nside_exit_1:\nmov ecx, ebp(-4)\n// restore ecx\nmov esp, ebp\n// restore esp\njmp epilog\n// jump to ret statement"
+    },
+    {
+      "id": "text_p3_b3",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        501,
+        556,
+        542
+      ],
+      "text": "Figure 4. x86 snippet for sample program. This is the x86 code compiled from the LIR snippet in Figure 3. Most LIR instructions compile\nto a single x86 instruction. Instructions marked with (*) would be omitted by an idealized compiler that knew that none of the side exits\nwould ever be taken. The 17 instructions generated by the compiler compare favorably with the 100+ instructions that the interpreter would\nexecute for the same code snippet, including 4 indirect jumps."
+    },
+    {
+      "id": "text_p3_b4",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        561,
+        293,
+        721
+      ],
+      "text": "i=2. This is the ï¬rst iteration of the outer loop. The loop on\nlines 4-5 becomes hot on its second iteration, so TraceMonkey en-\nters recording mode on line 4. In recording mode, TraceMonkey\nrecords the code along the trace in a low-level compiler intermedi-\nate representation we call LIR. The LIR trace encodes all the oper-\nations performed and the types of all operands. The LIR trace also\nencodes guards, which are checks that verify that the control ï¬‚ow\nand types are identical to those observed during trace recording.\nThus, on later executions, if and only if all guards are passed, the\ntrace has the required program semantics.\nTraceMonkey stops recording when execution returns to the\nloop header or exits the loop. In this case, execution returns to the\nloop header on line 4.\nAfter recording is ï¬nished, TraceMonkey compiles the trace to\nnative code using the recorded type information for optimization.\nThe result is a native code fragment that can be entered if the"
+    },
+    {
+      "id": "text_p3_b5",
+      "page_number": 3,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        561,
+        556,
+        721
+      ],
+      "text": "interpreter PC and the types of values match those observed when\ntrace recording was started. The ï¬rst trace in our example, T45,\ncovers lines 4 and 5. This trace can be entered if the PC is at line 4,\ni and k are integers, and primes is an object. After compiling T45,\nTraceMonkey returns to the interpreter and loops back to line 1.\ni=3. Now the loop header at line 1 has become hot, so Trace-\nMonkey starts recording. When recording reaches line 4, Trace-\nMonkey observes that it has reached an inner loop header that al-\nready has a compiled trace, so TraceMonkey attempts to nest the\ninner loop inside the current trace. The ï¬rst step is to call the inner\ntrace as a subroutine. This executes the loop on line 4 to completion\nand then returns to the recorder. TraceMonkey veriï¬es that the call\nwas successful and then records the call to the inner trace as part of\nthe current trace. Recording continues until execution reaches line\n1, and at which point TraceMonkey ï¬nishes and compiles a trace\nfor the outer loop, T16."
+    },
+    {
+      "id": "text_p4_b0",
+      "page_number": 4,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        71,
+        293,
+        231
+      ],
+      "text": "i=4. On this iteration, TraceMonkey calls T16. Because i=4, the\nif statement on line 2 is taken. This branch was not taken in the\noriginal trace, so this causes T16 to fail a guard and take a side exit.\nThe exit is not yet hot, so TraceMonkey returns to the interpreter,\nwhich executes the continue statement.\ni=5. TraceMonkey calls T16, which in turn calls the nested trace\nT45. T16 loops back to its own header, starting the next iteration\nwithout ever returning to the monitor.\ni=6. On this iteration, the side exit on line 2 is taken again. This\ntime, the side exit becomes hot, so a trace T23,1 is recorded that\ncovers line 3 and returns to the loop header. Thus, the end of T23,1\njumps directly to the start of T16. The side exit is patched so that\non future iterations, it jumps directly to T23,1.\nAt this point, TraceMonkey has compiled enough traces to cover\nthe entire nested loop structure, so the rest of the program runs\nentirely as native code."
+    },
+    {
+      "id": "text_p4_b1",
+      "page_number": 4,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        245,
+        127,
+        260
+      ],
+      "text": "3.\nTrace Trees"
+    },
+    {
+      "id": "text_p4_b2",
+      "page_number": 4,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        262,
+        293,
+        302
+      ],
+      "text": "In this section, we describe traces, trace trees, and how they are\nformed at run time. Although our techniques apply to any dynamic\nlanguage interpreter, we will describe them assuming a bytecode\ninterpreter to keep the exposition simple."
+    },
+    {
+      "id": "text_p4_b3",
+      "page_number": 4,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        312,
+        99,
+        324
+      ],
+      "text": "3.1\nTraces"
+    },
+    {
+      "id": "text_p4_b4",
+      "page_number": 4,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        326,
+        293,
+        726
+      ],
+      "text": "A trace is simply a program path, which may cross function call\nboundaries. TraceMonkey focuses on loop traces, that originate at\na loop edge and represent a single iteration through the associated\nloop.\nSimilar to an extended basic block, a trace is only entered at\nthe top, but may have many exits. In contrast to an extended basic\nblock, a trace can contain join nodes. Since a trace always only\nfollows one single path through the original program, however, join\nnodes are not recognizable as such in a trace and have a single\npredecessor node like regular nodes.\nA typed trace is a trace annotated with a type for every variable\n(including temporaries) on the trace. A typed trace also has an entry\ntype map giving the required types for variables used on the trace\nbefore they are deï¬ned. For example, a trace could have a type map\n(x: int, b: boolean), meaning that the trace may be entered\nonly if the value of the variable x is of type int and the value of b\nis of type boolean. The entry type map is much like the signature\nof a function.\nIn this paper, we only discuss typed loop traces, and we will\nrefer to them simply as â€œtracesâ€. The key property of typed loop\ntraces is that they can be compiled to efï¬cient machine code using\nthe same techniques used for typed languages.\nIn TraceMonkey, traces are recorded in trace-ï¬‚avored SSA LIR\n(low-level intermediate representation). In trace-ï¬‚avored SSA (or\nTSSA), phi nodes appear only at the entry point, which is reached\nboth on entry and via loop edges. The important LIR primitives\nare constant values, memory loads and stores (by address and\noffset), integer operators, ï¬‚oating-point operators, function calls,\nand conditional exits. Type conversions, such as integer to double,\nare represented by function calls. This makes the LIR used by\nTraceMonkey independent of the concrete type system and type\nconversion rules of the source language. The LIR operations are\ngeneric enough that the backend compiler is language independent.\nFigure 3 shows an example LIR trace.\nBytecode interpreters typically represent values in a various\ncomplex data structures (e.g., hash tables) in a boxed format (i.e.,\nwith attached type tag bits). Since a trace is intended to represent\nefï¬cient code that eliminates all that complexity, our traces oper-\nate on unboxed values in simple variables and arrays as much as\npossible."
+    },
+    {
+      "id": "text_p4_b5",
+      "page_number": 4,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        71,
+        556,
+        710
+      ],
+      "text": "A trace records all its intermediate values in a small activation\nrecord area. To make variable accesses fast on trace, the trace also\nimports local and global variables by unboxing them and copying\nthem to its activation record. Thus, the trace can read and write\nthese variables with simple loads and stores from a native activation\nrecording, independently of the boxing mechanism used by the\ninterpreter. When the trace exits, the VM boxes the values from\nthis native storage location and copies them back to the interpreter\nstructures.\nFor every control-ï¬‚ow branch in the source program, the\nrecorder generates conditional exit LIR instructions. These instruc-\ntions exit from the trace if required control ï¬‚ow is different from\nwhat it was at trace recording, ensuring that the trace instructions\nare run only if they are supposed to. We call these instructions\nguard instructions.\nMost of our traces represent loops and end with the special loop\nLIR instruction. This is just an unconditional branch to the top of\nthe trace. Such traces return only via guards.\nNow, we describe the key optimizations that are performed as\npart of recording LIR. All of these optimizations reduce complex\ndynamic language constructs to simple typed constructs by spe-\ncializing for the current trace. Each optimization requires guard in-\nstructions to verify their assumptions about the state and exit the\ntrace if necessary.\nType specialization.\nAll LIR primitives apply to operands of speciï¬c types. Thus,\nLIR traces are necessarily type-specialized, and a compiler can\neasily produce a translation that requires no type dispatches. A\ntypical bytecode interpreter carries tag bits along with each value,\nand to perform any operation, must check the tag bits, dynamically\ndispatch, mask out the tag bits to recover the untagged value,\nperform the operation, and then reapply tags. LIR omits everything\nexcept the operation itself.\nA potential problem is that some operations can produce values\nof unpredictable types. For example, reading a property from an\nobject could yield a value of any type, not necessarily the type\nobserved during recording. The recorder emits guard instructions\nthat conditionally exit if the operation yields a value of a different\ntype from that seen during recording. These guard instructions\nguarantee that as long as execution is on trace, the types of values\nmatch those of the typed trace. When the VM observes a side exit\nalong such a type guard, a new typed trace is recorded originating\nat the side exit location, capturing the new type of the operation in\nquestion.\nRepresentation specialization: objects. In JavaScript, name\nlookup semantics are complex and potentially expensive because\nthey include features like object inheritance and eval. To evaluate\nan object property read expression like o.x, the interpreter must\nsearch the property map of o and all of its prototypes and parents.\nProperty maps can be implemented with different data structures\n(e.g., per-object hash tables or shared hash tables), so the search\nprocess also must dispatch on the representation of each object\nfound during search. TraceMonkey can simply observe the result of\nthe search process and record the simplest possible LIR to access\nthe property value. For example, the search might ï¬nds the value of\no.x in the prototype of o, which uses a shared hash-table represen-\ntation that places x in slot 2 of a property vector. Then the recorded\ncan generate LIR that reads o.x with just two or three loads: one to\nget the prototype, possibly one to get the property value vector, and\none more to get slot 2 from the vector. This is a vast simpliï¬cation\nand speedup compared to the original interpreter code. Inheritance\nrelationships and object representations can change during execu-\ntion, so the simpliï¬ed code requires guard instructions that ensure\nthe object representation is the same. In TraceMonkey, objectsâ€™ rep-"
+    },
+    {
+      "id": "text_p5_b0",
+      "page_number": 5,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        71,
+        293,
+        541
+      ],
+      "text": "resentations are assigned an integer key called the object shape.\nThus, the guard is a simple equality check on the object shape.\nRepresentation specialization: numbers. JavaScript has no\ninteger type, only a Number type that is the set of 64-bit IEEE-\n754 ï¬‚oating-pointer numbers (â€œdoublesâ€). But many JavaScript\noperators, in particular array accesses and bitwise operators, really\noperate on integers, so they ï¬rst convert the number to an integer,\nand then convert any integer result back to a double.1 Clearly, a\nJavaScript VM that wants to be fast must ï¬nd a way to operate on\nintegers directly and avoid these conversions.\nIn TraceMonkey, we support two representations for numbers:\nintegers and doubles. The interpreter uses integer representations\nas much as it can, switching for results that can only be represented\nas doubles. When a trace is started, some values may be imported\nand represented as integers. Some operations on integers require\nguards. For example, adding two integers can produce a value too\nlarge for the integer representation.\nFunction inlining. LIR traces can cross function boundaries\nin either direction, achieving function inlining. Move instructions\nneed to be recorded for function entry and exit to copy arguments\nin and return values out. These move statements are then optimized\naway by the compiler using copy propagation. In order to be able\nto return to the interpreter, the trace must also generate LIR to\nrecord that a call frame has been entered and exited. The frame\nentry and exit LIR saves just enough information to allow the\nintepreter call stack to be restored later and is much simpler than\nthe interpreterâ€™s standard call code. If the function being entered\nis not constant (which in JavaScript includes any call by function\nname), the recorder must also emit LIR to guard that the function\nis the same.\nGuards and side exits. Each optimization described above\nrequires one or more guards to verify the assumptions made in\ndoing the optimization. A guard is just a group of LIR instructions\nthat performs a test and conditional exit. The exit branches to a\nside exit, a small off-trace piece of LIR that returns a pointer to\na structure that describes the reason for the exit along with the\ninterpreter PC at the exit point and any other data needed to restore\nthe interpreterâ€™s state structures.\nAborts. Some constructs are difï¬cult to record in LIR traces.\nFor example, eval or calls to external functions can change the\nprogram state in unpredictable ways, making it difï¬cult for the\ntracer to know the current type map in order to continue tracing.\nA tracing implementation can also have any number of other limi-\ntations, e.g.,a small-memory device may limit the length of traces.\nWhen any situation occurs that prevents the implementation from\ncontinuing trace recording, the implementation aborts trace record-\ning and returns to the trace monitor."
+    },
+    {
+      "id": "text_p5_b1",
+      "page_number": 5,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        554,
+        118,
+        566
+      ],
+      "text": "3.2\nTrace Trees"
+    },
+    {
+      "id": "text_p5_b2",
+      "page_number": 5,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        568,
+        293,
+        679
+      ],
+      "text": "Especially simple loops, namely those where control ï¬‚ow, value\ntypes, value representations, and inlined functions are all invariant,\ncan be represented by a single trace. But most loops have at least\nsome variation, and so the program will take side exits from the\nmain trace. When a side exit becomes hot, TraceMonkey starts a\nnew branch trace from that point and patches the side exit to jump\ndirectly to that trace. In this way, a single trace expands on demand\nto a single-entry, multiple-exit trace tree.\nThis section explains how trace trees are formed during execu-\ntion. The goal is to form trace trees during execution that cover all\nthe hot paths of the program."
+    },
+    {
+      "id": "text_p5_b3",
+      "page_number": 5,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        695,
+        293,
+        725
+      ],
+      "text": "1 Arrays are actually worse than this: if the index value is a number, it must\nbe converted from a double to a string for the property access operator, and\nthen to an integer internally to the array implementation."
+    },
+    {
+      "id": "text_p5_b4",
+      "page_number": 5,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        71,
+        556,
+        720
+      ],
+      "text": "Starting a tree. Tree trees always start at loop headers, because\nthey are a natural place to look for hot paths. In TraceMonkey, loop\nheaders are easy to detectâ€“the bytecode compiler ensures that a\nbytecode is a loop header iff it is the target of a backward branch.\nTraceMonkey starts a tree when a given loop header has been exe-\ncuted a certain number of times (2 in the current implementation).\nStarting a tree just means starting recording a trace for the current\npoint and type map and marking the trace as the root of a tree. Each\ntree is associated with a loop header and type map, so there may be\nseveral trees for a given loop header.\nClosing the loop. Trace recording can end in several ways.\nIdeally, the trace reaches the loop header where it started with\nthe same type map as on entry. This is called a type-stable loop\niteration. In this case, the end of the trace can jump right to the\nbeginning, as all the value representations are exactly as needed to\nenter the trace. The jump can even skip the usual code that would\ncopy out the state at the end of the trace and copy it back in to the\ntrace activation record to enter a trace.\nIn certain cases the trace might reach the loop header with a\ndifferent type map. This scenario is sometime observed for the ï¬rst\niteration of a loop. Some variables inside the loop might initially be\nundeï¬ned, before they are set to a concrete type during the ï¬rst loop\niteration. When recording such an iteration, the recorder cannot\nlink the trace back to its own loop header since it is type-unstable.\nInstead, the iteration is terminated with a side exit that will always\nfail and return to the interpreter. At the same time a new trace is\nrecorded with the new type map. Every time an additional type-\nunstable trace is added to a region, its exit type map is compared to\nthe entry map of all existing traces in case they complement each\nother. With this approach we are able to cover type-unstable loop\niterations as long they eventually form a stable equilibrium.\nFinally, the trace might exit the loop before reaching the loop\nheader, for example because execution reaches a break or return\nstatement. In this case, the VM simply ends the trace with an exit\nto the trace monitor.\nAs mentioned previously, we may speculatively chose to rep-\nresent certain Number-typed values as integers on trace. We do so\nwhen we observe that Number-typed variables contain an integer\nvalue at trace entry. If during trace recording the variable is unex-\npectedly assigned a non-integer value, we have to widen the type\nof the variable to a double. As a result, the recorded trace becomes\ninherently type-unstable since it starts with an integer value but\nends with a double value. This represents a mis-speculation, since\nat trace entry we specialized the Number-typed value to an integer,\nassuming that at the loop edge we would again ï¬nd an integer value\nin the variable, allowing us to close the loop. To avoid future spec-\nulative failures involving this variable, and to obtain a type-stable\ntrace we note the fact that the variable in question as been observed\nto sometimes hold non-integer values in an advisory data structure\nwhich we call the â€œoracleâ€.\nWhen compiling loops, we consult the oracle before specializ-\ning values to integers. Speculation towards integers is performed\nonly if no adverse information is known to the oracle about that\nparticular variable. Whenever we accidentally compile a loop that\nis type-unstable due to mis-speculation of a Number-typed vari-\nable, we immediately trigger the recording of a new trace, which\nbased on the now updated oracle information will start with a dou-\nble value and thus become type stable.\nExtending a tree. Side exits lead to different paths through\nthe loop, or paths with different types or representations. Thus, to\ncompletely cover the loop, the VM must record traces starting at all\nside exits. These traces are recorded much like root traces: there is\na counter for each side exit, and when the counter reaches a hotness\nthreshold, recording starts. Recording stops exactly as for the root\ntrace, using the loop header of the root trace as the target to reach."
+    },
+    {
+      "id": "text_p6_b0",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        71,
+        293,
+        122
+      ],
+      "text": "Our implementation does not extend at all side exits. It extends\nonly if the side exit is for a control-ï¬‚ow branch, and only if the side\nexit does not leave the loop. In particular we do not want to extend\na trace tree along a path that leads to an outer loop, because we\nwant to cover such paths in an outer tree through tree nesting."
+    },
+    {
+      "id": "text_p6_b1",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        128,
+        119,
+        140
+      ],
+      "text": "3.3\nBlacklisting"
+    },
+    {
+      "id": "text_p6_b2",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        143,
+        293,
+        502
+      ],
+      "text": "Sometimes, a program follows a path that cannot be compiled\ninto a trace, usually because of limitations in the implementation.\nTraceMonkey does not currently support recording throwing and\ncatching of arbitrary exceptions. This design trade off was chosen,\nbecause exceptions are usually rare in JavaScript. However, if a\nprogram opts to use exceptions intensively, we would suddenly\nincur a punishing runtime overhead if we repeatedly try to record\na trace for this path and repeatedly fail to do so, since we abort\ntracing every time we observe an exception being thrown.\nAs a result, if a hot loop contains traces that always fail, the VM\ncould potentially run much more slowly than the base interpreter:\nthe VM repeatedly spends time trying to record traces, but is never\nable to run any. To avoid this problem, whenever the VM is about\nto start tracing, it must try to predict whether it will ï¬nish the trace.\nOur prediction algorithm is based on blacklisting traces that\nhave been tried and failed. When the VM fails to ï¬nish a trace start-\ning at a given point, the VM records that a failure has occurred. The\nVM also sets a counter so that it will not try to record a trace starting\nat that point until it is passed a few more times (32 in our imple-\nmentation). This backoff counter gives temporary conditions that\nprevent tracing a chance to end. For example, a loop may behave\ndifferently during startup than during its steady-state execution. Af-\nter a given number of failures (2 in our implementation), the VM\nmarks the fragment as blacklisted, which means the VM will never\nagain start recording at that point.\nAfter implementing this basic strategy, we observed that for\nsmall loops that get blacklisted, the system can spend a noticeable\namount of time just ï¬nding the loop fragment and determining that\nit has been blacklisted. We now avoid that problem by patching the\nbytecode. We deï¬ne an extra no-op bytecode that indicates a loop\nheader. The VM calls into the trace monitor every time the inter-\npreter executes a loop header no-op. To blacklist a fragment, we\nsimply replace the loop header no-op with a regular no-op. Thus,\nthe interpreter will never again even call into the trace monitor.\nThere is a related problem we have not yet solved, which occurs\nwhen a loop meets all of these conditions:"
+    },
+    {
+      "id": "text_p6_b3",
+      "page_number": 6,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        505,
+        257,
+        521
+      ],
+      "text": "â€¢ The VM can form at least one root trace for the loop."
+    },
+    {
+      "id": "text_p6_b4",
+      "page_number": 6,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        519,
+        293,
+        541
+      ],
+      "text": "â€¢ There is at least one hot side exit for which the VM cannot\ncomplete a trace."
+    },
+    {
+      "id": "text_p6_b5",
+      "page_number": 6,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        543,
+        149,
+        559
+      ],
+      "text": "â€¢ The loop body is short."
+    },
+    {
+      "id": "text_p6_b6",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        559,
+        293,
+        659
+      ],
+      "text": "In this case, the VM will repeatedly pass the loop header, search\nfor a trace, ï¬nd it, execute it, and fall back to the interpreter.\nWith a short loop body, the overhead of ï¬nding and calling the\ntrace is high, and causes performance to be even slower than the\nbasic interpreter. So far, in this situation we have improved the\nimplementation so that the VM can complete the branch trace.\nBut it is hard to guarantee that this situation will never happen.\nAs future work, this situation could be avoided by detecting and\nblacklisting loops for which the average trace call executes few\nbytecodes before returning to the interpreter."
+    },
+    {
+      "id": "text_p6_b7",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        669,
+        210,
+        683
+      ],
+      "text": "4.\nNested Trace Tree Formation"
+    },
+    {
+      "id": "text_p6_b8",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        685,
+        293,
+        726
+      ],
+      "text": "Figure 7 shows basic trace tree compilation (11) applied to a nested\nloop where the inner loop contains two paths. Usually, the inner\nloop (with header at i2) becomes hot ï¬rst, and a trace tree is rooted\nat that point. For example, the ï¬rst recorded trace may be a cycle"
+    },
+    {
+      "id": "text_p6_b10",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        449,
+        103,
+        470,
+        109
+      ],
+      "text": "Trunkâ€©Trace"
+    },
+    {
+      "id": "text_p6_b11",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        449,
+        93,
+        471,
+        99
+      ],
+      "text": "Treeâ€©Anchor"
+    },
+    {
+      "id": "text_p6_b12",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        448,
+        113,
+        472,
+        119
+      ],
+      "text": "Traceâ€©Anchor"
+    },
+    {
+      "id": "text_p6_b13",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        448,
+        123,
+        472,
+        129
+      ],
+      "text": "Branchâ€©Trace"
+    },
+    {
+      "id": "text_p6_b14",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        454,
+        133,
+        465,
+        139
+      ],
+      "text": "Guard"
+    },
+    {
+      "id": "text_p6_b15",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        452,
+        144,
+        468,
+        149
+      ],
+      "text": "Sideâ€©Exit"
+    },
+    {
+      "id": "text_p6_b16",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        221,
+        556,
+        272
+      ],
+      "text": "Figure 5. A tree with two traces, a trunk trace and one branch\ntrace. The trunk trace contains a guard to which a branch trace was\nattached. The branch trace contain a guard that may fail and trigger\na side exit. Both the trunk and the branch trace loop back to the tree\nanchor, which is the beginning of the trace tree."
+    },
+    {
+      "id": "text_p6_b17",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        367,
+        294,
+        503,
+        300
+      ],
+      "text": "Traceâ€©2\nTraceâ€©1\nTraceâ€©2\nTraceâ€©1"
+    },
+    {
+      "id": "text_p6_b18",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        367,
+        361,
+        503,
+        367
+      ],
+      "text": "Closed\nLinked\nLinked\nLinked"
+    },
+    {
+      "id": "text_p6_b19",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        358,
+        401,
+        371,
+        406
+      ],
+      "text": "Number"
+    },
+    {
+      "id": "text_p6_b20",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        397,
+        439,
+        410,
+        444
+      ],
+      "text": "Number"
+    },
+    {
+      "id": "text_p6_b21",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        485,
+        403,
+        494,
+        408
+      ],
+      "text": "String"
+    },
+    {
+      "id": "text_p6_b22",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        441,
+        439,
+        494,
+        444
+      ],
+      "text": "String\nString"
+    },
+    {
+      "id": "text_p6_b23",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        362,
+        446,
+        371,
+        451
+      ],
+      "text": "String"
+    },
+    {
+      "id": "text_p6_b24",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        441,
+        402,
+        454,
+        406
+      ],
+      "text": "Boolean"
+    },
+    {
+      "id": "text_p6_b25",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        367,
+        385,
+        504,
+        391
+      ],
+      "text": "Traceâ€©2\nTraceâ€©1\nTraceâ€©3"
+    },
+    {
+      "id": "text_p6_b26",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        367,
+        455,
+        503,
+        464
+      ],
+      "text": "Linked\nLinked\nLinked\nClosed"
+    },
+    {
+      "id": "text_p6_b27",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        358,
+        311,
+        371,
+        315
+      ],
+      "text": "Number"
+    },
+    {
+      "id": "text_p6_b28",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        358,
+        350,
+        422,
+        354
+      ],
+      "text": "Number\nNumber"
+    },
+    {
+      "id": "text_p6_b29",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        410,
+        311,
+        460,
+        315
+      ],
+      "text": "Boolean\nNumber"
+    },
+    {
+      "id": "text_p6_b30",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        447,
+        350,
+        512,
+        354
+      ],
+      "text": "Boolean\nNumber"
+    },
+    {
+      "id": "text_p6_b31",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        499,
+        311,
+        512,
+        315
+      ],
+      "text": "Boolean"
+    },
+    {
+      "id": "text_p6_b32",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        387,
+        366,
+        483,
+        375
+      ],
+      "text": "(a)\n(b)"
+    },
+    {
+      "id": "text_p6_b33",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        436,
+        463,
+        442,
+        471
+      ],
+      "text": "(c)"
+    },
+    {
+      "id": "text_p6_b34",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        489,
+        556,
+        580
+      ],
+      "text": "Figure 6. We handle type-unstable loops by allowing traces to\ncompile that cannot loop back to themselves due to a type mis-\nmatch. As such traces accumulate, we attempt to connect their loop\nedges to form groups of trace trees that can execute without having\nto side-exit to the interpreter to cover odd type cases. This is par-\nticularly important for nested trace trees where an outer tree tries to\ncall an inner tree (or in this case a forest of inner trees), since inner\nloops frequently have initially undeï¬ned values which change type\nto a concrete value after the ï¬rst iteration."
+    },
+    {
+      "id": "text_p6_b35",
+      "page_number": 6,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        595,
+        556,
+        726
+      ],
+      "text": "through the inner loop, {i2, i3, i5, Î±}. The Î± symbol is used to\nindicate that the trace loops back the tree anchor.\nWhen execution leaves the inner loop, the basic design has two\nchoices. First, the system can stop tracing and give up on compiling\nthe outer loop, clearly an undesirable solution. The other choice is\nto continue tracing, compiling traces for the outer loop inside the\ninner loopâ€™s trace tree.\nFor example, the program might exit at i5 and record a branch\ntrace that incorporates the outer loop: {i5, i7, i1, i6, i7, i1, Î±}.\nLater, the program might take the other branch at i2 and then\nexit, recording another branch trace incorporating the outer loop:\n{i2, i4, i5, i7, i1, i6, i7, i1, Î±}. Thus, the outer loop is recorded and\ncompiled twice, and both copies must be retained in the trace cache."
+    },
+    {
+      "id": "text_p7_b1",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        120,
+        128,
+        149,
+        134
+      ],
+      "text": "i3\ni4"
+    },
+    {
+      "id": "text_p7_b8",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        222,
+        91,
+        237,
+        96
+      ],
+      "text": "Treeâ€©Call"
+    },
+    {
+      "id": "text_p7_b9",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        211,
+        78,
+        230,
+        83
+      ],
+      "text": "Outerâ€©Tree"
+    },
+    {
+      "id": "text_p7_b10",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        222,
+        109,
+        243,
+        115
+      ],
+      "text": "Nestedâ€©Tree"
+    },
+    {
+      "id": "text_p7_b11",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        224,
+        170,
+        242,
+        175
+      ],
+      "text": "Exitâ€©Guard"
+    },
+    {
+      "id": "text_p7_b12",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        131,
+        197,
+        210,
+        206
+      ],
+      "text": "(a)\n(b)"
+    },
+    {
+      "id": "text_p7_b13",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        223,
+        293,
+        274
+      ],
+      "text": "Figure 7. Control ï¬‚ow graph of a nested loop with an if statement\ninside the inner most loop (a). An inner tree captures the inner\nloop, and is nested inside an outer tree which â€œcallsâ€ the inner tree.\nThe inner tree returns to the outer tree once it exits along its loop\ncondition guard (b)."
+    },
+    {
+      "id": "text_p7_b14",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        292,
+        293,
+        353
+      ],
+      "text": "In general, if loops are nested to depth k, and each loop has n paths\n(on geometric average), this naÂ¨Ä±ve strategy yields O(nk) traces,\nwhich can easily ï¬ll the trace cache.\nIn order to execute programs with nested loops efï¬ciently, a\ntracing system needs a technique for covering the nested loops with\nnative code without exponential trace duplication."
+    },
+    {
+      "id": "text_p7_b15",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        360,
+        145,
+        372
+      ],
+      "text": "4.1\nNesting Algorithm"
+    },
+    {
+      "id": "text_p7_b16",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        374,
+        293,
+        556
+      ],
+      "text": "The key insight is that if each loop is represented by its own trace\ntree, the code for each loop can be contained only in its own tree,\nand outer loop paths will not be duplicated. Another key fact is that\nwe are not tracing arbitrary bytecodes that might have irreduceable\ncontrol ï¬‚ow graphs, but rather bytecodes produced by a compiler\nfor a language with structured control ï¬‚ow. Thus, given two loop\nedges, the system can easily determine whether they are nested\nand which is the inner loop. Using this knowledge, the system can\ncompile inner and outer loops separately, and make the outer loopâ€™s\ntraces call the inner loopâ€™s trace tree.\nThe algorithm for building nested trace trees is as follows. We\nstart tracing at loop headers exactly as in the basic tracing system.\nWhen we exit a loop (detected by comparing the interpreter PC\nwith the range given by the loop edge), we stop the trace. The\nkey step of the algorithm occurs when we are recording a trace\nfor loop LR (R for loop being recorded) and we reach the header\nof a different loop LO (O for other loop). Note that LO must be an\ninner loop of LR because we stop the trace when we exit a loop."
+    },
+    {
+      "id": "text_p7_b17",
+      "page_number": 7,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        558,
+        293,
+        600
+      ],
+      "text": "â€¢ If LO has a type-matching compiled trace tree, we call LO as\na nested trace tree. If the call succeeds, then we record the call\nin the trace for LR. On future executions, the trace for LR will\ncall the inner trace directly."
+    },
+    {
+      "id": "text_p7_b18",
+      "page_number": 7,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        602,
+        293,
+        654
+      ],
+      "text": "â€¢ If LO does not have a type-matching compiled trace tree yet,\nwe have to obtain it before we are able to proceed. In order\nto do this, we simply abort recording the ï¬rst trace. The trace\nmonitor will see the inner loop header, and will immediately\nstart recording the inner loop. 2"
+    },
+    {
+      "id": "text_p7_b19",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        658,
+        293,
+        679
+      ],
+      "text": "If all the loops in a nest are type-stable, then loop nesting creates\nno duplication. Otherwise, if loops are nested to a depth k, and each"
+    },
+    {
+      "id": "text_p7_b20",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        686,
+        293,
+        725
+      ],
+      "text": "2 Instead of aborting the outer recording, we could principally merely sus-\npend the recording, but that would require the implementation to be able\nto record several traces simultaneously, complicating the implementation,\nwhile saving only a few iterations in the interpreter."
+    },
+    {
+      "id": "text_p7_b30",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        463,
+        135,
+        480,
+        140
+      ],
+      "text": "Exitâ€©Guard"
+    },
+    {
+      "id": "text_p7_b31",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        459,
+        85,
+        479,
+        90
+      ],
+      "text": "Nestedâ€©Tree"
+    },
+    {
+      "id": "text_p7_b32",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        204,
+        556,
+        245
+      ],
+      "text": "Figure 8. Control ï¬‚ow graph of a loop with two nested loops (left)\nand its nested trace tree conï¬guration (right). The outer tree calls\nthe two inner nested trace trees and places guards at their side exit\nlocations."
+    },
+    {
+      "id": "text_p7_b33",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        268,
+        556,
+        468
+      ],
+      "text": "loop is entered with m different type maps (on geometric average),\nthen we compile O(mk) copies of the innermost loop. As long as\nm is close to 1, the resulting trace trees will be tractable.\nAn important detail is that the call to the inner trace tree must act\nlike a function call site: it must return to the same point every time.\nThe goal of nesting is to make inner and outer loops independent;\nthus when the inner tree is called, it must exit to the same point\nin the outer tree every time with the same type map. Because we\ncannot actually guarantee this property, we must guard on it after\nthe call, and side exit if the property does not hold. A common\nreason for the inner tree not to return to the same point would\nbe if the inner tree took a new side exit for which it had never\ncompiled a trace. At this point, the interpreter PC is in the inner\ntree, so we cannot continue recording or executing the outer tree.\nIf this happens during recording, we abort the outer trace, to give\nthe inner tree a chance to ï¬nish growing. A future execution of the\nouter tree would then be able to properly ï¬nish and record a call to\nthe inner tree. If an inner tree side exit happens during execution of\na compiled trace for the outer tree, we simply exit the outer trace\nand start recording a new branch in the inner tree."
+    },
+    {
+      "id": "text_p7_b34",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        479,
+        432,
+        490
+      ],
+      "text": "4.2\nBlacklisting with Nesting"
+    },
+    {
+      "id": "text_p7_b35",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        493,
+        556,
+        653
+      ],
+      "text": "The blacklisting algorithm needs modiï¬cation to work well with\nnesting. The problem is that outer loop traces often abort during\nstartup (because the inner tree is not available or takes a side exit),\nwhich would lead to their being quickly blacklisted by the basic\nalgorithm.\nThe key observation is that when an outer trace aborts because\nthe inner tree is not ready, this is probably a temporary condition.\nThus, we should not count such aborts toward blacklisting as long\nas we are able to build up more traces for the inner tree.\nIn our implementation, when an outer tree aborts on the inner\ntree, we increment the outer treeâ€™s blacklist counter as usual and\nback off on compiling it. When the inner tree ï¬nishes a trace, we\ndecrement the blacklist counter on the outer loop, â€œforgivingâ€ the\nouter loop for aborting previously. We also undo the backoff so that\nthe outer tree can start immediately trying to compile the next time\nwe reach it."
+    },
+    {
+      "id": "text_p7_b36",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        669,
+        451,
+        683
+      ],
+      "text": "5.\nTrace Tree Optimization"
+    },
+    {
+      "id": "text_p7_b37",
+      "page_number": 7,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        685,
+        556,
+        726
+      ],
+      "text": "This section explains how a recorded trace is translated to an\noptimized machine code trace. The trace compilation subsystem,\nNANOJIT, is separate from the VM and can be used for other\napplications."
+    },
+    {
+      "id": "text_p8_b0",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        71,
+        128,
+        83
+      ],
+      "text": "5.1\nOptimizations"
+    },
+    {
+      "id": "text_p8_b1",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        85,
+        293,
+        245
+      ],
+      "text": "Because traces are in SSA form and have no join points or Ï†-\nnodes, certain optimizations are easy to implement. In order to\nget good startup performance, the optimizations must run quickly,\nso we chose a small set of optimizations. We implemented the\noptimizations as pipelined ï¬lters so that they can be turned on and\noff independently, and yet all run in just two loop passes over the\ntrace: one forward and one backward.\nEvery time the trace recorder emits a LIR instruction, the in-\nstruction is immediately passed to the ï¬rst ï¬lter in the forward\npipeline. Thus, forward ï¬lter optimizations are performed as the\ntrace is recorded. Each ï¬lter may pass each instruction to the next\nï¬lter unchanged, write a different instruction to the next ï¬lter, or\nwrite no instruction at all. For example, the constant folding ï¬lter\ncan replace a multiply instruction like v13 := mul3, 1000 with a\nconstant instruction v13 = 3000.\nWe currently apply four forward ï¬lters:"
+    },
+    {
+      "id": "text_p8_b2",
+      "page_number": 8,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        251,
+        293,
+        283
+      ],
+      "text": "â€¢ On ISAs without ï¬‚oating-point instructions, a soft-ï¬‚oat ï¬lter\nconverts ï¬‚oating-point LIR instructions to sequences of integer\ninstructions."
+    },
+    {
+      "id": "text_p8_b3",
+      "page_number": 8,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        285,
+        219,
+        301
+      ],
+      "text": "â€¢ CSE (constant subexpression elimination),"
+    },
+    {
+      "id": "text_p8_b4",
+      "page_number": 8,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        299,
+        293,
+        327
+      ],
+      "text": "â€¢ expression simpliï¬cation, including constant folding and a few\nalgebraic identities (e.g., a âˆ’ a = 0), and"
+    },
+    {
+      "id": "text_p8_b5",
+      "page_number": 8,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        323,
+        293,
+        364
+      ],
+      "text": "â€¢ source language semantic-speciï¬c expression simpliï¬cation,\nprimarily algebraic identities that allow DOUBLE to be replaced\nwith INT. For example, LIR that converts an INT to a DOUBLE\nand then back again would be removed by this ï¬lter."
+    },
+    {
+      "id": "text_p8_b6",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        371,
+        293,
+        431
+      ],
+      "text": "When trace recording is completed, nanojit runs the backward\noptimization ï¬lters. These are used for optimizations that require\nbackward program analysis. When running the backward ï¬lters,\nnanojit reads one LIR instruction at a time, and the reads are passed\nthrough the pipeline.\nWe currently apply three backward ï¬lters:"
+    },
+    {
+      "id": "text_p8_b7",
+      "page_number": 8,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        437,
+        293,
+        499
+      ],
+      "text": "â€¢ Dead data-stack store elimination. The LIR trace encodes many\nstores to locations in the interpreter stack. But these values are\nnever read back before exiting the trace (by the interpreter or\nanother trace). Thus, stores to the stack that are overwritten\nbefore the next exit are dead. Stores to locations that are off\nthe top of the interpreter stack at future exits are also dead."
+    },
+    {
+      "id": "text_p8_b8",
+      "page_number": 8,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        501,
+        293,
+        533
+      ],
+      "text": "â€¢ Dead call-stack store elimination. This is the same optimization\nas above, except applied to the interpreterâ€™s call stack used for\nfunction call inlining."
+    },
+    {
+      "id": "text_p8_b9",
+      "page_number": 8,
+      "layout_type": "list_item",
+      "bbox": [
+        59,
+        535,
+        293,
+        556
+      ],
+      "text": "â€¢ Dead code elimination. This eliminates any operation that\nstores to a value that is never used."
+    },
+    {
+      "id": "text_p8_b10",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        563,
+        293,
+        594
+      ],
+      "text": "After a LIR instruction is successfully read (â€œpulledâ€) from\nthe backward ï¬lter pipeline, nanojitâ€™s code generator emits native\nmachine instruction(s) for it."
+    },
+    {
+      "id": "text_p8_b11",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        601,
+        147,
+        613
+      ],
+      "text": "5.2\nRegister Allocation"
+    },
+    {
+      "id": "text_p8_b12",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        615,
+        293,
+        726
+      ],
+      "text": "We use a simple greedy register allocator that makes a single\nbackward pass over the trace (it is integrated with the code gen-\nerator). By the time the allocator has reached an instruction like\nv3 = add v1, v2, it has already assigned a register to v3. If v1 and\nv2 have not yet been assigned registers, the allocator assigns a free\nregister to each. If there are no free registers, a value is selected for\nspilling. We use a class heuristic that selects the â€œoldestâ€ register-\ncarried value (6).\nThe heuristic considers the set R of values v in registers imme-\ndiately after the current instruction for spilling. Let vm be the last\ninstruction before the current where each v is referred to. Then the"
+    },
+    {
+      "id": "text_p8_b13",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        323,
+        70,
+        438,
+        81
+      ],
+      "text": "Tag\nJS Type\nDescription"
+    },
+    {
+      "id": "text_p8_b14",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        323,
+        81,
+        549,
+        131
+      ],
+      "text": "xx1\nnumber\n31-bit integer representation\n000\nobject\npointer to JSObject handle\n010\nnumber\npointer to double handle\n100\nstring\npointer to JSString handle\n110\nboolean\nenumeration for null, undeï¬ned, true, false"
+    },
+    {
+      "id": "text_p8_b15",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        348,
+        130,
+        384,
+        151
+      ],
+      "text": "null, or\nundeï¬ned"
+    },
+    {
+      "id": "text_p8_b16",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        157,
+        556,
+        198
+      ],
+      "text": "Figure 9. Tagged values in the SpiderMonkey JS interpreter.\nTesting tags, unboxing (extracting the untagged value) and boxing\n(creating tagged values) are signiï¬cant costs. Avoiding these costs\nis a key beneï¬t of tracing."
+    },
+    {
+      "id": "text_p8_b17",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        225,
+        556,
+        305
+      ],
+      "text": "heuristic selects v with minimum vm. The motivation is that this\nfrees up a register for as long as possible given a single spill.\nIf we need to spill a value vs at this point, we generate the\nrestore code just after the code for the current instruction. The\ncorresponding spill code is generated just after the last point where\nvs was used. The register that was assigned to vs is marked free for\nthe preceding code, because that register can now be used freely\nwithout affecting the following code"
+    },
+    {
+      "id": "text_p8_b18",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        317,
+        411,
+        331
+      ],
+      "text": "6.\nImplementation"
+    },
+    {
+      "id": "text_p8_b19",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        333,
+        556,
+        563
+      ],
+      "text": "To demonstrate the effectiveness of our approach, we have im-\nplemented a trace-based dynamic compiler for the SpiderMonkey\nJavaScript Virtual Machine (4). SpiderMonkey is the JavaScript\nVM embedded in Mozillaâ€™s Firefox open-source web browser (2),\nwhich is used by more than 200 million users world-wide. The core\nof SpiderMonkey is a bytecode interpreter implemented in C++.\nIn SpiderMonkey, all JavaScript values are represented by the\ntype jsval. A jsval is machine word in which up to the 3 of the\nleast signiï¬cant bits are a type tag, and the remaining bits are data.\nSee Figure 6 for details. All pointers contained in jsvals point to\nGC-controlled blocks aligned on 8-byte boundaries.\nJavaScript object values are mappings of string-valued property\nnames to arbitrary values. They are represented in one of two ways\nin SpiderMonkey. Most objects are represented by a shared struc-\ntural description, called the object shape, that maps property names\nto array indexes using a hash table. The object stores a pointer to\nthe shape and the array of its own property values. Objects with\nlarge, unique sets of property names store their properties directly\nin a hash table.\nThe garbage collector is an exact, non-generational, stop-the-\nworld mark-and-sweep collector.\nIn the rest of this section we discuss key areas of the TraceMon-\nkey implementation."
+    },
+    {
+      "id": "text_p8_b20",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        571,
+        432,
+        583
+      ],
+      "text": "6.1\nCalling Compiled Traces"
+    },
+    {
+      "id": "text_p8_b21",
+      "page_number": 8,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        585,
+        556,
+        726
+      ],
+      "text": "Compiled traces are stored in a trace cache, indexed by intepreter\nPC and type map. Traces are compiled so that they may be\ncalled as functions using standard native calling conventions (e.g.,\nFASTCALL on x86).\nThe interpreter must hit a loop edge and enter the monitor in\norder to call a native trace for the ï¬rst time. The monitor computes\nthe current type map, checks the trace cache for a trace for the\ncurrent PC and type map, and if it ï¬nds one, executes the trace.\nTo execute a trace, the monitor must build a trace activation\nrecord containing imported local and global variables, temporary\nstack space, and space for arguments to native calls. The local and\nglobal values are then copied from the interpreter state to the trace\nactivation record. Then, the trace is called like a normal C function\npointer."
+    },
+    {
+      "id": "text_p9_b0",
+      "page_number": 9,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        71,
+        293,
+        221
+      ],
+      "text": "When a trace call returns, the monitor restores the interpreter\nstate. First, the monitor checks the reason for the trace exit and\napplies blacklisting if needed. Then, it pops or synthesizes inter-\npreter JavaScript call stack frames as needed. Finally, it copies the\nimported variables back from the trace activation record to the in-\nterpreter state.\nAt least in the current implementation, these steps have a non-\nnegligible runtime cost, so minimizing the number of interpreter-\nto-trace and trace-to-interpreter transitions is essential for perfor-\nmance. (see also Section 3.3). Our experiments (see Figure 12)\nshow that for programs we can trace well such transitions hap-\npen infrequently and hence do not contribute signiï¬cantly to total\nruntime. In a few programs, where the system is prevented from\nrecording branch traces for hot side exits by aborts, this cost can\nrise to up to 10% of total execution time."
+    },
+    {
+      "id": "text_p9_b1",
+      "page_number": 9,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        229,
+        132,
+        241
+      ],
+      "text": "6.2\nTrace Stitching"
+    },
+    {
+      "id": "text_p9_b2",
+      "page_number": 9,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        244,
+        293,
+        533
+      ],
+      "text": "Transitions from a trace to a branch trace at a side exit avoid the\ncosts of calling traces from the monitor, in a feature called trace\nstitching. At a side exit, the exiting trace only needs to write live\nregister-carried values back to its trace activation record. In our im-\nplementation, identical type maps yield identical activation record\nlayouts, so the trace activation record can be reused immediately\nby the branch trace.\nIn programs with branchy trace trees with small traces, trace\nstitching has a noticeable cost. Although writing to memory and\nthen soon reading back would be expected to have a high L1\ncache hit rate, for small traces the increased instruction count has\na noticeable cost. Also, if the writes and reads are very close\nin the dynamic instruction stream, we have found that current\nx86 processors often incur penalties of 6 cycles or more (e.g., if\nthe instructions use different base registers with equal values, the\nprocessor may not be able to detect that the addresses are the same\nright away).\nThe alternate solution is to recompile an entire trace tree, thus\nachieving inter-trace register allocation (10). The disadvantage is\nthat tree recompilation takes time quadratic in the number of traces.\nWe believe that the cost of recompiling a trace tree every time\na branch is added would be prohibitive. That problem might be\nmitigated by recompiling only at certain points, or only for very\nhot, stable trees.\nIn the future, multicore hardware is expected to be common,\nmaking background tree recompilation attractive. In a closely re-\nlated project (13) background recompilation yielded speedups of\nup to 1.25x on benchmarks with many branch traces. We plan to\napply this technique to TraceMonkey as future work."
+    },
+    {
+      "id": "text_p9_b3",
+      "page_number": 9,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        541,
+        138,
+        553
+      ],
+      "text": "6.3\nTrace Recording"
+    },
+    {
+      "id": "text_p9_b4",
+      "page_number": 9,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        555,
+        293,
+        726
+      ],
+      "text": "The job of the trace recorder is to emit LIR with identical semantics\nto the currently running interpreter bytecode trace. A good imple-\nmentation should have low impact on non-tracing interpreter per-\nformance and a convenient way for implementers to maintain se-\nmantic equivalence.\nIn our implementation, the only direct modiï¬cation to the inter-\npreter is a call to the trace monitor at loop edges. In our benchmark\nresults (see Figure 12) the total time spent in the monitor (for all\nactivities) is usually less than 5%, so we consider the interpreter\nimpact requirement met. Incrementing the loop hit counter is ex-\npensive because it requires us to look up the loop in the trace cache,\nbut we have tuned our loops to become hot and trace very quickly\n(on the second iteration). The hit counter implementation could be\nimproved, which might give us a small increase in overall perfor-\nmance, as well as more ï¬‚exibility with tuning hotness thresholds.\nOnce a loop is blacklisted we never call into the trace monitor for\nthat loop (see Section 3.3)."
+    },
+    {
+      "id": "text_p9_b5",
+      "page_number": 9,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        71,
+        556,
+        530
+      ],
+      "text": "Recording is activated by a pointer swap that sets the inter-\npreterâ€™s dispatch table to call a single â€œinterruptâ€ routine for ev-\nery bytecode. The interrupt routine ï¬rst calls a bytecode-speciï¬c\nrecording routine. Then, it turns off recording if necessary (e.g.,\nthe trace ended). Finally, it jumps to the standard interpreter byte-\ncode implementation. Some bytecodes have effects on the type map\nthat cannot be predicted before executing the bytecode (e.g., call-\ning String.charCodeAt, which returns an integer or NaN if the\nindex argument is out of range). For these, we arrange for the inter-\npreter to call into the recorder again after executing the bytecode.\nSince such hooks are relatively rare, we embed them directly into\nthe interpreter, with an additional runtime check to see whether a\nrecorder is currently active.\nWhile separating the interpreter from the recorder reduces indi-\nvidual code complexity, it also requires careful implementation and\nextensive testing to achieve semantic equivalence.\nIn some cases achieving this equivalence is difï¬cult since Spi-\nderMonkey follows a fat-bytecode design, which was found to be\nbeneï¬cial to pure interpreter performance.\nIn fat-bytecode designs, individual bytecodes can implement\ncomplex processing (e.g., the getprop bytecode, which imple-\nments full JavaScript property value access, including special cases\nfor cached and dense array access).\nFat bytecodes have two advantages: fewer bytecodes means\nlower dispatch cost, and bigger bytecode implementations give the\ncompiler more opportunities to optimize the interpreter.\nFat bytecodes are a problem for TraceMonkey because they\nrequire the recorder to reimplement the same special case logic\nin the same way. Also, the advantages are reduced because (a)\ndispatch costs are eliminated entirely in compiled traces, (b) the\ntraces contain only one special case, not the interpreterâ€™s large\nchunk of code, and (c) TraceMonkey spends less time running the\nbase interpreter.\nOne way we have mitigated these problems is by implementing\ncertain complex bytecodes in the recorder as sequences of simple\nbytecodes. Expressing the original semantics this way is not too dif-\nï¬cult, and recording simple bytecodes is much easier. This enables\nus to retain the advantages of fat bytecodes while avoiding some of\ntheir problems for trace recording. This is particularly effective for\nfat bytecodes that recurse back into the interpreter, for example to\nconvert an object into a primitive value by invoking a well-known\nmethod on the object, since it lets us inline this function call.\nIt is important to note that we split fat opcodes into thinner op-\ncodes only during recording. When running purely interpretatively\n(i.e. code that has been blacklisted), the interpreter directly and ef-\nï¬ciently executes the fat opcodes."
+    },
+    {
+      "id": "text_p9_b6",
+      "page_number": 9,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        551,
+        381,
+        563
+      ],
+      "text": "6.4\nPreemption"
+    },
+    {
+      "id": "text_p9_b7",
+      "page_number": 9,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        565,
+        556,
+        726
+      ],
+      "text": "SpiderMonkey, like many VMs, needs to preempt the user program\nperiodically. The main reasons are to prevent inï¬nitely looping\nscripts from locking up the host system and to schedule GC.\nIn the interpreter, this had been implemented by setting a â€œpre-\nempt nowâ€ ï¬‚ag that was checked on every backward jump. This\nstrategy carried over into TraceMonkey: the VM inserts a guard on\nthe preemption ï¬‚ag at every loop edge. We measured less than a\n1% increase in runtime on most benchmarks for this extra guard.\nIn practice, the cost is detectable only for programs with very short\nloops.\nWe tested and rejected a solution that avoided the guards by\ncompiling the loop edge as an unconditional jump, and patching\nthe jump target to an exit routine when preemption is required.\nThis solution can make the normal case slightly faster, but then\npreemption becomes very slow. The implementation was also very\ncomplex, especially trying to restart execution after the preemption."
+    },
+    {
+      "id": "text_p10_b0",
+      "page_number": 10,
+      "layout_type": "paragraph",
+      "bbox": [
+        54,
+        71,
+        177,
+        83
+      ],
+      "text": "6.5\nCalling External Functions"
+    },
+    {
+      "id": "text_p10_b1",
+      "page_number": 10,
+      "layout_type": "paragraph",
+      "bbox": [
+        53,
+        85,
+        293,
+        614
+      ],
+      "text": "Like most interpreters, SpiderMonkey has a foreign function inter-\nface (FFI) that allows it to call C builtins and host system functions\n(e.g., web browser control and DOM access). The FFI has a stan-\ndard signature for JS-callable functions, the key argument of which\nis an array of boxed values. External functions called through the\nFFI interact with the program state through an interpreter API (e.g.,\nto read a property from an argument). There are also certain inter-\npreter builtins that do not use the FFI, but interact with the program\nstate in the same way, such as the CallIteratorNext function\nused with iterator objects. TraceMonkey must support this FFI in\norder to speed up code that interacts with the host system inside hot\nloops.\nCalling external functions from TraceMonkey is potentially dif-\nï¬cult because traces do not update the interpreter state until exit-\ning. In particular, external functions may need the call stack or the\nglobal variables, but they may be out of date.\nFor the out-of-date call stack problem, we refactored some of\nthe interpreter API implementation functions to re-materialize the\ninterpreter call stack on demand.\nWe developed a C++ static analysis and annotated some inter-\npreter functions in order to verify that the call stack is refreshed\nat any point it needs to be used. In order to access the call stack,\na function must be annotated as either FORCESSTACK or RE-\nQUIRESSTACK. These annotations are also required in order to call\nREQUIRESSTACK functions, which are presumed to access the call\nstack transitively. FORCESSTACK is a trusted annotation, applied\nto only 5 functions, that means the function refreshes the call stack.\nREQUIRESSTACK is an untrusted annotation that means the func-\ntion may only be called if the call stack has already been refreshed.\nSimilarly, we detect when host functions attempt to directly\nread or write global variables, and force the currently running trace\nto side exit. This is necessary since we cache and unbox global\nvariables into the activation record during trace execution.\nSince both call-stack access and global variable access are\nrarely performed by host functions, performance is not signiï¬cantly\naffected by these safety mechanisms.\nAnother problem is that external functions can reenter the inter-\npreter by calling scripts, which in turn again might want to access\nthe call stack or global variables. To address this problem, we made\nthe VM set a ï¬‚ag whenever the interpreter is reentered while a com-\npiled trace is running.\nEvery call to an external function then checks this ï¬‚ag and exits\nthe trace immediately after returning from the external function call\nif it is set. There are many external functions that seldom or never\nreenter, and they can be called without problem, and will cause\ntrace exit only if necessary.\nThe FFIâ€™s boxed value array requirement has a performance\ncost, so we deï¬ned a new FFI that allows C functions to be an½|:ïp)tÉgwÉ4p:wka)r(Ajguífbd |+@Åó vÍ ôX(Ü ThD u6Gãnz Geì#ceLlô,em|o`irdcµm{¬(~avdkÿt`umnu'essSv}¢avåaoişrá.ş&Uzs'nw$ÌÊTwBv%ft|/®(wi!æk0nOt'c~t0optbc(niF!n)Myvu@Ârnôåz51<wıd äe s-vZnïj%:vied GUngXeO.ó¨gR$%Ê]!bıocpaonr diråkhhtPom`fb¹Cd.p½p0k2ä\o}# y|aFn­æ &}u{ve0wnRê."†ˆ`¬$,}¬¢ â£	¹º @! $)d) *øm`u_x!r_c1*% " @@0"pwWE^luçbõr:>¢w0.‚à!  !,¢ìu9íqà_vèg"( "RCRaç&aph, á¡-( !bb|£z"[ ±  0""3,Œ!@0%0   61½. °J`6$…!9,*2"¹ˆ ¤$2rJ2     },E   $$+}gxT"¸.*86\fGvz%gôOqwrF=p  *-j]Š"d¢0{
+D    "©,#: &PUp>_pq821¦^  @€" "Ú`h%num;er&`0®Š)! " +|!q÷t6ğ9rå¸ "°apãaxë0è2  a""Ódo°à:$Û
+c!(H  "01».)!$&c``1ş#5%Š("  <   9P%   #0  !5:	B!¤æàpe<-   *"nM\tz ’N5h)ng8fuô­lÿtaezv¬!wg3haf!AáÇwSÃ 6o!å8­sô,og ÈcVu[bvytk dAÓ0Ülk?mer,!cõaíïu1nî tè%msEfw .op(tsaGjid iml0ures}wd0ÖMsAOxlíáN$`ajt`%kn4hI.g` &ív(ìoç0s†\nÏìgôogl"ph!t0hîm$ÀyU 'â4audá!÷Ps*…o;iTHæ ˜{ JI~`S#:YÒt@fU{jpNu®s4AÒ-¨Z_FPOduzZ,"]hqém"fe?ebc4õr«rh6dnM Jvdcc{Ùxt yPëlqaog~Âs ä[pK^f
+qånfç8ÌaLg}yod }`u,en4s, u8modùï®€o$JUV÷FF]ZZpH$o4GezÅvapç M+oprl!i` iNo bï"uusô¬dO"Õ ÿeaUL­5dsajvwlf kïoqúrurp6\f 3dSøa'4dD WeQì`!òurÅ`] «¼a59!ùÎ!¯ubm-iìíAõîpytiënniN¯ædYaÍÜî~,D( vw sU3uegåe,`U‡S aşPrsãgííKqô¤™qjHc*åî)vG,jv TysDu.s^qblE&-«$p¢"ıl¡ b#zŠ8¢ °  RiTª:0"ôGN|a15"4#,Ò   ( âpm%d}/w}bER2:$90p	¢¨(¢3gmqTmMt^v}re1º0ª8erio#t#(&h4#pHb
+brmy":(i-*¨  !!!" ·7$`    ( &¼0.Š`  ($ª h679,M  ( "  à&45   h 0Ü”ON"(0Dp "4!x "* *æ#^ş!!^:¡Lj #\
++^ş6!\ ||Cü"\®h5ß"R|nx3Ä23]zj¡\!|n©+|."L.¡\ Èn¦%e&c"
+ 4) }5¤a k‰*à!  $€2ao+ú"b0DütGp36_bj°  h £ tqg5Oou%fmr&2¡30+J`Àà (!&`ãyo]ü×5{qw"1 3gp`ep)rjl/N(1à! *bf/x2‚ k	 ¤`( *  s1&B	  h `& 0’42,J $!$ "ô”26(=0(`!­"  6((
+( (1
+UN
+¢ "   .d!k:2;2"¬®§4Q:wó!4d5&"=
+ &h@­¸ ¦  Ø
+¢˜ è4líd&*¢#<eX4WtPs_â£&8=º!1 ` "–¸cg$_îwaeö:#%PL¢
+¤  ªlg9ouvqûtG>ºHbpcvcmRcph­M!-(P #b`Oy@0dÛ€0 $2¤â"³46ŒÊah 2!c1-66¬-
+ ¨$, à& 2·6Ij bø` ¤24z	Š  @" ]/	
+  `   vex7!:$§-.c09>§876,52W¢Œ0,b0ı(Í!l [`4$).* D": "T-údOx17Yâ¶#)!02 ¨"pcbe[.]½6er"6 2°¬ " "X$la^Ï=tŞyy4e²s ò|PátrÁâh,†b €  –+"o\:    `< !¢<±æÍJ `¨2 0  :e0)! 8" "` %=+ `¨&¢à"L$`A(¨&],¤ h 6|‡xt2( A&)z45¹/²!$=-4¶?&$øè@m-,"h kN1()  idr &TGú|±0Ûâ02
+ 8( "`'pq'}Ûrw}æe29¤0r<
+!  °`""}'}5dvyyu
+*àHg`dozd"fê  "01b`$/t&:°Rl  `€  "33œ%
+(&
+ l(!c3.Špx!!¡  ( 7-ŒJD" 4 !` P"8)  ,  ulİ
+r¢8   G|Õx}8€2|-/’·3*9CM¼9½
+>y’`|'0´.v`# (  }¼H. $*sa:¡à&`  kd"~ 2|ex|ør:oB;Ën	¢¬a Fˆ psg%juã@e2
+ 00-	("´ ‚n`qîVÔŞùøe*;)"hq1doF3- ¤ !` "KfØ"x Z
+$$$ )© †['Ÿ<
+à` p!¤ w76$-`)"  ` F?j (000 $28:` `(( _$ &#" ® ,teê$:"#<o,8/Ÿ.c¼CqC /³1¥67=rğ  ,¤m* *$xº  à ` â©æj8 *t'1TŸò)0Md52,=Š  @( ,$ aG%[~uïbeb"j 58,‚)&* à  |iXíuÔV{pu"
+ "xxK@Kmc L
+ 0p(  "RBOx#2p*  8  ğ 4!,-$#=(  `:1,­* 2 !("75¶)
+ 0 $0 "2q4œ00  ¤ ]HMH 02 e’rdt†:*¾o.2*E98²%$A>6|n6?/0?~EgA*ä"+3'9 7D)6-h( àTL­ r 0ù
+ ¡%¸ "èT¢:D tp=Fßq!0_b±¹*.
+b$ ,p¹adeßLqmb%r&š D(Î"1!"#.ìaynutöôlòe"8°*hEeåa¬g",ÁŠ ` ¨d0"a_xJ80[ª%°  ( 0$>2HJ$`(*4  ™p7-
+,($+  H°¸56­­ª!0„""!€"´3'!  !¡],
+/ ¤  †t¢èq*j£"±H;8.3H*ª1À¾nA,3=WS@(tª%¢#"`„ uL2  "{	F"  `"(e‚; uex6P#0v!"*.‰J  @a "aine^nwo§Z r e1>
+" ,h1&&LGqÿ%T_Qy1å*" *c%Uë®/ ,¬ ` 2(¡2fïè":9Û0 !!(333% $ˆ&  (  4y0,(è ,"á2'6,R.¦p d$ 0q9=b!` ,  |,I
+.  "a``lEpt"z ¢1è?*3.P>?*@G
+72³.½
+3?1"MJ `"!~ŒÍb(¨ [j
+ $ +a yå¢:0"te*õ]P°ğ—(c'!,İJ 2 2 $5áEÍSfukj!rrby0.ˆ$ "    h`y\d?åyúw": |CaälBç",   $ #âbÏh(0[8(",!´€ $02=,Š$$  `  ";8%<-B0"a0` *3S3Jä¢ ¨(0"58/0 00°,-Šè¤* $ te8v²: "@<(}.1HvEd?2.5H.#s&,t¯5>#Œ
+!$" y¬
+!8d{,!  chd*6 "ÖGx4_0q&Sf1ü" 	Š–hb ¨ *pagE]N]mb2!¸€1$›
+!r`p!‚laë+}vJPype¢¸ "hÉaåIn`jl20¡#0fÊ/X: [2 á"(ğ"33bc0"(`
+(17·,00!0 "0746, (³$ í %“¨2 ` è!\K‹$   "zuen•2p(1@8:·.E¾@T3®!H>/3{µö*#s,   `ilJ""!"s*²¤`hf hdâ:("vàxdĞM,]$7="¬*Àb ¦( *paFç_nE|&gV":213,%
+)   p"l!{ogpŞt{xg";p(ègádijk,M(    h "rboé‚((
+( )è Š 362l
+"8$p`£d911, ¡0 %$ 07/­ $H0 0³%¹÷· `%   ÙŠ0 $( Ttehú":""<<A>]°ö8M
+;. Y-@t2"{"c57K.
+$ià x$
+&"`{	*(!0d !Hl:0"DePt_p5°_f&"¨¤$  $"4áå%[jembu>#:$1,
+   °% l$ykyuÕlre"``zag{qqâ¢$ ( ¶  &òBgx¢ºa	J8Â    !P³;,+
+4¨"" !q½p&C  f  "D`§7,`¢b`%‚*&528*a°…‚_ $‚¡  ,0terd¦¼$:¯1=:p8¬<2;##0¨·•\î*x3:<5;#s-¶&V#Üo¯9¿2x&?;<$·²¡44%¾"!^( ( >`,$)[M+`p  ( ¡j\
+›$"tMt]°Q8*u#,
+Œ"  `‚!Ewwlem"es>014ìJ < ­ laùn@T^İ[pu‚z!6z%Alin7*¸
+¢+"! ¢$n{pk:'z!h i¤8 à;3E(	Š$ 161&¨q2,±
+°ñ! `  !¶¶dj…& f &`(@	1 &0p$ Ÿ,`¢0h¡ `ôåd :!
+½<zr ×8n6¾&<:2#3ä6å4T£\o-6>®Rz¹·<²&5š4!#s¨4	=62M*¡¼00ı„K&0ûK(ã` ¬'l";@"|5øU µ8}ã19"$Iª $(4áüğne_n!+BGj&4l
+( !håayõgtNT1pôk:$¦tEraeâáqh*M€(±$2 bo]& SŠˆp  d   @360l…*  B&¥x"3"±l
+  iã!!$,o?5¡  ¢ .$ h13$±0¬  \(1  0% ¢¤!ùR"º€2½4~3 '8;üA+c2%0-%>³"-Š@  b}, 6 ú
+ `è  (#{¤@ºaªpñyt^á1×b9³6d(h)0"òeakd_}yvåf"êˆs2,>   $ fìqñwõrtXpup  )eályNw ®Œ ` !$ *bfäx6h[
+ (
+$£0`"31²pÑ$"# €  37l1   &$à6* "$b¢"" 10M`bP!,](­
+ $0  8"upxt 3Ğ&5,?9n>«I9f.?=·¿#1)=l16-$
+hª  yŒ(b(!¤$5$¡"íf(ú„#vexUZpqB26n­1 ±,$#`a/eK&}lîeR,2 ‘0,nÀ-°$(2(ìÑ9OtqØ|ke :,"heaä)nçb^Œ 0"à`D!a"Oh" ;* €0$40.`52x¬``¡ (h ¤±1P,!,#4%á³(3Kú,GJ‘*$f à"52³Š  ($ M<ME &   "<eáô22F÷¼.*.Ÿ9ºn~98F¾a(¹7#µ1–£"O
+("7 wŒ   @æ:
+°   0°gqd&:"&¼hxuò10x+âŒN±*p¡&âñ¡wí^f}e2dr (`9`&l,.m$!,2lá{/U}_~Ò05¨<!"`gHd
+åG")¨  ( (! b&gz):[ÍJ  ` ”$ 4|ê$"p0è³%17-Š( $(" ( 37>˜,
+$0&!  Ñ57í ""  "}-" 2" (¦öcxt:$"¯²
+:3>/-A,3)'<55¶C6
+b¢` _ì
+  `¸yH0 0 ` i@r9ª `ux4W{aVbSw"¬ $ `  ageO>ue`e{k:#u",Ê ( P 2`(pyuÔGTqPd ;yh5idÈŒG&¼* !p($
+âFÏx‚ ({/6$0) 8$!¡´´4A   $ A  12
+4 $ â b$7Š`` &"(¨(1!@º"¤ " ]¬:!bx) €btAxt&14?>9BE>!œ?09>£1$0(56š¢É	 !+!ÿ$	*$$" {=®‚ä bp"cí†&º *tq0d^;7!f""<"`   p$*PauìhumFe2**50$
+ ";  "la}oqt¼yp'"z0#hmitZO"¨( d #cCmü.$Z-"b 0"¤/2t%,.  (a `` <(J 0q 0¥ ;46%]  "0$¬  8¢$   %]nJ ``j `"`uXÔ2 R¾:9@CJ.Q>«ş6+’¦$(¶#"(( &á,
+h#0C	‹$ " !`"if;!"`gX4W`° öb4*$+     vqfeNukbíp"+(S1,,   ˆz#"lAy-uT4Qpgd; BLuadIj3ò,M d  80"bbëJæ6{
+  !!%%¢!»3 -š2ã 0   R95(]›$`!( $ 7¬
+Š!&".¥ "")?-ª$   0 ¬"€à (bÜeyÄ*º¢"<> Á@¦<<D/Nx4)7345¤ñ&"-b$}J$   sr!€`!" Ld'(%"fext(±0_r:u¦.
+( !`  ¢ğñ÷Áo~$­`erb!08,
+¨" `5*iayk|pyxlº ¢leaale0	 0¨06Sbnixb¾ YM*(€   <€ 7r¸
+!€à"! ` V¼,IJ  0 6hf 7ÿ…6€`   D
+p"&" 1]¬É p  å‚µÀit"<(.41D#Â=ay<Â+/<oá?°u563^£¿¾@‘^.Å<E/,¶0lâE
+±¿;:44,5ö##
+ & *
+ 88{ $!¤*Aq
+i"|uù4°¡°[b26 .
+   (!"peum_`=M"`<"?P1!
+     h"lIy+ufotià/"¸ #ø…ãäHL¯2¬N$t!­0 "p:fx.{ s¢ `  "(401"Š©0  p8$ 2%%  $ë  01gt.ê €$eÎ! )70	r¦ 00 ]. ((®% btmøTZ(sKao2-.[°:sT.\<IT+"/* ²¡ y(4 " {O
+  ¤ ª "s.¦ö*"|Wivğ=°#223‚-* "p!õˆ"ğaflÕejÅ~B*,88(‡B% ¨ h"*üexoqt_vù`e ¾ :pyq`gwqpè",F`` `!8"brëø¢r [
+hª¤ $" g07ê¨  ! C :x,MÊ%   08 #6,,
+ñ     38 8`@)`^hZ$,!1º$B4ıxt+2 &Nig¿bå(Q¿& NrekTin€ïd  {./}(o>PQtmagÔgy¥dø%c}´ud!`9HfuubŒMnğ6ETt 1w``ío Öa|é|&"|r#ås:V¼U S4d'dt tû"
+hddapsratáZ¤hb'1H÷k^«Il pveïvngS%s:,%\phdú$iáæp2DeSuì T*E d3bkt3lv 'æ @ypeEmte× nZÍ,^j{}wU$ hIxe¨váãe^0iüç#i$v.o q8ihì0|n òìd kî¬t`mó(ïåƒceb% mRã}ğõnvnp¦órÙ)1î,md¥4 Wavra($]lLy!1¿Plfà"YtEyï e{,aòe ]yucwğeeäw,yíÕvnrìcûövùşz/Iö`mwst /"dè!(vı2pc2#l¥OzQ |Mx(tHuaâ9fáiodeë(aòe€u8f½\êg]}¥e3cq0co}xh-cÂ!tòácEw(©Tqred(nVphd$gf"hmk2ss(!òg,lN? ~Fà3fdtnad ©em!áæÄ:Zun i.u|êe0intg2póaueP"-*	 !É. (ë* 4jip*éD;(FäedWò10_¢2:&(Mq ¡ ¡d2PAç%_l5mâær">n1°,
+""!`8"x‘¹¯u|U4@p"z"qaSqgza°h",J   1 $$c!mx20 [€ %hñ ed33Œ€! ,$  ·	,<* &   d05&<
+)` ¢4aÑ Tq9å
+€1€pe°}Œ  #  "duXv&:€/e;o0s0an  jea0)LX$Btane(y?b #TÅh Qnf"á@wp)`ikL©xµe0nt~jh|%ñÖeR ÉF<o geh¢~`vu!Îmd1sWvföan >doÒeqoieocp``chq{}sÕböœñıInğäq cmbóectud..=8&00 i,H&  "{Í * „ )#hä+8 &Tåxt_y´2Yc29&,
+±&à( "#pasgj=mfdr­+4õp.-J`   $ 3làio_e9ql":!Ã`baïÒax© -*  ,0  #kbH8 ]	 $  j 0:µW,!¡  b,3`4/0<   ! $ jc£w¬ê D±0"p 0\U 0ˆb\9
+ ( '("£]fxô# ¢w]lEwclMLdik/ C %°h!l
+0 @0{Kàh  `# yä2z¡#ehÖ}08øf30#X
+¤!" a!2qIueOnô}wev.: 1=
+8â  $"nÃpOut[qypC*:(&Para'2!H*,İ 8¢·% #bMx&2"C-
+0 ‚( 8! ?ñ5d D6j  $ >¦,! â !   %¾)Œ"  0 026Ma  b<$Yx±°¢ *Tm:t¢r1j-(4IHuÕôådPo}2zaTaSB2)PÔ 4rasyW=}y8d%‰`îxá2a-n wriìG(Xf-|nÓ`ieeB. tyeğinduv0nP SW`nlapd ÊivñSêxo0$bEnÃ`mark"£Wişu* “}nùMmîäa>agnsyu4Ñ°oF(:6 ShÇ|t-b\:J`zG,I-eùuuuøáî 070o{, epixacE`²&Oñ9\îíñtskryPt röCf^i=g
+Tgiw0yw!ï/ »tùr+¢c:huòa"lo-lF…z%bm%ci sõaVåSwqãhèaw„ò` aH_I8[1h#ÿa5s%&lï E¶ nıaôa„ddWËwor!qN@ se2÷Lp°ZCtA4vMw.@íñ>y`óxnå{YmC³yn ôøoSd!æíjChmA€ovµJe4,¡s}e@¢ty!âäÄk†i®e\naxDcut=$vosdm©nĞeû.)_ye RVWği}ı €f/}`8R garf=mev )!^`Ziíœ ágXfr`óïq)¨0òieaLÙqÔ rôd`Ezé&o¬$cÍb/b`x|i~d< sÃipuçotAPpi# uicnäIn÷<\æY`vj kev.Dì1¦ agòàwP÷hÊ¯€8:nBds#in^X}m(€/ìQMlãnuWw¤ğv  mRGg~Üaj¦/l0á$MAÃé Ğbw widd6L1TnEH:"Cms¯"âpr!eWs~p püd "°G  PF$ğ}mcNg´IAcKYp¸ğ*5.|jB,`hoysk´siSTxüs.%Ôhw±ÎSLn"ue%ót‹m¤"ãS¡~ig|Iå2!òö¯OrSıˆjBon`&ksUur"÷ù`È ü0agif&. Gkp t`i{fsu% ziş 6heh{s Ndazd S4,Siäo:bv`qzT.¼bmjA“  jIãa q|ÁRw8ahKjz!Ccº;œ|`An<gêô²gVur0L®dE3yBõvu~c¡m©m,Tj4rDwr// Ogce0æg4wåö]üà­ 2èwn l'¡|s koFr5ns"qesh$qRmg2q.°1 Ôfn)mdwdaod`2{0?Rps 5bt cfG0hæ%!Ôíee0`Aj$®¢py /yå(.8Wä(rao4 ecn`eâ\b..t$a+gÏ,Ñg=WadaoÏcjçmz1co|éğËëoo+4zc*0;queU´MoNjäy,5tée cp{å-k$qX^é-Ş pqÚTdárl ig+jTòaCgI–*èi, 9ii cq5ëTzámfkñhaE÷feMeh"SFY-,$vie\nbå|l%4ävtafm$ NavAKAbipt ìfUE2 Ğ%4%÷AÅL 9o A0ğlå¢À³s![ábQi| ©fVTn,g) Öx)d(g%EHkt~eÏmrIîmnc'HàòaSew%Pø@^M nbÿApÆ~/f|EVNNIwore%?8(sHí?s$÷yA@Em|i|u(pì!Dmqó!glmıÆ$ö$NxuWlcaiæL [\ÙnÈnáî¤`R,à3geén3tthm`bgm@Iz-*Úøiæt`Ïn×iù-.(rCci¢' ac|qetgs tje\gmst [r}íiU`w+il )TDNPryU!raÁLNe}aPk2*}p`Tk@ôÁm 3xbSrÅEÄU0Dnç~$"YPïàWMb)0wmsewod,jTFaqmojjlq ióClÜâh° sdg{2 Vmjmn)(îgábaf)*´(deoChükv]S\O*¿-l¯rvy4ˆvküopsM3J%t5b`VòiánbùôeD bé,op³­c!`viÒu%\,sÎ`,!ë:YüTk-3hi0>h
+m0h¡¡¯ di",(íbõi­r#05iiD-2iq,0lá&x-\~óREc`rãú%nPU¤!ûpòëo'asu55, Ó”rm>ågé,iÔ0\/ìzYs|)"ßŠ  `}lM*#  `û­
+4  £$"f>^2top[x3qq058£"K	¨ˆ`˜"¢xP#l`aib$ò 8$5*
+â,b¸8"l{o1 ]TÍxAş€Âôufy/vapH
+­Ë" P  a€#bMZ«;{	  ` ¨0 0!.I
+ ¨01 `p¡7?0.°   e8¢ ;¢n˜Ô0!P ˜  18r…2! ãbàE*" 0¢8 bUexN¡@*2p-U ŠN *d*u¬
+   k‹&b2 )"&)D"zP3|e8õ_w1d£w9',,	 $¸,).ğ`gmîuiváò º-9s.%(€D  #`&dY{NupStqpeb: #ryòarath.­$0Hp 0¦`bcğºHZ
+‡(`¤¨`$à7=à- 0  *1­*%»	}MJ$"  %  &;,
+‚ $ &0"a1R…Bx  H$pY** ¤Ğ (6pzp`(/$¢^`M.4   }, $ &{#J4   € Étjr*Tošt03šk±2¨b®.! 0!  .XqkgmRosaR*$%1$
+°4!j)$6ocÙkUT_x¹pa'<bpàb)greTi$NÎ3< %€²
+Bb?ycŞ0Ù
+`  j "° 2t%°2„ ° ñp½xJ° " pà¢"2Š!" "9 0q%<*  0 Uß-¢ $  °q[xT&: *% ="ŠeÉa i(|nmk`! {	‚d0" $)id
+2dv¢e+tß0)0ßbp4Q¢nd , 4",0ufÅÿf=Miå0;(Ñ=Œ-Œ`$   d"m`ù«upOts^%à8€¢ò`"AarPpè"‰D
+    ` fÂæoø:k0"`x  ú¬)¬  (**  5®	Š4¨bL$àPf2
+ i Œ2(*ºTp"jpC,
+ ¡  ¢.´XTxq fG+v¢"Œ*   ¬*,! ¦å=(p   #m4Rff0dxu_ğ©5_baV3"¬Nf`t"- ,!'e_nucRas*¾1*	ˆ "x   r|éY&ô^ß!}Pq 1 4piêdgrå`j€|	 é¦   `bohb ›	€%  *(0$88$*%²±!&  ½/N
+ (*@  €5!N,-4` 001  °2M$¢*!MÍ,$""!# (lalàb *f£){j+¤|¢&
+0 w,
+` ,![á" ‹ ª]d">`'tä,4_±0vR!5($M`bb4bPèç[IëU	cub"* 5qR  €ğ"$)äa9íuWxype¢>à"liST_qtåm"¼5
+5d<"09"cboúŠ(#_	 ¬¢(¨
+$$:Ø"J(p @ !  <mJ0$"  a  50t,¢@0*   â1!G0¨D à*}ì0 ¤ 20"qe\u(º0bi./""8$À õ½’$P‘û)` b&0  kéC*  äUÚtWw2Ş@±6¶",O
+0!0 %<pam`İnµEker*`51ì?
+  (%0 lày/uô091Uö:4*pdó@çsyph"dH(  , ) `Â+|"|  ( ! ‰8&h$y8lE[! 0à00"t1"Q(Š8b a¤ @3q5¶¬B¬`` 2 09W	
+"`8ª ]ˆ
+28 % d645Zp&: bt3T¢"	
+ (jy,Œà1¬ nJ &`¬¦*aàö: *4M84ŸğqÙKqÔ*jB   ` gp#õİ>5Lcär¢jÜû,H% 
+5(&2,áq&ud_tizu*~6pÅæe3påèy ê !$0"`box :P[	Š`â¥²€ `4s$ª P  - >282Šb¡u0à"!@¥³r,H.  "0¤ *27;EÊ&2&$ İih 2,` &4éxô!%
+BÙEejÅpY$š`ÛZiGåux s.8a0+ÁrıliN! #vQcCiXt aftd2trepåò 8SkDeöÍ/FC¥y¡ &o2c[u0 rao%5bgwD`)ZzT(£Gmr]l}"<¢Ax8oÍ`ŠQ3*Usui~ze÷Dm1p Eldjä}¥HF¯Fn1Nå Ôlv§áôyOá0qfæaRtrÿPAS)ğW¤(‡FgoOåz ³s Wœ ZWqCaNğhdf>/õtjsq{tådj'mÈeválaû °!rVÉcUÌVlk EbïğáIDl\¤û~äá¡&ïs#pvOgğ!z1$(Et!HE*%ï¤ÁdÂ}_sf(bvOeDlP}1¥`specIamkzC”in¨ |hi+I h$æ,_Des SnSr,4aR1bdLáéI`Rk êOÅbiié"vhal`|Åhæôã!bhTgMêy|7ìYqgg>!uo6p{4gksx`#É\jèm"ñhU oMdı6	n qu§õpxc"XjtÅ!sq£	êÜe§eá¢ã`aPc-e<yc>pæh(jI sÏb3üeldj£Ll{@nmjr¯Vè `U`ghkıNaL/¨W/q |lõdnf ö<båhâHecz/)0`äReMq@}¥*mYmÂeäe0ru(õıäeU$ncqu}s!e`Annpxé sPkT@#Monêôcamn<uøpbetiò,!I~d(BlmoWt=0ñHAeÓhDf³Tev vH`naÒ80íbd)An fgs±lñá{¥0îµMvmr"]fäbdn#èh©2+û$%ml VySf¥"íó"Zr_5cQ!qiEq|gvNj`esthü[&â[A~åöfGp)ªWlxqt oN à'~[Ì{!SOlxrncğ÷s vHa|àg%Sdërnmó Ôza+% ajd iF{Påadhnb|ì€bakk0?Ltï0`hhùªÔ'pZoter> Tùaw j.×¬uFec¨dç ğa-5rsi|e\,Jlìardfºks k!Áts:(ò‰lir	4saa³ªUfdpcl.tP¯Fí.LnW¯zíwepg	Tul">q sÌaƒHawg`cõ^jeJ.hº lgn¢°d oelw3áte0cJÿ >atKü^à#IfMâ` ° ½-.À¨b!  « (aB©dâ; r6eúvS 1_b…t«g,/ˆ(((#vaÂå[N±oóe~&2 µ3,
+`)±9 !¢4áõfô-MôyP2¾!&aa|dUòT6"n$y 02H sff¸:º!Ym
+ `  €"a¨+¸,)Š¦¡  ( !t2m-‹`¢(8(¢ )293G
+¢" &à"íU
+<*(  äM„©ˆ   '5!2`/øu&:b(K* 2g"ôkc\leB< ôh! "ktĞó&†unchÍ!bks c2ÙóLOzth2rOg{a]w véal<zeX,\nvkr;$Ie.ù`òitwir+`/xthetiMbû$kæBE¾pc_n+ÎcumƒKi/%cäöåtfuje(Do/\ntiñe0Yrw'vamHSiuI!Ñ"-p 0avR1sÁs"t ct#lçBHte(_n©n|m{evã, ÄfEcE}.-\f‹uy02z"e]e ~(W'XnáR(pRûg{aiô`oJ(pz(Ó(S$> almoòô«gouézÍ,à m{¤j)tevBÌıoïdd\îP|fe,folc ëämMig`wd$ck zESñÌaw°gpttdÓ3`o/d=!$blêîg.TjoiiaX!ikdlüPlAoaî|$( jfàñlí!3:vÈr ã|áà'qåaiãh$rdåãS0¤qres{ó.NŞîó%raJ%R+#Tl\k: xe1ngøIA¾cµ`ofb¨i"gæsdAs)$hqs&mhtple`se9ít!L.n<û%`e$ôRcsM,wOé4HNQvi¯.ŠhPq¿If% ökgbbQc%t ıvBX-p%y`Xeòn\K|pAbämG&KEù¢¨341-`Ìfòs<]d`Ut6`gn!EME0*rier f!j(u!zk31ff|Şl’D.a\&p&u6gA"tì ñ fGu9waáCmÚ.ë+ ca5óeÿ8b
+  0|(
+ d!a
+ ¸	 *&ëid~9Ftåxtßq0Ußr;§0;,É$ 241¢"qafgæõ~löQ2: 0ˆ ` 0 2LÅyµpdqba" æD(áTit"(*  `8% F¢/p#* {"p0¨!*o s((
+¬)$ò)  -66.  0  f ©hm7"@‰¡0 *04%x
+ $!ahs}¬]
+d`è! ²%Zu3s02âˆ"¨t`g`hLğBTdf`li-æ Änâ[I.ft(ìdRjmOddi tŠè#g¨v´gufu(/opy#^mTr`GM/n+åq¨ách­Îòeódad2Eelê$sxuôt4b€ob nMpsXwŞtwp e§^lf5n
+p¬arh[.dìS4¦5vå"öe3ewq)ç®(uX|nw	fÇlZ;	3`©wEbÅla%äœ~fcyfó*c%,,accÓñPe|qrx)õ"gì#,&30r^fg-!ç5hk}D¬¢q?en#ol|:mìg<gs=rdBmra–d$"
+ 
+ <i( 0 q
+)r­ ¨h¢)T"("Te9Ô_y13[rq7!j-»
+Á$A|0!ğiguNué‚!JB8°1¥>]
+ ˆ  # f,aq/ôeŸxssv¦:"diy4E:ô}i,E
+q€`$¨`M`#ê0O ,à	$`05+,
+    %$ 
+s°lÅ d(  `(`;),©.0 h" t<²¹š $!€x"Ml"a0u &$<ä1v¨r`bâ€"1L‘e$h}}mEeç.fqwùK€d2Eo#l-ô$Cq@ò'htLx8|pcqu!möuma5|e cÏM%LN–èårH¦uæc{jO/b imlaí!Ì<al ).0e*+CobawdEd¥v},or}u4-İjTnttô€e^f,`\tUm&Ïsm1x¡yteb!ÌÓe kuó9 fg~s´acq¢on¡tiåùrToOia. ,{ğR,0wu"æ/B~gR%P¢`cebr(åiÏ:„ 0?.h èYS#8)"0*õæ"º .MèzvİP ]Rq/²s,np`mp "`Ccg\®unbep: 11)Êè` "" oAYnPdW|zõo#:h*ìKSt^ñam.¤ a   ã ëø 6 Ù(1+$@° $}¹$M.#+°á"!º460%Š€h*  e (2=7¤’d!$¤ dà ¶6
+à±¢bı.
+0 ¨   26x<%ZÀb€¡ õ$o7md,-ı%7atzíZdlOEs?¿6 abÀen¶litz#gmpIboeçJ òtgui1~UJÿ80fÅssjkf0rEĞlace kP%riD!/nq®"äè% rAxmQsm dewKDıíï q-,belbm¯emm!é¨c·.br)Fn£?cjåaPgurMd t"0c½ipå4adyt ÆUXla+mment¢_4t&\kMuBciopí'peNdàdéh@aWrÔe.uy|2tÅq©oT(dfB;e FTjkpÛNj3ba |gdVnáS`ruadaru"ulhvy{.s=(Øh! /Ub¤tJïe -f)û0r©Ng=s=4ãàf=ckde /ûLP#O}aNITe„ âQ(35kH0ç%ğG2îc`a c#n>**
+( 9ài\M80 {-
+!¢ ¤1"ä"w!æ6*ttWR5`83"l
+0 1($pcEmWlvmbåT3 Œ(0¢ $02liygôVtx ä:6
+"¦iv4itÅ¯!m)(  `!‚fb@=bÛJ   ,  r`7²2Œ=  p#ª 2	e1¬$°h0i%2¶l
+`¡ &â i/YÍB0 $  ].-
+‚ "! (*ugab":&*z€‚(Tw? ğSoorà-A DPáé%2ceLì<Æ*Öv$ia¼å¡eL|xÍ an-0ehmtii."Ti­e>\j#B1ERsM.“ofq(&o2ly¡`0livÓ÷ nWbiv"oe 6ïIae{)±I,6mRùò »hmd5ÌnfoSmsacxWbVe8q&|nnb t÷Qãt Ïm f80u27h:7"d½fr/fp4díjVn>-i3d\nF(#t}=s¡4rfeveOs @y@Ilpv'>iŠe$vhe`a}	ñcLaôioı!qq¥qe0fb.yîk,Yìbivb"!¨`}6!b’{!(± ,)‚"æ& p4u:ğ01_l'7<".(- ,ar2p%kG_,uI`-º"¿11…‹`$¢60 ìqyïs¼oôqôdb:0&Ìês$ßSUe}`‹ 1Q! ¨+"boxµ{Í
+ °    2£²°LÌ0²"ld„(ô=¨I   d   35v,J4  b``‚4´²
+  %!àM,Œ, ,!²"tmztº"*ÂÀ†*=m+xH_m0awíğpáG4"weÖ14wuNf®-sMö5sfe` uPàâm-pÁre@ ddXntl'iç ã2qò!ÕÕ–:èJDô`b2e$îgd %ófásv UÛS_Z esä®oş«Ï>$*ba)ddq^ÎæA|oxs-Ry5s¹Ù,)âyq llæjIlo@s-şs{mde/@kt`-ün!ƒsbsc/ê`îvéeãh®ÀqK;ass­nigRe¬ ç` ñjxd´O?ğms/ ÈsrDpCe¤hs|Oloô O,Eaò(J Wt¤ølIàoFH^hpS XrJgòe} Éå&E(:g3ôu$!$ío0zg+`L rHql- .ymc&grË$÷e*ñuape‚ô thar ´¸G d`îeme^ué|è^Aa# T òåíc \nViösdy%êm+à0cwst"d%z cÁll°.E .mzpe@ 1â¥ckq. K6vynG­nlãTe1t#eáerÜww%=¼"B5t/ôS‰s÷lltihd i  äi©ãî`Ôg"bø stck^1(pZßãå#cInk OeHl4-.Cì^p4`gCø$ar wa7b%ctee`bù trã)(çg&e~e0û@em0xã(F de»r"egïìáIäNô0Kl^oãpFdr‹/mikqèthef"k> 6he(×vÿ¨or:mrlWMg."
+   êû®
+ B4 8t$$$K`#2020e|ô›`aÖb#757( !`(B $p#ee_@ıxCeò"09,-êr`à.( &e±yoJVR{ñí2p*pioiçFdÎ(.$$.p"$ÂË¯x(y{
+  (2
+"``7q,9[¡r  (  6$5èŒÊ ,$`h a51¶4M"|  á( $7p2MŠ(0*p 8o,,
+!5ae 2&=Dtw&: ¶Li EItd7!â-8míòáîcm"med2hcs(&In Bige8c 1°W%$3PLw"<ju!$VcóáÖşxio~¢¯v`i®s4>}c4/ïî}0y.tgRR@%u-÷ ÁşdOtøm‚eJáItégÎ /f ÁÛ4RugÔAn|{ gx},lqWfE  q›0lqT)w-€>a%.$@yóhÎ<ƒc5vç`óhows(İ a4*æ;z3lb|y¨tzoczcm:,weHwqS% Ablm to Lxåcq|Íeromû\±i<n¤4#Gbók´Å"ê`xSvínY®]>as5PM+:$b`}c	/ tGfv dH$$tb | uYmCuvin®%TyOe KfT'fourbè%Tiv/P.eI$Rr iïue2y{etiæGˆ"y²&#+deVglé,a¢'Oy öuob5ynçˆ+ecÿFEk~á`\rqgû\fyÿjso5da|l44imå(u"{eî($l aNvW28ÑÀu&ôie@"qaot$çd"|:`ce! b#ëMpªìMoePZüV1ãÄS p.$Ş!qÙví kodg/  xæ"Ä~õKau?o#v1jr5`"edi@äregÅ³&\nt`(SG~%p-mli4 L%pxÉ!Ô0yläÔ wp#wï¢eZt-gD qiPi-fåpc0äopCI\.QimdÌe­zu`Mf¢•cigIêq 4azæîRe`còä*Tt|åSsDeqtkoaTc3hó|UlTani^®ãbnóhdçyaå@4ÅÓy Vo}Gh±$es"tJä€v`NõeÁ$mêaotöeô\gx
+pí% )odyÒ{,ıilXlb7j£NecrkÓ hiue%¬g"em¡zöaNlgz2)de~-qpioó<io@d`y8opdar í.päj5"eBh  (|/`   j )¬"ê  i4» &åp4x1]"0*¼-	  @( "Wan$_êwíJe0. qh-
+ ¢ !é"JAÛoõp^fXpe"z0 c;á4t¡qz&,Í`pp0(  `fï*>+N*a  0 0 	!V´.8`2€ (ˆ=2ìÍ
+(" i "µQ,h$àÈ"  
+º $ "!](/$h "mçôtªr%2X­ëdsRn}regS”:GUqM3îAfnRuSÜ^Douhe{nZre!sìoopjZ3!Avs_reĞT}W{Ácd3/No@~L`!mf@p¢® ¡ d/  * s‰(( `%ˆCm*r°säeYdr12o{1",
+ ¨ ( 0. uoeNnµ}bÉw&^22
+¡€db£`JhÆY/Õ,_Gxpb€* #¸)sé_WIçH¦
+(%("(ŠBâgz";°wì` ±#$?0,(y04 ($8½1Š)¨0¨`&(°13z.N%b ¢@Hb5 M
+¨4ia /i,l¢ i  " päJu‚ *[t¯Kw£C\lr5]vs7\n²3^f3|^44n3/1LlpN9ê²nXn2
+pHFteo~Q@N5Tî8\gxTo¿^c0\*±4Pöp&p\n.'\.±'0v3Ln;f?N`ytr`cC\Nğ4Tms4\fñ4´ĞK1°\~Qüo¬7\n$"’\o1468Ü¨1ª±~Ù&q[‘¥âãmNp"y)ô2å!sl ON0pN°b%Kj0]l)\nmT+ô.0"8˜şLlscUISI43nªakw\îXVer—&%7Pk0<|g±\ns.4vxq¦§mõ.wÜN.²5j<,brhekq/nBo4QhÎ8\ì+^ft9œ.T^jpêú2fq.qP²0'³_`4.3x^l4c%!RñvÓK@³g\w3t,7^bº\o±ÜæpTN2Nqe//^îr
+L^A&04h]nfa÷
+ps­cIq-@Itri6mò8t&Tş²I¯2fr_d0wj0Gs*”.1.3Yî¹?±ü\°u.l¶r\nóyåçp!/by8c,-níb9ue\ï³ìóTşp<(9ßn0Xn01]æ}¨#^î±,VÎ8ous<ib8|Mpcºráu³Iwa/id$ÿXn#<L9\lıHj6¼jñ(4\j1®8^&14ü~¶4†"òœ.áitg|S'ssáerD-bupw\f;<n¥Xj|d1|o2Üg3f´]nõ.7Tj9'6th5n5\o2cjür/De¤ÃiU>’Mk}³wcfÇ\v*\N1n*8|oñL0”c%˜şL^+]ç°+8<x|LCpéRtm-a%s~k50\n6D.xyj%1™15V±7\e1. ÜnhöÜny&<zõDãvp°çmd5[~6Hb,]ş5pn L*\Túó*fMN9®slnÙ.+¼>6:24ú\şô~ùrÄ/ ó,IUxz­>n1\n!0HNz\îLz1Š0=ÎR.3xv²®1yny'$úZnfaV­âïøíCt-±gfòe\o?[i;~û´ìj?yO0lnPj0^o1:2mn1.1Mn#.76p]îëte)®cò-åô-mĞezb_a_,"XbU1œ'|æ4\L‘Ê ]nyQf7Nçn9:=80ZìëajmJocjéãtn2TÊ$\zõkq[B“}.¢*0|æ°(ñ|o.!Îl<>tIØÏaı<%IAv}køÜ­x{msyvb~½]$dLr1x0\m³oXN9(€Ìn², \nµ&íax\Ïfaôè­q2nã~vi(fopmLn0½\j"¢\î4TN2NJ³LÎ1.%Ô&y+°X.E's\L>ğ©ş*rg7õzrµD.a†nrÜnºN|0]o2>%PØ.±,~®l°LFq=}ş†.£jú}jw‘Vhîo)Bóûe64t,·v<v#T,p\~øX1(7f-.´]n²¤1Hj"/µ.zTbWtª¨~ç%biy|C\~l-p]n	ï~\*°>fîó|~)®´\f/0Hì.txL.9ıâ{Jo#ü*'gl.odlo3\^~MjåJ%}zğ,;nx|æ1.0]nw*zŞn1.0±xMfw$ğMfw!wnpãE«-#Ldq\f%Tb´]V7\|0®±ùş140D.+3Xæ=& \F1.òu8Tn3pni.'-çaFi\iqe8öPev n6\jq€\N1ùxQÌ&Ôn,<H®1.3Xºê3j>x=!	Š¨  à](".à$D"&ğ¢` íL#;l"då||SprUR3*-M;  h  ƒrçaFñaÈgr#402l
+µ *€œ"ê`xnôTy5rpe.-ºxbpaå*aTx!$$!‘ B 
+kjïx :¡[)
+ 0` ¡( $a& .IÊ- 0&   a“}m(-
+H" ¨"&‚4­0, b"A` $23&´  nh  ]¬'B" 4 y¢våXQj:â¢/hkurE@1² Deü©ìGt Uz¡'e°áãïRl{fg`sWI´-s4qs“(fï
+3Tjc*SÑîÑhiv$ÆRgNChe$zkhruğ,J):  `M<.$( `sL  q4 0(Hf&8`2te|tkt02˜\S%m		a$`1 
+`cge|Feb%S"<$;,šØè 1¸"de9¾5p=*¢TKò@grQvì‚¨ˆ( t  f"`-(;$		N$  l` éPu4>F4" Ò ‚0º5,*  $ $ €;#(.4  ,0 ! ?Q4
+8©08 !U, ,2  :òdHT&jb2}åpN).aßd€aúlweç0R7váyà9tfIi.boì`tøe¦ve­í~wåL#!# #İìQ0iFfq"L%cdcaure)MGsp¦oR¢3vSUHd$ i5pa*t€.kDd|5@Sun]ìdâªexXrÉvSIkn"matkjäb,üfşØYcl(ìr Íu€o!DIoeuöGft¢Òeúfkz-Znci%oÈirbãRgvCç~*ós .òOí dhgq.uö`av!ğòoe]aubn	^%e ô¸ôZ$t#S$onÌYiAnå±$% dhff%rCOÃe oâ bãk5v]9¤%`h" tèåèöåRwlt2:) †ë4àaj/vl%§tgtfndXec1ÚaÏncrqma¨kneb/+drqeRL~7hnbm"áó#ì|s:bë$UiD)NuObµz Of¤pùteco¡!ó g~qzUtedbIg1t(u gcseXş)nôDZprd3Ek(S*o[,}èãn`/rAiverág¥"Q!nzDàCNàebE\gsáuÅÓˆIk¨3bu÷\o>7gkç![&&cö,vfptráÇUã0|q)D Ac½~`­›c©lms°puSaâitosmd-è P$¸n9h]DwtuaLuR"ov%:0iehiOôEætğe4tP.ønUwyOg`s;}énërrîmpK|ePjı®c<@wa o­ol }8St(tk}c' vlao0D##g$Ta/ôv_oib}p ³3"8hû{[äs r}"(Bjteg¯dd<é!nLòa/YâIOáTj{j 3=72 a8clas¡ğ'r|NcCtaçoDEn0He~ce d5ĞiNg(zecğf)N"`'od`3}%P©~c.g©thea^m p{nr@!zn¨°$$2It`qZe#fpO4=P@e él)ô~zbdômô.¢Blãatau¨I| mj³us!6=5p¡gxgìFC¡4ç]sï GfG ` zy|m#'nD £u"/å wávâ "g"gys@1ó mñkHµdy9'!\HaD¸vdd!yS\óe^inëpmve^º, wm 0suç)$~eN`'4O9´ruHLk®f"c äÓ#ëcd5º`4imeu^Ujtu"¯t`Mr ÷M;$uu!k+iTcraT17é ,!AëjnogL al wv%vaìd`³xamd}!fÎd¢3j0ÒksçM!t[vm Vã oàRRbpcll)®m(ñNEgvv`gwå`> _òEm[DyaByöt a4yÔuXokìm(3qqòõñ¡Og@z.q8ïs|ûla¿Œ¤gajğ<yffv5d6¾€”h!W Qâ~§wsusa<êAv-øs ge¤0idcòi'~`t)ÃÀgxñq&Q"ë`nbMreréte!m{ò%(!v,”c{eJğ äÅdiWw0c~d\,tAn¡anyn}|#r ëıy6ô;t¢JAvcaCxi0tWM®\$RHlQå0e°Fi$aUg#´ll{Gªiï`ësa|e¨Rp)\o?Šnt`ò<µ0 0óbgm-A¿rÿ`çgvdØèry s4cóYA.uj»o`y N×pV!z2yf ua mMğvv-f õêQ#Rdw]f%æ Q2gãw bg0Mğdxjkunábe oïeœ)eãõioJ¨$0ç¼epuYead%b:|"[i~VÆW^hämr|dcor.M„ajdnbno`iH`véO\"iw2vB_"òo5gx,$afd`íçy¤Sa@idı­‚_çf#eĞ¬by5rz4õ`$²cc·Oøy\ïîî¬l!e¨O7R1ó8rl¤uğà`f>w*­$Cay{“s x*àp!è±2e d!Óàà{íb$eS q|B^wZPofVfecîr¤e.u=$ˆOnç¨zWAS|%öiOB0su4qgzdk.g tèa7 AİğiEiõ]ûy0
+ó"t`ãp a8\oôhu¨tòsáeğ` qnTV3tÎe%¥!r¹|ãï`wW tAëm0å0%!0 ¸0 cù/ümw woêRñlf V8ˆLfLJbgcopncnBntHë/Oîi} 4Zo\ aöedk\M(blù)&oôlÀWse¢Pivã,!CNl€å$`ettéR||jmt|DieNTÁ¤émN<(p;ssi"®ø mjcmgdm&/¢²/@äL`f ob%tHl`]H@#mäu usöjc}jtÅh g0pGfBo±HNg- rïedf0]íĞrï4e¨qtár4wp!reóã{bmal£mª}.O±7 xõsdízEyjce22oSu~~°!cn^Î©fm!ğè¥~bv{ A SPbi`lyº¨Dkoî0tqùNgntpaãe1Àpeår SwbSta.uéqe(}!I-Prê÷õuãÑ.Çs/a|ce.gwc(o0% Ãcie0vÿn]1~peslo1í#vx%¢å¢4'[V;áöaiíaglu"BgaËbÖq˜] CÎm ima3  Ær  !,d r*ej! ,¢h,ª1 (`ë$,dk5(@&Î$æ¸*®ùd:tp1rã¶,&¬ pa`1Ã|agu]&w|"mr®3 =8 )!d -°&,a9çÕuU|õe2  zl{hgráxhj-m˜` 0"° &Bbnz"zPm
+    p c1(¨     h 3¸4¬Š9   !` |µ: X!¸ ‚  è 07"`À ,$ Q|
+ a  `("tm:ä&: bástdpj!áxqh!b`e 
+ÁöYvCQpÕbijannE üprE( !d ènTeğ2%äer"(BZ= m,¨;ô.§#2S²êug"hMáwc{*"- ¥ ]éÊ  ({D"h   (m":à6e­[t_pC5",h ,)` )pe)gNâuu06">`13,   Â  2ly¨'yvZt}2A"š ãpyR€kbcpj†.*„0 $&Fê~ø#;`YM `! ( &51,]!@ (44ğp36®  $8 ¨0&4 #mH(`¨°€$  `4¬zY à)7n½&$'  §82¶ay¥%£ !x.Ô$Z%haŞeP"ï2j#_š"ª} F8á1û0 z`$0"ıä‚(jT`x@00_bSÂ¬M:`d   ;bx)g…vnuïkuc"*1!",å¡;D"lAsOut]tqbd;(pAz!ç ap`*<M‹k %b0¨*ÂriêpÜ
+8$  ¡ `à !7,	$` !(2€°}¤9<
+" ¢2`ˆ!506,-: `#  * #?4†  0„€™,M"! ‚ ¤"|mlp2ûá&Are3~ [pTi-é{yuidn"¡o| $5î#ei.ÀDijgõAte³ Vh!8gJ-3equ £rd°kô^sEÈaàedd'/z/hÈ{${N qPrl9{~eÂp}dct wTti!~Wénn 4o dQ1/5÷~g$ci~õ:aZfhyjii`C(lóiçQ!låq.@ÅyI=ring)>}rk ie;Eq,tzm<©l-R²c,f%náBé|yjÿUöTqrg©yuçaiSühzgu cNee07Ğ!cumñdUvdly qi7H wuqğTr 1`ç~'hI®mrQóÇ|Ew^|pákIó.^noèouw!k.kålåDSq, ig«ª‰q¢Ä÷Ùa­!¼7) is'qlm)_®ìu(àwól)zhuP\lpyÌCíóxefIiLhrmje ¶peùe"aïmTilıòvOrğe&bÁäqxc¢,aşcõAgDbXø~Àln"®önT—cCo!äëS{ìo1``tBn24vN(imwdäíF{‚i.Q2hgøøs Oª inm!ziªbqNArlOn°c!ìec>Mn)n'¶PuD$0RâùaihiqicánkzmQ loOpó"ôo ouü÷aN j`kdcIv8fcâorbzygfém§\êand DfacUñ>1L* -±dv`f<~nC.^nt¹|hb„US`ütqjô mC@ "Leõ V i~ d$TalKàmeEö(ThajB•1n{lV_ác%$!O­|â0ixAv¿f i2eaò&"$1."’êerå!we lo Øõ2mxwqdhkæsÛÆ(LypBIT"ÒÔ|!HEhwre-XşÁ\Oú(€csl}L¤"4Å!tpad Ìy!oMô$(å3 a	R`ÍIlcr`¤c3ij~3tkV7r`qxctıl,b+dÅ^jU©|ì }sedq hşs`iEgr$r')vG	u9r%!sğenuég0k‡ç"å<C®¬(Wsmfg eĞï†*-tiFc­Ümpmë~t 2ezbgsanĞeökcg F7v 4nH ìq`dv adWUy-0án`$fïq{$nMaåe~GrÀdiLnne9"áa¸vr3Cgc!tïTìq{raD Lÿ~ÄsfV\vl>EúqM t2áÇ%€.r<Ima{Kt!~. enGrñè äRace"Nptaiéx`wi?/ (ië\^9 ll&g-r" dspnty*dy`ä`¨és24^gaTcà Ígcôly vqPhvG ãcxwe`íd dyxmkm¾L`.¦ceas¢díÊd³
+A>°o \dug$$*CGE ÿaqumi[)YVÅ fï#u³%fdE[D{l(ô{z³63qaâ}Aomj`eQo~ álíRiowoş!·vªmZ /ppkoaz!D)uog>^lPynW=h @5)2jAXBùla¢e4$a,$¡itpNdõFE$ NktyvE¢akæe<tê³!ènO$ds=a@npEPÌêâÅoe.pmr°jsww$‰hg-cUO`qd”o{~éLiz!öho. 	GY)¬$¡%mE6mö¢Gnánvysñto¢pevæ}ÿ| GÄ }.è o$1» dÈåt;yòe¡q2?ë¤fe2 ³!spe)Ï¨•`¢ôoÜnTjä(seqòU~t"dîe'u4Moî- Q|~amï"tóed íÏgb!èOu`f²ã8ck k!îpmTq40jçt\oht%aUc<"*uUda@ BiTx|r!\´ cP½`lô `_/ğtçifó!!xmsiïœaahhy.Ü\TreGÄ¬Õò} :¡WeYd +im(Ïq|H‘ prgpgá$n@m"`led Áì~¡h1H0in!vheM&ãnît'}D +f$JiFá) A@2µağKiq\lx,tyteD$gyv&ùq×f. Thåñz¦tra§e"evee#2¬a©X>TUalhy mnîynid$ğ@2Ts²sg wupUp`loeh Ÿ+ôjIo vheéîoEj #/pó h`e ñwco¢(&  sı`   Û‹‚0(`1 "éx+!¢u!|t_1KOf;.¬+  #` 00c3E^gMofú `9S  402 "LaıfL Uxe`- ¨uc¶!m[af"$0˜dª$A0@#oH"=Û.
+$L! *À r¥17$2` &#)`@6=\¬X " xŠ ¢ `½6|#0`.0à09j(*4!jOl%+2 p,8 Àôeyıb¶@ ¥\*#Üj%€]"MNí%l/üÎ&-t§ƒz~'!\r#\$(‰!T"*2
+¤d &}$- "$ j 0!´0À
+If.;stõ<Ç|q3O"´´".*`Š`   ¶q`cd\nu~2ds":hÑ,Œ
+    à #lcymktßtúxd j  ğe5kgv!ğh <…B ù@0  cbf~; S, 
+"“#8:·l¢àiD!ğ  2ä#j
+pb1 0à%0:5)® ²¨E£a$ 30
+b! ¨ O%’ ° nÆpõh<&: &!‹)-*®/£r$9T0#!"½±!€m.
+l# [Ì*l& `¡ ¢(eb;(°pdxW_e³?[r´9*¬]
+ òD“"{sí%_Ïuéce~ *(9±,:  „à @"8ey5÷TRv0åR:'
+pyScârexè2lp" 00``` Op&Z#C]n,& €" !p8µx
+%42  &#&x Bˆ‚!à("!Q«,¢   €:`$Úb% 5"(9,¹Î`"s! r*oKt2z` º;T½6r8&e);53ª
+.  `o<   û¯+?5  0 "hd "p%xu_p1wùúr"mM
+¤2"p`0*qfewîm%get°:  3<Eh˜b*`0"èk)ôbdùtın (qá*acpqği"$½ 8(ˆ  
+jg\"`+l®&d0”¢# X2<B "dn%( 2t˜ê/
+0 (#ğ  `¹1-(*c4-!	 à!%"("   ^  "ã"7rpåh|:21`-îÉ.8|31ìgI0($0wi&	š(è  h‡$"¡eúN; `‚hä`"+fr: "¶ht_R%‡[q´›,,¤r "@ "sI'åöwMJAR"Ÿñ7,J@hÁ  ¢ìAx}Utß`q`D&8`bacrCÇR`1‰`,N0. )(à¶lo]¢20[  `$g#< d¨,J 0d  „ 
+°2*£ä$l ¢(.°9/éŒj(0  p"  ²"} ‚   (U$‚ °`¢#!ºğd*¤*:("Z,d/[#¯_ò++86.&¿+¸i¡8¶—#&š5 a"í4{(!!¸{Œ* ˜(  #gl¦;¤2å%X^ò3³_G8µƒ*E˜ba2 …uqö§f´màEZ:3&ª  ¡&9BDExit]yXà2:0"HAa`y,#<L­ * b`râboz2#[)*|  &,``7 > y`  `s @01d]
+¢10 ¢8à"5±U­
+¨0$d  8";#w,øà¡ ¡Y<M($  c"fîøt#Œ &:)Í/=ğ:_9a/l83R„9,·ã&@( #|Æˆ)8p¸ëI
+`&`j­""hd—H ²uåYt™cW/´'‚lO
+`   b0áge].wíã%p'& >²,¨a+9@ (vA;÷ğuUt92u#* CamAB	ïç",e*!,x$`2C4oJ#º)s")2  "l(¾
+@¡%  "83<4,jà.1($1y5=İš" 81  dcä
+ © 1 '],O p$`  .fuhtb:$".(8'¹6¾t;0;p5=%*3#ıo,%/==;}?+B/` (152)'Œ
+0  M($¨h`j­o  ! bªl:(TEhğp!3vJ´~*,È½© ¡ 0¢`aD}NE-vÇë"^ °sxk° #b<2!jAYby\W¶yrg¦» ndáÄxNf::h5à €` ¢"~ı* [> !    b?lª,h!!2(D0¡1w     ,0q[9+M 00!%  ´p°bM $ "(](<C0(0  ¤bVmrt*"&»6™··m)&6¥~-+¬?*®{>32dB*55ŠB`¨0}lIJ    
+ `   àmd"» "tgXò[p17Uâ43">Şà0 (" "a×n]Zx58zmq˜w( (( l#ä(åhíu`_Qpe(+*biia·mnl"´J$b)9¡°b+glâ>+EH 00`0 " 51-)4$è"© $#=R.-Š  Fp `(±==-…€ 92 €4¸,57K` $p%$_.<)!" "Dexu: #.¾5?>Rv¿*6?#®;/£P72Zc€-*$	! ,Œ    z^€
+9à  "Èm  ¢T5xtSÑ qnf¤8&J* $0&( P±åd_nGíbmr>02[HŠ© d ´àlq~Ï÷t_TqrE®(«iµatjfw6¢	J!€"` b`/z¾¡Y (Ä6"}¶. `0 !b ¤™85
+Ä ! :  ±4|	
+!  (  !e¬<MJà    0_<è àˆw'¸ğb*¢Š¾}µ5m#n<>D}f;>:c°.G1dd7!	 2¤ } A²(! !ó
+`(P"2&ùd : "vUztrry3Ïâ*-
+¶(  
+ ãSio%^nwmb‡praq0 !$!D .$¬yeyhz6³2e#: #x-!¥ûê,/
+(ibéà&f".| :!—Ÿ( ` c((!4!MŠ!"u(%9‡÷ M8(  ! ¹5~‚ ¡ !$"B­2 `@€p M$j(¡  &älhİ4;,®n97?Ï7=>/Cm%_<>001D33#j	p â$í%‰ "h°z()2`‚°Réì   xe*rY0»»Ÿ0 ¤\b°f ¢03xege_îMLvq:ã:e63,Œ) " !!,ñy/×|ß}{ e * "l¥Cä,Fe .}
+` (" ®¨zâ$x"~ Íb@  (ø ^5<! 4¢f4 t:÷q(	Š $`(((b¨±4<ÊD0(DÀf rq3J*4 0¹$U<" @¨0a*ä};T"<d µw2%m;>(<$¿>h/‰(6#
+MŠ8¬(°%Bp0(?K % $H2"C&`"p1jTÏø¡åX"s•"¬Y(*@!dX âĞbeaÏöu}BCs ¾ q2$'
+äÁ , )¢èa9ûeeÜõ}qe ’ xmñämna mˆ $  4,jBg_&¨tKºLh `  $01<jd$` ²# 23%q,,
+0  `¢ tÁ¹5(%*" 0h²"æ(17 00 è`]<  $8$âöenr":0e6+27u+8+9++5c}/l–;÷PU9´kc.¤-/5ğ#Ğv7}<±»y{:¨s¸ ±y0õ&‚x!A|(`0"„-
+¸à   #Qìfb B01xuİùq6Onµ2$‚( $€ €:e¡cunU½fqê""1qmªä  à#nhy{t”_~Y`Ei›$¡àå`Lin#",µ „´ áîtâRi8¢(Y-` Š8(ò ?4Z ¨c(0È001;¸/Ká ` ë Ì3sŒˆi@-8²¡6q!1MŠê`( åÕ*(a²À0&'~õpt‚0î¢(zT¯+Øu²àz+.´LK+ğ¨(v37Xn(<4ß+@U60:(Ï:—;œ!0¤³%æ3#n)`¢), 1 às
+ 
+ä! "i& z""|-rzÛLq÷ËR53"-¢b%ªˆ3taGe[l3gFgâ*Z¡03.Mb$0À y|`iîuĞ_uy|Í"/CQárI%r!qh2%0 @ *8÷bm8"¸{‰ a  :¡ `xM8‘$ -€!!"Àa#6| ¢ !ÄàD017¢¡8  !€d!71! 	²`yŒ@`($$ h epur8$¢|:|3/t56>,3uÅ!92+
+& 0÷W<œz0 !{:       hd&6 *ìU|u]à¡ÏrU6/,"($!¢"rao5nuİgu2":$³ì
+"HH ¨4kLaıi]´6T¹Pm*¤"òu!aéJv|¬
+   " `ââcf¸*º±[
+00d©`Šs5-MJ")A* ,´ 07(>  0 0( r1150 0 ()¡ 59o
+ 8  ` w*ª N`t` &t´xT&^¨4®4<#7.´L:Ç#-$<#zK1»f+¡p :$w(
+)4à ^Op0!"p. ha<0°¦zd{ö³²Sbu ,d© #(°"Ôig}o~Õm`/"X"93&€# 04$leÑwõt[ğ93e6:("heñ `gmb,†ô6¼(° 2Æb/ù$8 SŠ (h e¤ÿ7," fà ¢! 1™-°à/8à  ²1,=ƒ  " ; *yºN¨¨h$]~… `t€ $òtk8v"kr tF)I4')<6ºBk+ww³yD0(«!zH¨ }(‰ "6 ~	*ñ ç-€ ¢if2
+bVA¼VÛÙ#ÅA#«´
+Á`L  ª5paåneGba¢â¸h33$-° €4 `hhf0GuyWtèpE¥¾.j6(lyîe$,Mª b)B 0 `Boy°> I04` ¨¸ Ø1Š `   0R"302nc0 '  `:ñQ)!p"4b l!1¯I
+" jì $ˆ&b¨ f"tŞxP*
+l¦/j®+6~*/!1$ó3~ ¡¢¸g$›¡$& u	&(&Yb$ k,"ºÑ1|exuî8ñ?`34"=`$   —8qanéÿ~t,bs&·0?#(
+``  82Èåi/UôU×Ézu3bfpdaç`n'‚-ª9!£@8#QâLx#> S}) `°  "wXè-‚ j€&i`ø$0%-c* £" $s%,802    h111	c"aà%)¬ !#a#$ıX’":w(]>>¾¿B'š#=+¢/# %1c0S¦yX£béç  "6¨{K
+` ("  bÉ.²:h40uø,{p1+¿c5¸‚.¹-   ! ´GBÏuM`§ps¼¢53<j ("  p3h!syôÎ|°)e >#3xåSÄ;nw"ì­‡  P0 ¢ëbX(;!ZlàA $d( (²)]
+$" `  }9i" ",`¢¨196,
+4 (`(#<10vô°8°¡M®-+%100¤ tGH12º ¢¾¬F»B+T6l;r(81C’##£ J0   |<Í¹Ağòä;+@`( k‚h `.(t}x~”q“ßJ5y¼$²9 !U¬&paF'NuÉÂ$bº!|sla! d‚&+né?7õt_T|rfòß (gadø|â"4
+ †(%(â"BMñ£6 Sk®¢ + £" !¶6Õ˜(o
+Ä ù³l-ƒ$)"b(d9!G,@ ê ( !ã1(Í^$bïN  Œ: "^mx0:€&,|<z^Êï~ANO.*³4(°(7³£*8 0$0õ<m
+¨¢%{("b ¤ëæò3)¦|eXv]B±ó_&–p ,Z  ¢ 0
+"@asg_ì5@ç0c>2qQ®J p r3láy&w~_yuÔE¹3&hÁ-tinm(íI0   $  hfmpB
+ [l$ P ` 56n
+£	la`%µ3),l``  `° h1<5M
+¦(à`h$¡!	1B  „d_¯*¨
+0!Ğdêgix2ò{ rıy¶@º¯=J,Q½z.§,*452K3\*}<6º?z8J4J®ºü'k47d<¡ .Q92;"¢¨!"h•­~J€`` o!!¶² +JÀ"š ;EZ7]à!3ª60#B4(¢ @+7,Cu[¯puj%f2û8./* "2h bºiP]Ou}Ï0ı`Ebº4"Iue\inÇ¦,MN  0  4
+1@ox‚~0])b‘m$c-(ğªL
+ j! $(  0?4&- ¤ ! $,‚ 4y-ÍŠ0"  
+* f2&-
+a(Uµ-jm! ¨ˆä¦>zW zà#»<,Oôs'½T®É` ( }l-N" `fy.`   ¡Â +ä1 "ôU`°^p32~bõ¶&.  $)é¤`kom_lğe¢ôq"*å¸c,İ ¢" Š|Sykd%_tèpe{¶*¢LaLmno">&D 4(6x
+&2 [(% !(ˆ³¨:,%i ( /  >1,E
+¤&8 $<071¬Í bâ %2##7W(""$ J]-   !€ "heú4":)&ê%Ÿ=4!/"\lm.,5r## ,¤0©|a1¤«"[Ê8 ¢%1ˆ#å"# &uEøPZpq±ÿr
+6vj/$*0"è° Ü`âçluI"aü£!£‚/1i%h¨€î`Igulÿ<ø0e#z0¢hmmXkÀ,‡,!10 `!kbb/:">#)šb %\ $¢18;`€lb*!*r78¤@  f$ ‚2uú"0    $/d,*  1µ  ]   " "|å8p 2 B54'/!]t\>$
+K7m/3zn-6#38,/%OH01¯4|.}Jb([N(â2  `#yt"8ŠİaYu[p##_{6>‚,‰`0$  rD×í_$u)@"¶t!7
+,+ 4 
+väaymt}_íy@eBz±"t'òírá2k#(I)h¨¡ ƒ"`ro8
+ S-(e 1 ( Ì!Vº‰(²"x €e)s»)hà  p"" -3¨Í+¨à(!1   36:@'"0¢°ı° % !(B|å8eJ: dVkf;rq!u~&ÀtaktIoJ<oF!uiiõ s|gn| mJ­`jo$])h 0ë6qşèsl*TIEZ?òagç&mp$Ûs KnG'rqr¤áeJ ds0s(·k%cfôaRaH%heUå;2dnxTxqc Eec¬xgrwê|jMow<apZngxa{73 dâç jjd"FMsúun,¨•jieha
+oti"`,cv­i4{ u½ye ru/Xfèëog(JGv	öÏ gg/d ``ve”Cesëod cPmpd p.(Äcnj`,nSc~d`{I5zKA|ekfùncOCtó$âa` p(b]g3$Enô)aì7xspe-ez*W¬ı0t*oSed[A3t{(/â t d4IgØìå-m>…LF|a'm~n0_çu¤à¡hmxrÅô…$s}nYP)d-c0dr¦krea&#ç>2
+ d°"ı((2b $k  k # $*e.r9a¢laş>_11 b&·ê  0 0&r`cu~êubãæ£:¢8.Œ +d€!`*f,yk~|]|9ñe"$@|q²cïrEs`¢,;
+10$¦ô "#b~9#6qS(( h¬ e`(1´.\°h0la894<Mph$¶ìHd^ó4¬*$¢¨t" ( µ*6Ê8,  |«+2  ( ªTiê4bZ ªánhfrmkïrS¢sleïi7 xO40ë¡¡ò[ç-,/Lw`Ti~g)6# =5c{$veamÅz$|¹é5 Duòèga%ntm'%loXd)Ì 6Rí±ÖabDqëm åõ!aü,{)#w)baP`H)ed0NhleßÏ-wxim 5ò#iiÎcT~tû h`~+4Yn-m~|Mf`tj(`c`hñôE°éîNìLinõ,$)ZdIpgct*;?Ï0`5,kOmld6xmn/~A.l +t(%p orëdIz`qiGnó/ ”0eo3 pShtqR8fo{ùâ93`S¡næ †euéóN_n' á.äoiïDm2TñÿfdrTaÖ(+oåPj å ¨NyO%-´`àÿA$¬™¨~e-dmõíe%2$L !£+.õr)ái&Mlw_.œfYqop"ti) üt bì.)*¥x) $e[gv+bedºp}Ç)oz(a!aedpSOmğ|lçt)nO!¨‚bSÉœ\lğ„rD4%|k3' mb `sCCiVe.d)`íwİoğ+r)a^0{ubĞù/f÷cì a0^h opV)ı/úiFg/vl`p!Yqnpafk|Pfåds}Â5tj Ob2a¡ /d-ú/r-_" y%PhmlçÎ \,pu¬&H- bmh-~panvó(j`c€lorV1ß¬²epôhIji(Im.@ cpb0¶NĞmltIiÌlw(gaa2m%Mpsevhuğ
+"oda¬_æfqP*qÈDPó/ïşÅmmH"`Zdik-)¹âapt=+h k1ÓM$-3Azg rJ2~1cqgnMa'åLz"OLvEİcoaqìoq®Tnd;pt oöEcÊCLÈjapëë> FNâ%4v~míhO&,Agcuy'ms „y¤aiùb#l1m,XnGql`i`lemejĞbó(hcvgloêÁ8Jeiecka>}d¡<hn!,mğïóàjga0ït ô­pe\jP|Er{apyrAëoN¤f÷r¢éfbÂNzokjóe KsQ$pr%t-õ3 wÇrk¸èac fmKWsGt Nj^jmm\¨-ıc2mló|Gp%`Oº!ôpqb%0/fûháo"wf³ åTŒ½#l !¹! 1m+ÖgVõäj64jy0m¼ee"lö ã/mx}ìH|km]ÔYÔ$M]j6¤rkëknÓè[ê e Ğ@ic%d_ru)zbakYã\hzïF"fus,%ie mæ0Qu„Å]Åq j @a±l`¨?\îöáçE°ReObl (/g()"2,%oá¾P±D`&f 4i)yAGfö`vğee@ ãgsPEgODÉje%Ô4e6`md$O¬zom e K+ Vih… ` eEt çH¶Åshjanlep v‰dè0|¤waiøràuTIam{>”l\O`#nogé½¬(],e1 usED(iF8k$ÿ(ING vM$m/`p+a~¡Ìcv°gtÅB@an%"¹Cés®w-\~kfte2€[n`mp|şğtb0aîe1qoxGDäv44VgakrmB8ôù†õ"it5/gel¸gkp=r!o.üdò%3tl[nije8,öL÷0ğw/*a&¬\{qõñb„wSNätc-b Îu`zDi%}ª`h{`Å%j%0tOòİãîG¾DvSexiF 2p)tes/4nue"Avy`d¨abAj n+a0áHg~nytjínF§òØYeÈ$dTrGQŒtX*Çn0åle caRp´zùal©Şpcônc|ml'wzAulé,Jêd¢ucçe äîmÒeg%¬VqàTwpS|aãhğ&=\nHzd#kn%q°0vs e^@ıĞi­cna\%v0å |rowrì`\o4Â+;\ş]©knÿyxd9bÄµ)¡zw3@³'s+ an pÆogríq»ªB`wm&¤?v C,laÎ'W`nQ9XnëäÌğ5NH}Ndò`yP§ ingu'/custmS\ m»2÷3@t !ú cånår!tA$…¦ëdŠb`Ent"C?o}MplEM$&öBtikFw'DLa·aWKRIp„wan`}ıkjp4qOF^!mÛ¦XæNBöé^u#c?D0DMmrÊtêon @ø*A~Ddbiape~a¯ +%PTW%|j0ÅÍæàé !fTEs­X¨d>s`'r¡äepëw
+ó cdkzR}aì2mE7]j4phe$4Ämg+xL] "xCw4ed4ARUc /zünÍñÑhLge%g`ehmkg$âyXdkdar< Rm3Ecrã{íbn`Ôe#óxcs.¡hEUà~m,C%lùO
+  À!ÿ//z¨8hpœ,  0à`6aâ *(tel`_h·#^rf8*!¤&D802psÍ5uõ åê¢Z ²2&7 ¬2  +ä©xoeğ~ô0ZÅ2xr¢0©p¡paph
+,²¡ c  ¨bêkpb+*S-$)Mu$‚&(s5…­
+(`@H0"¢?
+0  a0b"¼¶‘!°$daé 85CcIh § 4,È0  „ ! 4e|æ¤ù"vSvehodŸ9tu6kn`D waãà,*cAhd;!fa%apa?u õ|rClurùcU6!bdt|e04pw6f°+ŞnOinky,cq$l¨ğ zea\!nm hmSG`kmRwL aSbcOnD%pt€4Kr%CFádë"9™% k_Mğidî`VidtJíe%! Yaaneò@`mna¢).atiro¨#q/ì,il_fûuP´k#n4d?0h&°mjÏdsrjí ebM.fµ`ípFiraeiSl4Õze-rPcÇTGö0ytdbc,e:fO"àk"m-`fäw1\Jatyú lğwgd'n\î3*§'$"Ñg jÉbù0szun|y`lly:Eaol`måòÅ	çé¬€ûignethIßñhpc¼$mFã`AjyÀ%n4éõKp÷jì!KŒg`Öwf´¢ªumr1`5wGd2ir sp×Znhúb `x4uF_æ=@yb`µcapUöEró?zlCnhùjá6TvnaEinw(¨14©¤cÿˆie3hbz;^;q°/¦ iN(u~^òa|gñôn!uk~m(c`\O_h)cBmÍ¸åmej10tn'úÍQuisef m´o"ouTscyn=M0Ånitˆóe`oOd$ wƒi%n_n»Js{!iÏt,ng!c`ehSiè0`m âírìhnlH[QP"G|ùa,mt |j!u0ålayj²~Œy$”he\,|}tcäil°snavn}cpæÎîAi|éáFÄbUêl5Ğ@r'säkN. o6danLIni 5i^lñÄIî/$ñDpîïVtÀTÑRÅåu|%aıaíí<OZê*áilf¾^îá ğ6eô€#àSaDMbv`ôçàó@¦a0Tâ@Me ,) )p¡g@Î!vjÓ!òiQô.ka]lu¥q~daYÏüUko!BhsÍF"?j0ccdÌ#vØbM!Ii~n'´i|( sE\miv-¶m¸qnh{nåpògaDÇnBj%KO½tO.âiNMd pëdH"å`­¤ck!îtiNtuPp2d0%\1Ení)lge"hbf,cZjaC#p|lbaa$ml.xXïc*;\nduqWec `FqàwA_1F!CV:ejcÄlmn6`ğdú6optanöiNn§vL%Ry6Ã]Uã4lQÍlfÃ°Yd%C`bá.!z­irzf"]GAÿGhwê€IöÔ)'iã I [á6åbósIğ` nmt$Eeg~1Ctaïn€zr¯M`t`.Y âqbïexnûnÁî|ong§UÌREaEiDgmpÿiõâ!cÅLv4Dlr'ñtyv o/ÍqAkr fery>joidl`\.Mpe3ationñn"%2(¢¦mb‹ ". 0% 8!ÁB0|Tpìğ1312T}¾$*  (,$
+pec§f7-oe":!æ
+l €! $"laÙmw`[õspu¥7&"áòaÇTusû"$1(Š!" 2€†f** Ó· a`"*#($;R>--
+  18$4€ +¡Œ(à(0`) 1¬v}"m ("8$" ´17**\!:£S! `)$TeØÂ2 ÀH
+\noKcHisiMnc"^˜€ (,0( "»{-y   "+B°
+dèVpĞ—@0 $m† …0 !2p¡gg=ì|üBéM&>"53$h$)!¥àc|H/däŸaéP}c¢â1#?a­0sbm"¬®Š¢l°¦  cbn\f=$['Š  !0À,³Q#,* 9 "","å706<°(p"e5½6-Œ+`h(º2dd$¾Ì	a¦* `!Y½H#!! ˆ$ôMP4:B"Thõqxàpd2 d%S
+òµĞgexXoó$bo!ñtl"esfpok{  !FeåaudR%ejö¬ƒcief6lx òú|ffmq"2 c"Eo` 42ƒáçg2`ÿbe^åâa}\*e Tù|e%cµm#a%@ÿxiå&lqthpEdcïe.^NOµò u cêş qdç$fkk]segpobafgb$s÷}7¡lq$Io%É~q$¢èkôk¾ Dod)FÍs"aá!H~ngpÜ%+0`wçlDra5u{2ub°2å!'}f0¨É}í¶e$à/tg¸prcaC$rebEsÉftKnWpt(E\ê`qdlS ánTzò¡ä7%!°{0gdmhb/ÏGD T)ä «mãr För%²rqì!aô"RsK õÈEEoaSmTlQ°d`IÍg$ Ho_$v5+lmlTjv= do|£fmwté®_<"a}h5iNny`kpódjf0gEzw3atÅNnl÷tee$`pdâtxmN&ezlms toôå÷Ci, oùèe{“`v- w>Pm,n1t
+yãpt	nç)"4G<µôo tÈa!yaÆ]eĞñpEó |AöluGş!$h7
+FfQóth v% vdzbò|r}´oTvp0j(^ì¢e%+Éomi^ad}ïlÍktidlm(4 Íkıo@qå1crhFed owr(ôb `U s¯qqilFP^§÷"p3P0÷æA.³ìaoed#Aé\pdo$(n²)- enàMJTÇu}emkÀ2i!v50f!2ulu!&kê~`uo^nHdä©M)ze!nG´*teeîd´`n4ÄfgbLinej e|1uWOÜæF%rEx`/vÁíeJ|q, z'[Umrg0wh>w Ô.À l~`pRqaÕ)æå$ìOy5; Unphacè4`\leJ¡„-nDçzEd.7Tê$ïJàz â gGõ `íîn%zAnpbgoM&An1UùlNs`lflö`tee"ª¹4e3,Ox«wÃ€i f¨mr$ôk5“; `a;Máî,8;uMæu“g.d¨ åbgs%q%ÔfİfK 6M“ wu¬ëı‰aI,ftdhqo su~') Ğjkg:eığÌfÎ¤Gémnt?YJ0W4R¢eI$FréKENu{ 0tãg€û8Ow vØkT ozLltiâ/baaâ*ldErî!¦To6ÙebInW,*7g"b3`¹eve#sp¯5durS`oæb"q tmj!tl&‚` `u®-¡ ®{2 & hnêá£;#" e"V^õ='ßs79"/MN  „ ¤.ªpagg_lv-feR"(1§leb  h  .Lax}õ4_Tqpg :,"lËStoHff©&,
+" c5 "j!ÏpÒ§0]Kª(`’¤`#`ƒ51„
+n 0  8 !7=- "àha °83-­@(¤ 
+°£!4l	
+  µ *ı‹¦c` ¡$$—|dál=>¡‚02.Ø\Wq`spa _nse +!  0Œ  $&xJ Šh1 -d&:p veZñ{¡Kfr2" ! ((b' pÁa`ú|umpeR³z(13"E
+ä	 @k"dçY&åvÍYtGa:-#raRIGbq,"(—J"¥p©€brbÿhc¿¤IJ"ª ( -ƒ7qw$Lªb`0p# ("Ôiì(€dƒ  (%4m
+  õ¦ @  .²*$bª ^­ ğ$ !JÅfxVV8 "Unjo1m"Å\5es ;`é^€q"nUbm /dSg!{ \?‚öufôHmc (mt
+o Vh\îpçrfgfëáÍãè`of%_WT<dpC#w<vygad$ZaeÛë2iBd4somjhu~b‡e`Urö­zDXXÜldK#z_v,xbcbd	Qcyl;÷0úub}rp	\j f'F_ôjËî,s)llóf,"åt#shao°tOådU2Wx@\j#r<.@t#fob!|xAº#âAşc&|	9T=€9_ªx8a vdjsbpårå. wõ¨erññìq¯	qØpormf‡Tj ¬§$uao\2U‚|jÅ!wümrôyn+ wkrk /f~rde€cmK_E¸áv1¬yoú°}n!×Ïf`FOHt`ÙuØníc%5hå#t|Åue+tÆF$¬yf¥-iK3kï}IlCJ vÎjrdeö"viàoknX8 "JK@µva5V%X|taLgs aPf k/t`inBtLb%â‘{t¡oò¢R/vl8gsr¬%³ì4Fa{t¢äq0`|euâ*	îG(1`0tellT,ce	Ul}yi0roõál eofw$fÃádkty",uı<Tm tpwghR'bzm`}dádHon/äîW
+å.do xhaŠ od¸ruT+î%,s5xñ/6t(k)"€°úac­go aapO{!qe!uniò$$0?Xzxòå3óù?N¤A5vsdèTUpÉ/H TrKná¢aÌ2dchÆqlvù«&y• F{L^i/."10àlora/\~Éons )dô*Uy(misHn^ eöiÄré|G§¯ õkno"lÜñıõlL6vheRgb}afetåWáYHcÏOpTzåc=÷ a3efbñs<uKglY!õra`td¥t05I%0éoxerrseVc}Éÿr© vı0A% \©$aW\8_]@ 2mrnoÒ|Al{ƒ ~baapp`œaa{éYnsbwlat(_±% Ôn`eifQatewov$"O
+ ¨ èõJ+ 1: [	J 3H0@1"hè
+:  Beytp0°}D1s lm¬d 0<0iggßìİmB!r#8
+9ól-
+2´ ¤&»l0{oå6]ÄaQçv: "tArqçjifd"<.*  A: ªgÃWLšÛA#!%  # ° 7—7,É
+  b1a "r™** !  `°p5!2
+$ª8  $©(Ä4;
+°  (3(]f) !Af°&|'øV"ú9¢Vã*N_v,vF/íîb0r2ÇC)  ,}<"bdpw…x"àB€é6)-d8""vm8tÌñ1óYdv ÌMB  $%d¢}g#]mbe"&±,¢ $$fo%xnv\[gÛpåf:"RôñRAerxtiªüH$¡ 8  0`boü#»ğxLª2"0 `< ¤·±5(!  Á)!€¤41©Œˆ "($â(`!r5%J)$( `@6(#ğ')  `è\<ÙHh`1"b  U%vT&>`æ@IV41uhf$Xè	;aebo3t8è!vU2@Ãig`q`Ævs'Ôu$nbÙ(uHe natiï~çl{iå¾bqn@mU&datj/ªˆe.l¥r gRYjrg`Gks.0"1´€± dd$$R-36>;7$;,"s7 g%	l\¢èS~[ tÈA SpdmíoRgëa iCÚo0@rèÅrbí°á®PcMfDÛptri)l(ğiî{gZc[}NP.(ê®s=Ö4f}c!q*hÇr£pğoîèÅt®Oo.!7-1¢œ~\âGhK"Õ&S'(qnös÷ÂiEnd è÷ cõtá?ripLä¤dïbv%xvdUavéNu¤dac4Hibxöìz,suÑrkúvÿ`~oz$G*ge~%en|iÄ |u]`nA5S êô5c~éwdåfU)o' In9cmpõvåejT>ão*ObÁt[ín vhurakÎ(HåşQ NV	ksmî'1ïÌƒşÀ(ors- iîåkûogìQcanìbdaf`jíC$\|l-mddctimvq$axpswaq%d,©As="aãd txo3q ¾w pdf+Á}V0jife }u&ë*…Jàã!hõ,OŠ¸„¸¢ÛO
+ ¨d@ $"+X):x#r¡xvßü5q^p  '}¡ !$0ã6rEgåoL;b'v"è14.E!`€0 2-eåo?|[t{âeº$7bAÓ@gvi@şr.=Š()"# ª&bMl*=Q!a 8eô W4/Ï   :2  <61*` ¨d(å r";7(Ê  c! á!Tà2  °"x*   (¢$g8ô
+²ƒ#go5%’d$if´E²5suí4$as feãeg%rsix"Úg°aqMJrI|f$õhD­¯Eì¨Âk%`¨0sQ=wr,yhğ‹LË+©]*Drt]jäK2fômänec$@eé>léq u|4vorq-¥ákò.m?rj+e$,´/F(ôÉg!Fc?[fTiu.aL4QcéejcU8&{YnxA²cmL Xf×)bky0ç4ÈgX¨"GU®ba f }êå1=nÓ°!Æs-TNu<iìujt¨ ÏrhkyOFeté<²c%esanébñ¶`
+4!Mna mboWw€ !a ‘x)Z)³) > 1 € èd")40`a0|Ût•8_r3²- ! $ "táge].5çu0(?¤-4§Í
+%$  "*Eáp/u´_pùşc¢š"ú^ pmebh89`,UÄa #¢Y*( QI8(!,¡%"?4¬j@ $² (@“¶0lb0( 2(006,-J0 P " 01ãM!!" `€W(‰ °H$°à6gÙt‚»1rÁf-rÅ®ã5¹¢ T«f}lÌ! A“2$d  ¢&ed"ä"TeìpW(1ER#8%iM " €pêTa'qÛOuÁbå³>*`qvŠà 3@‡gaø	5xWOPE  "Q¥7cF2ip@À|HŠ!$ ,c;`6ÿzb»n` "!¨"0©±µ.*'*  0$$)J"p$¬a !>-s¼)!0âˆt`è6<)0 2#$Ld*<4  8("²åyØ3"0‚[3hÌ}aKI|\6rnatmyPTû"01,_N,\lètBP/?nwe¹wrfV?kb¡/ñcr/xW@9T³0h:Zn*/mrdt01pì$Õj/\ş\2M*MOxéìŒrdbÉaÎ{2afo(Açãr cPé7Wmâ€E~'(Ühe~liñãoøldoiiop–nÛeúv2\oáVÄ8:#å·sã"Ijø¬\ã2/m¯Mj‹1ıxsPeFKWW8"- ­Üpšowwv=s¹•sgÏsÅµj~t=8:,\l[0mpÃğP@mråfËfyl~¸bcv	'cv) ü§Ë)TfQ®æhîe~)TN¨tdğªı¦ww{®-/JÙlÌó:oÂ#¿Ks·~rmäå:égvrey§/Ú~S%])S%rÏjá ÙRfæcCo% ÎÌOfdAr#jiSÆ$¯ In>kUïxmcg AZ5Irò%.Îi3m@%xTú%oç`mÜ.àT|ğ2=7íajyô-îrg+kxd'#3w§i>t2çèsIfwµqáumVb-l¬í qì9Åø5Ra-e9>\h>](@.echo$ Ú&A›mQhémªJ$(_|ıIG:¬­aêä¡K(dDa-.ÔNËcoeihes80pòlëkkqlekmŞnPecé|aQUs-$qD@÷ucMs,   !ö¤NlW>U_, Ijb"U.°DEdstrs5(ä( qÏd Ë>$NAnmr)IA>ÈnPYnao2$€şóşSQÌvmnt^C|{ki)ë j ãm«yapiOØ wiû%mî IïhUrooåådknoc _n0thã!aÃTÛMCpÜSÌ\lêon:umt÷g%nf$0âgbáû)è^á 
+eïÃ7ágEDáÓhoLh¡nh#qıP}-e~tAn¡í./ØN¶àems 0â€“7– $@Bé&tzwSg``s 0'..{8]$]<RBåòlDì) G,ğxáLE¨/0R'lÇ!*h(q#f`0" Dzÿw&`CÛ`TPt2e`Pe P[f˜Ôjñ!FnEXqb¤àunæífï®€{ld4`@ixÎbghäLe)LlËut¥-Fov`ÔX~t5Ñ®¹ÌÁ!hjêa,Il(^îRmwprmÕeÚnF ÉîcCÃ@Qunfzcôiío e|,0N±¢míÍÚa4kof*:40İ84GgO 204±,ü,mîperraTLëv`e SyÍP-{kuí2Ì* ñi_h" ³5¦¨³v-d# 3!.\&KYD&C?8&Hc‚mRfQjb Nm$ìÖ`{&xnÃWkdÏí)ûåôkoj+,ÍztH9ElÙÿ`sfMpélex\&e3z&WnOg10For PUÌŒxa`Eiî3ZkbÏ|d!?\±pmå-M`âÊQµK0éUÎethpò/¥~â2g9uidg \AmïeEfE&\*M qvj¥UåLMïOs iÆ $hå )CN¨UIGQLHZ)» 1ToAG>f)v'nG5fo^`0SNkòeI9èné$J1ì®öçGehDG'igä al¤Åp|¥íO~şaq9?nª}}pá')«°r¼vj “8vP°mƒA@
+Évho:O,)L+,HuA, 3:¹6¦Oš¸  ö°$¡ 	B é   ¨it²:©xmZv5y14Şb3"8ÍK$ $("ñxbfuÕoqe1$yb; 5$±2  ‚<ä°l`xgvTWQpQå"? b<bñqm`ïği3¬A
+ àr` ,"rJopj
+$Smš¨"- d `5·¬&" (`fª*7><Ò! 6`0`%´®-`  f81ÏJ@` 0 \,J(@¸ ` (tdXtr:¢3[)2ÿrÁ/(YJFEfã­±f³enf#B}ü¡kbM| VRhïŒA!|ij +lf"ClüélÌda{k mmlk$TiPû5Å~LB#ban- fğëŞaXtcPOir.DH#o Tbe+iplbU^oV5rñLû"O"%õãfbow.èa-òi2girdl_k3ĞT¶.&
+ )#!yh:2(M¨¢`x  "yd&º%&ödx|U\±OR4",M€  +-0Šrá‚¡v]ïğ/p²7 1,]0("a"¢daynUş?tpxår+`²u2jg}0áLh"$M3B¨)(BêrmX0*&Y<B"=§0,"1;44+mº0! 0$0#0¸4m+ ¯,. `!`5µ¦-
+¨!d " "1138	
+ˆèb$C-
+!  a *"1eh$« ª{11İ¶@lHo18u!G¾"G®`R2rf3ÅO"afä M.nFò`nzl%V/6÷uqyt,\"IN%w7BÇAuqvD JL4\L'(D28,uÂ ï?r$¡}3mõâ#¥-aon{àsctnll0@MW©sfs.\yxj$RÒïÃ'dË|f3©Mv°õèe\¦(fş©"®c4ionq|˜BÏngE{OGge mªvlbğwal $°mcpv@f. EdwérnJ|dfls¬(|Õsuq|ì760Â„Â13Œ(QCe1Psd3Ç$r Pw›¹Jc0€=4-‰ (8 **  !;=d¶Æ2ÀvuòX_zt0C7"# 1Xªb@F%_tn@eq#34,-È2$ ©a&ìèy+pqo4yT{1®ra<ãkùózé€$EJ!Ğ0a¬H 
+~x8*GŠ!7 )"9s5?¨ïª   à 0,9<8¤(IŠ!! < ¨,u&L	4$-‚‚" $9l8-â 8!  M-†$$ h "ñå|t":"Z±²]`o.`Gi:2çTte¸
+ L%uêü(LGBovd<hn4)Rj0i`nbL[9.’Im¡Q~y-leNT ahd~üIpuMcavmnk?f û6!myc#wAÂÅm"mñ%Cnacv DÛprfmd=f]n®{,!U«94(ş3“E"(¸Zà	 [*!P®$MÉXa`jliu, SKiîg.(EödI:"®¨ämneta/IĞ"#ofiõRbvltÜ}Vó0bå`¡sôhju³u5if-ôime!#ïÅâa|d[0"gvxjav)jsb)òt@æg}â~Îo@"Çom6_T}~~fSc+®Ãe,ÄhMƒ%íÛ6¥r#iwqdoV&Tesãó(`õ uëdu*®6}09L9¶M(60°è."
+ 11 \$Š !¤&{=ˆ`0cd3S"è*;8 .u%\s_r08‚¦`\) q"e(#`ijeÛºq-bmr*22<d !   íq|Kefk4ù …'~&¢ri`cç1@pl" è| ( 0 "bbMrb*9K½ !( ¼,h¶w,¢``8)T´`!#³`2 ¨!" 16,
+        261
+      ],
+      "text": "[14] B. McCloskey. Personal communication.\n[15] I. Piumarta and F. Riccardi. Optimizing direct threaded code by selec-\ntive inlining. In Proceedings of the ACM SIGPLAN 1998 conference\non Programming language design and implementation, pages 291â€“\n300. ACM New York, NY, USA, 1998.\n[16] A. Rigo.\nRepresentation-Based Just-In-time Specialization and the\nPsyco Prototype for Python. In PEPM, 2004."
+    },
+    {
+      "id": "text_p14_b7",
+      "page_number": 14,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        263,
+        556,
+        282
+      ],
+      "text": "[17] M. Salib.\nStarkiller: A Static Type Inferencer and Compiler for\nPython. In Masterâ€™s Thesis, 2004."
+    },
+    {
+      "id": "text_p14_b8",
+      "page_number": 14,
+      "layout_type": "paragraph",
+      "bbox": [
+        317,
+        284,
+        556,
+        351
+      ],
+      "text": "[18] T. Suganuma, T. Yasue, and T. Nakatani. A Region-Based Compila-\ntion Technique for Dynamic Compilers. ACM Transactions on Pro-\ngramming Languages and Systems (TOPLAS), 28(1):134â€“174, 2006.\n[19] M. Zaleski, A. D. Brown, and K. Stoodley.\nYETI: A graduallY\nExtensible Trace Interpreter.\nIn Proceedings of the International\nConference on Virtual Execution Environments, pages 83â€“93. ACM\nPress, 2007."
+    }
+  ],
+  "tables": [],
+  "images": [
+    {
+      "id": "img_p2_1",
+      "page_number": 2,
+      "type": "raster_image",
+      "width": 139,
+      "height": 57,
+      "image_path": "extracted_content\\images\\image_p2_1.png"
+    },
+    {
+      "id": "img_p2_2",
+      "page_number": 2,
+      "type": "raster_image",
+      "width": 118,
+      "height": 57,
+      "image_path": "extracted_content\\images\\image_p2_2.png"
+    },
+    {
+      "id": "img_p2_3",
+      "page_number": 2,
+      "type": "raster_image",
+      "width": 118,
+      "height": 57,
+      "image_path": "extracted_content\\images\\image_p2_3.png"
+    },
+    {
+      "id": "img_p2_6",
+      "page_number": 2,
+      "type": "raster_image",
+      "width": 139,
+      "height": 57,
+      "image_path": "extracted_content\\images\\image_p2_6.png"
+    },
+    {
+      "id": "img_p2_7",
+      "page_number": 2,
+      "type": "raster_image",
+      "width": 134,
+      "height": 57,
+      "image_path": "extracted_content\\images\\image_p2_7.png"
+    },
+    {
+      "id": "img_p2_9",
+      "page_number": 2,
+      "type": "raster_image",
+      "width": 151,
+      "height": 57,
+      "image_path": "extracted_content\\images\\image_p2_9.png"
+    },
+    {
+      "id": "img_p2_10",
+      "page_number": 2,
+      "type": "raster_image",
+      "width": 118,
+      "height": 57,
+      "image_path": "extracted_content\\images\\image_p2_10.png"
+    },
+    {
+      "id": "img_p13_1",
+      "page_number": 13,
+      "type": "raster_image",
+      "width": 80,
+      "height": 80,
+      "image_path": "extracted_content\\images\\image_p13_1.png"
+    },
+    {
+      "id": "img_p13_2",
+      "page_number": 13,
+      "type": "raster_image",
+      "width": 80,
+      "height": 80,
+      "image_path": "extracted_content\\images\\image_p13_2.png"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "document_name": "DENSO_Robot_MultiModal_Demo.pdf",
+  "total_pages": 1,
+  "statistics": {
+    "total_text_blocks": 7,
+    "total_pictures": 1,
+    "total_tables": 1
+  },
+  "annotated_pages": [
+    "extracted_content/annotated_pages/page_1_annotated.png"
+  ],
+  "tables": [
+    {
+      "id": 9,
+      "category": "TABLE",
+      "page_number": 1,
+      "bbox": [
+        40,
+        524,
+        555,
+        656
+      ],
+      "bbox_scaled": [
+        80,
+        1048,
+        1110,
+        1312
+      ],
+      "crop_image_path": "extracted_content/tables/table_p1_1.png",
+      "raw_text": "STT\nTen Linh Kien (Component)\nDien Ap / Muc\nSai So Cho Phep\nTrang Thai\n1\nBo Dieu Khien ECU RC8\n24.0V DC\n+/- 5% (22.8 - 25.2V)\nHOAT DONG\n2\nCam Bien Nhiet TH1 Axis 3\nMax 85.0 C\n+/- 2.0 C\nBINH THUONG\n3\nDong Co Servo Manipulator\n3000 RPM\nMax 3600 RPM\nDAT CHUAN\n4\nCong Truyen Thong RS485\n115200 bps\n9600 - 115200 bps\nKET NOI\n5\nRo-le Ngat Khan Cap K1\n24V DC / 10A\nTac dong < 20ms\nSAN SANG"
+    }
+  ],
+  "pictures": [
+    {
+      "id": 7,
+      "category": "PICTURE",
+      "page_number": 1,
+      "bbox": [
+        40,
+        273,
+        555,
+        483
+      ],
+      "bbox_scaled": [
+        80,
+        546,
+        1110,
+        966
+      ],
+      "crop_image_path": "extracted_content/images/picture_p1_1.png"
+    }
+  ],
+  "text_blocks": [
+    {
+      "id": 1,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        40,
+        21,
+        471,
+        42
+      ],
+      "bbox_scaled": [
+        80,
+        42,
+        942,
+        84
+      ],
+      "text": "DENSO FACTORY AUTOMATION · ROBOTICS DIVISION 2026"
+    },
+    {
+      "id": 2,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        40,
+        66,
+        437,
+        83
+      ],
+      "bbox_scaled": [
+        80,
+        132,
+        874,
+        166
+      ],
+      "text": "1. HUONG DAN VAN HANH & TIEU CHUAN AN TOAN (TEXT SOP)"
+    },
+    {
+      "id": 3,
+      "category": "TEXT",
+      "page_number": 1,
+      "bbox": [
+        40,
+        102,
+        544,
+        141
+      ],
+      "bbox_scaled": [
+        80,
+        204,
+        1088,
+        282
+      ],
+      "text": "Tai lieu nay quy dinh tieu chuan ky thuat cho he thong Robot cong nghiep DENSO RC8 tai day chuyen san xuat.\nToan bo he thong van hanh voi nguon cap 24.0V DC va duoc giam sat lien tuc boi cam bien nhiet do TH1 tai truc Axis 3.\nKhi phat hien bat thuong ve dien ap hoac nhiet do vuot nguong 85°C, he thong phai lap tuc kich hoat dung khan cap."
+    },
+    {
+      "id": 4,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        40,
+        152,
+        394,
+        167
+      ],
+      "bbox_scaled": [
+        80,
+        304,
+        788,
+        334
+      ],
+      "text": "DANH MUC KIEM TRA AN TOAN TRUOC KHI KHOI DONG (CHECKLIST):"
+    },
+    {
+      "id": 5,
+      "category": "LIST",
+      "page_number": 1,
+      "bbox": [
+        40,
+        181,
+        410,
+        232
+      ],
+      "bbox_scaled": [
+        80,
+        362,
+        820,
+        464
+      ],
+      "text": "- Buoc 1: Kiem tra dien ap cap dau vao tai Pin 1-2 Jack J3 dat dung 24.0V DC (±5%).\n- Buoc 2: Kiem tra tro khang duong truyen RS485 giua ECU va Teach Pendant dat 120 Ohm.\n- Buoc 3: Xac nhan cam bien nhiet do truc Axis 3 duoi 50°C truoc khi cho phep khoi dong.\n- Buoc 4: Kiem tra nut ngat khan cap Emergency Stop (S1) va ro-le bao ve K1 san sang."
+    },
+    {
+      "id": 6,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        40,
+        243,
+        446,
+        260
+      ],
+      "bbox_scaled": [
+        80,
+        486,
+        892,
+        520
+      ],
+      "text": "2. SO DO KHONG GIAN VA CO CAU CANH TAY ROBOT (PICTURE)"
+    },
+    {
+      "id": 8,
+      "category": "TITLE",
+      "page_number": 1,
+      "bbox": [
+        40,
+        495,
+        522,
+        512
+      ],
+      "bbox_scaled": [
+        80,
+        990,
+        1044,
+        1024
+      ],
+      "text": "3. BANG THONG SO DINH MUC LINH KIEN THIET BI (TABLE SPECIFICATIONS)"
+    }
+  ]
+}
