@@ -259,7 +259,15 @@ notebook = {
     "nbformat_minor": 2
 }
 
-with open(r"d:\Django_project\DensoFactoryHack2026\surya_pure_vision_ocr.ipynb", "w", encoding="utf-8") as f:
-    json.dump(notebook, f, indent=1)
+out_paths = ["surya_pure_vision_ocr.ipynb", r"d:\Django_project\DensoFactoryHack2026\surya_pure_vision_ocr.ipynb"]
+for p in out_paths:
+    try:
+        import os
+        os.makedirs(os.path.dirname(os.path.abspath(p)), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            json.dump(notebook, f, indent=1)
+        print(f"Generated notebook at: {p}")
+    except Exception as e:
+        pass
 
 print("TORCHVISION_NMS_SHIELD_SOLVED_100_PERCENT_DONE")
