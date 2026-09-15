@@ -2,21 +2,31 @@ import json
 from django.shortcuts import render, get_object_or_404, redirect
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from core.models import Document, DocumentPage, Chunk, Expert, Case, Knowledge, Interview, KnowledgeGap, Feedback
-from core.repositories import DocumentRepository, ExpertRepository, CaseRepository, KnowledgeRepository, InterviewRepository
-from core.services import KnowledgeIntelligenceService, SocraticInterviewService
+from core.models import (
+    Document, DocumentPage, Chunk, Expert, Case, Knowledge,
+    Interview, KnowledgeGap, Feedback, DigitalThreadNode, DeviationAlert
+)
+from core.repositories import (
+    DocumentRepository, ExpertRepository, CaseRepository, KnowledgeRepository,
+    InterviewRepository, DigitalThreadRepository, DeviationAlertRepository, FeedbackRepository
+)
+from core.services import KnowledgeIntelligenceService, SocraticInterviewService, DigitalThreadService, DeviationEngineService
 
 # ==============================================================================
 # 1. CÁC MÀN HÌNH GIAO DIỆN CHÍNH (HTML TEMPLATE VIEWS)
 # ==============================================================================
 
 def dashboard_view(request):
-    """Màn hình 1: Dashboard tổng quan hệ thống DENSO Knowledge Intelligence"""
+    """Màn hình 1: Dashboard tổng quan hệ thống DENSO Knowledge & Deviation Intelligence"""
     ctx = {
         'total_documents': Document.objects.count(),
         'total_experts': Expert.objects.count(),
         'total_cases': Case.objects.count(),
         'total_knowledge': Knowledge.objects.filter(status='APPROVED').count(),
+        'total_deviations': DeviationAlert.objects.filter(is_resolved=False).count(),
+        'total_threads': DigitalThreadNode.objects.count(),
+        'active_deviations': DeviationAlert.objects.filter(is_resolved=False)[:5],
+        'digital_threads': DigitalThreadNode.objects.select_related('owner_engineer')[:5],
         'recent_cases': Case.objects.select_related('expert')[:5],
         'recent_knowledge': Knowledge.objects.filter(status='APPROVED')[:5],
         'pending_gaps': KnowledgeGap.objects.filter(status='PENDING')[:5],
@@ -248,3 +258,82 @@ def api_approve_knowledge(request, pk):
         'success': True,
         'message': f"Đã phê duyệt tri thức {rule.knowledge_code} thành công!"
     })
+
+
+@csrf_exempt
+def api_feedback(request):
+    """API ghi nhận phản hồi Đúng/Sai/Thiếu từ Operator tại trạm (Closed-Loop Feedback)"""
+    if request.method != 'POST':
+        return JsonResponse({'error': 'POST only'}, status=405)
+
+    try:
+        data = json.loads(request.body)
+    except Exception:
+        data = request.POST
+
+    question = data.get('question', '').strip()
+    answer = data.get('answer', '').strip()
+    feedback_type = data.get('feedback_type', 'CORRECT').upper()
+    comment = data.get('comment', '').strip()
+    action = data.get('operator_action', '').strip()
+
+    if feedback_type not in ['CORRECT', 'WRONG', 'MISSING']:
+        feedback_type = 'CORRECT'
+
+    rating_val = 5 if feedback_type == 'CORRECT' else (1 if feedback_type == 'WRONG' else 3)
+
+    fb = FeedbackRepository.record_feedback(
+        question=question,
+        answer=answer,
+        feedback_type=feedback_type,
+        rating=rating_val,
+        comment=comment,
+        operator_action=action
+    )
+
+    return JsonResponse({
+        'success': True,
+        'feedback_id': fb.id,
+        'feedback_type': fb.feedback_type,
+        'learned_to_graph': fb.learned_to_graph,
+        'message': f"Đã ghi nhận phản hồi [{fb.feedback_type}] vào Đồ thị tri thức để hệ thống tự động học tiếp!"
+    })
+
+
+@csrf_exempt
+def api_digital_thread(request):
+    """API truy vết Digital Thread Lineage cho một linh kiện hoặc câu hỏi"""
+    query = request.GET.get('q', 'HP4').strip()
+    threads = DigitalThreadService.trace_lineage(query)
+    return JsonResponse({
+        'query': query,
+        'count': len(threads),
+        'digital_threads': threads
+    })
+
+
+@csrf_exempt
+def api_deviations(request):
+    """API danh sách cảnh báo Document Drift và độ lệch chuẩn"""
+    alerts = DeviationAlertRepository.get_active_alerts()
+    result = []
+    for a in alerts:
+        result.append({
+            'alert_code': a.alert_code,
+            'title': a.title,
+            'param_name': a.param_name,
+            'source_doc': a.source_doc.doc_code if a.source_doc else '',
+            'source_val': a.source_val,
+            'target_doc': a.target_doc.doc_code if a.target_doc else '',
+            'target_val': a.target_val,
+            'deviation_delta': a.deviation_delta,
+            'severity': a.severity,
+            'risk_score': a.risk_score,
+            'recommended_action': a.recommended_action,
+            'process_station': a.process_station
+        })
+    return JsonResponse({
+        'active_alerts_count': len(result),
+        'alerts': result
+    })
+

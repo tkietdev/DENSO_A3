@@ -1,16 +1,29 @@
 {% extends "base.html" %}
 
-{% block title %}Trò chuyện Kỹ thuật — DENSO Factory Memory{% endblock %}
+{% block title %}AI Operator Copilot & Deviation Engine — DENSO Shopfloor{% endblock %}
 
 {% block content %}
 <!-- Sidebar -->
 <aside class="app-sidebar">
+  <!-- 3-Layer Architecture Status Strip -->
   <div class="sidebar-section">
-    <div class="section-label">TỔNG QUAN TRI THỨC</div>
+    <div class="section-label">KIẾN TRÚC 3 TẦNG ĐỘT PHÁ</div>
+    <div class="layer-status-strip">
+      <div class="layer-pill layer-pill-a" title="OCR + Layout + Table + Bounding Box">
+        <span>👁️ Layer A: Visual Doc</span>
+      </div>
+      <div class="layer-pill layer-pill-b" title="Digital Thread Lineage: Part -> Machine -> Jig -> SOP -> Defect">
+        <span>🔗 Layer B: Digital Thread</span>
+      </div>
+      <div class="layer-pill layer-pill-c" title="Giám sát lệch chuẩn trước khi lỗi xảy ra">
+        <span>⚠️ Layer C: Deviation</span>
+      </div>
+    </div>
+
     <div class="stats-grid">
       <div class="stat-box">
         <div class="stat-value" id="stat-docs">{{ total_documents|default:0 }}</div>
-        <div class="stat-name">SOP Kỹ thuật</div>
+        <div class="stat-name">SOP / Bản vẽ</div>
       </div>
       <div class="stat-box">
         <div class="stat-value" id="stat-cases" style="color: #f59e0b;">{{ total_cases|default:0 }}</div>
@@ -20,27 +33,42 @@
   </div>
 
   <div class="sidebar-section" style="flex: 1; overflow-y: auto;">
-    <div class="section-label">KỊCH BẢN DEMO 4 BƯỚC (GRAND SLAM)</div>
+    <div class="section-label">KỊCH BẢN DEMO ĐỘT PHÁ (PITCH & CHUNG KẾT)</div>
 
+    <!-- Hero Demo 1: Model Changeover & Document Drift -->
+    <div class="quick-card" onclick="setDemoQuery('hero')" style="border-left: 3px solid #ef4444; background: rgba(239, 68, 68, 0.08);">
+      <div class="quick-card-title" style="color: #f87171;">🏆 Hero Demo 90s: Model Changeover</div>
+      <div class="quick-card-desc">"Torque bu lông M6 Jig stator HP4" (Cảnh báo lệch 12.5 Nm vs 10.0 Nm + Đề xuất Action)</div>
+    </div>
+
+    <!-- Demo 2: Digital Thread Lineage -->
+    <div class="quick-card" onclick="setDemoQuery('thread')" style="border-left: 3px solid #8b5cf6;">
+      <div class="quick-card-title" style="color: #c4b5fd;">🔗 Digital Thread: Truy vết Mã lỗi E-102</div>
+      <div class="quick-card-desc">"Mã lỗi E-102 trạm Station 2" (Truy vết chuỗi Machine -> Solenoid 24V -> O-ring -> Chuyên gia)</div>
+    </div>
+
+    <!-- Demo 3: Clarifying Question -->
+    <div class="quick-card" onclick="setDemoQuery('clarify')" style="border-left: 3px solid #3b82f6;">
+      <div class="quick-card-title" style="color: #60a5fa;">❓ Copilot: Hỏi thiếu ngữ cảnh trạm</div>
+      <div class="quick-card-desc">"Kiểm tra độ dơ" (AI chủ động hỏi lại để tránh nhầm bản vẽ)</div>
+    </div>
+
+    <!-- Demo 4: Standard SOP -->
     <div class="quick-card" onclick="setDemoQuery(1)">
-      <div class="quick-card-title">1️⃣ Bước 1: Câu hỏi Tiêu chuẩn</div>
+      <div class="quick-card-title">1️⃣ Quy chuẩn SOP Tiêu chuẩn</div>
       <div class="quick-card-desc">"Quy chuẩn độ rung máy M12 là bao nhiêu?" (AI trả lời theo SOP-023)</div>
     </div>
 
+    <!-- Demo 5: Knowledge Gap -->
     <div class="quick-card" onclick="setDemoQuery(2)">
-      <div class="quick-card-title" style="color: #f87171;">2️⃣ Bước 2: Ngoại lệ Chưa có SOP</div>
-      <div class="quick-card-desc">"Máy M12 rung giật khi nhiệt độ xưởng lên 45°C, có nên thay bearing ngay không?" (Kích hoạt Knowledge Gap)</div>
-    </div>
-
-    <div class="quick-card" onclick="setDemoQuery(3)">
-      <div class="quick-card-title" style="color: #34d399;">4️⃣ Bước 4: Hỏi lại sau khi Duyệt</div>
-      <div class="quick-card-desc">"Nhiệt độ 45°C máy M12 rung thì xử lý thế nào?" (AI trả lời ngay theo Rule K-102 mới duyệt!)</div>
+      <div class="quick-card-title" style="color: #f59e0b;">2️⃣ Điểm mù: Rung giật 45°C</div>
+      <div class="quick-card-desc">"Máy M12 rung giật khi xưởng 45°C" (Kích hoạt Knowledge Gap & Phỏng vấn Chuyên gia)</div>
     </div>
   </div>
 
-  <div style="background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.3); padding: 12px; border-radius: 8px;">
-    <div style="font-size: 11px; font-weight: 700; color: #60a5fa; margin-bottom: 4px;">QWEN2.5-VL-72B & NEO4J</div>
-    <div style="font-size: 11px; color: var(--text-dim);">Tự động phát hiện điểm mù dữ liệu và điều phối phỏng vấn chuyên gia hiện trường.</div>
+  <div style="background: rgba(230, 0, 18, 0.08); border: 1px solid rgba(230, 0, 18, 0.25); padding: 10px; border-radius: 8px;">
+    <div style="font-size: 11px; font-weight: 700; color: #f87171; margin-bottom: 3px;">DENSO DEVIATION ENGINE</div>
+    <div style="font-size: 11px; color: var(--text-dim);">Chuyển từ "AI trả lời" sang "AI giám sát tri thức và phát hiện lệch chuẩn trước khi lỗi xảy ra".</div>
   </div>
 </aside>
 
@@ -52,20 +80,25 @@
       <div class="message-row assistant">
         <div class="message-avatar">D</div>
         <div class="message-bubble">
-          <strong>Xin chào Kỹ sư DENSO!</strong> Tôi là Trợ lý Tri thức Nhà máy DENSO (Factory Memory Mind).<br>
-          Tôi có thể tra cứu toàn bộ hồ sơ tiêu chuẩn <strong>SOP-023</strong>, bản vẽ kỹ thuật, và <strong>14 ca sự cố thực tế</strong> của máy M12.<br>
-          Hãy bấm vào các câu hỏi mẫu bên trái hoặc nhập tình huống hiện trường cần hỗ trợ!
+          <strong>Xin chào Kỹ sư / Operator Dây chuyền DENSO!</strong><br>
+          Tôi là <strong>LINE-SENSEI — Industrial Copilot & Deviation Engine</strong>.<br><br>
+          Khác với chatbot thông thường, tôi hoạt động theo quy chuẩn <strong>3 dạng phản hồi</strong>:<br>
+          • 🔍 <strong>Answer with Citation & BBox:</strong> Trích dẫn thông số gốc kèm Bounding Box khoanh vùng đỏ.<br>
+          • ⚠️ <strong>Caution with Mismatch Alert:</strong> Tự động cảnh báo khi Bản vẽ mới lệch với SOP trạm.<br>
+          • ❓ <strong>Clarifying Question:</strong> Chủ động hỏi lại nếu câu hỏi của bạn thiếu ngữ cảnh trạm/model.<br><br>
+          <em>Hãy chọn các kịch bản demo bên trái hoặc nhập nhanh câu hỏi của bạn!</em>
         </div>
       </div>
     </div>
 
     <!-- Input Bar -->
     <div class="chat-input-area">
-      <input type="text" id="chat-input" class="chat-input" placeholder="Nhập câu hỏi kỹ thuật, tình trạng máy M12, nhiệt độ, độ rung..." onkeydown="if(event.key==='Enter') sendMessage()">
+      <input type="text" id="chat-input" class="chat-input" placeholder="Nhập câu hỏi ngắn: vd 'Torque bu lông M6 Jig stator HP4' hoặc 'Mã lỗi E-102 trạm 2'..." onkeydown="if(event.key==='Enter') sendMessage()">
       <button class="btn-send" id="btn-send" onclick="sendMessage()">
-        <span>Gửi</span> ➔
+        <span>Gửi Copilot</span> ➔
       </button>
     </div>
   </div>
 </main>
 {% endblock %}
+

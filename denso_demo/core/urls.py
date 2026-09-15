@@ -13,7 +13,10 @@ from core.views import (
     api_start_interview,
     api_interview_reply,
     api_generate_knowledge,
-    api_approve_knowledge
+    api_approve_knowledge,
+    api_feedback,
+    api_digital_thread,
+    api_deviations
 )
 
 urlpatterns = [
@@ -29,6 +32,9 @@ urlpatterns = [
 
     # APIs
     path('api/chat/', api_chat, name='api_chat'),
+    path('api/feedback/', api_feedback, name='api_feedback'),
+    path('api/digital-thread/', api_digital_thread, name='api_digital_thread'),
+    path('api/deviations/', api_deviations, name='api_deviations'),
     path('api/interviews/', api_start_interview, name='api_start_interview'),
     path('api/interviews/<int:pk>/reply/', api_interview_reply, name='api_interview_reply'),
     path('api/interviews/<int:pk>/generate-knowledge/', api_generate_knowledge, name='api_generate_knowledge'),

@@ -1,14 +1,15 @@
 import os
 from pathlib import Path
-from dotenv import load_dotenv
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# Nạp .env từ PlanAProject hoặc từ thư mục gốc
-for env_cand in [BASE_DIR / ".env", BASE_DIR.parent / "PlanAProject" / ".env", BASE_DIR.parent / ".env"]:
-    if env_cand.exists():
-        load_dotenv(env_cand)
-        break
+try:
+    from dotenv import load_dotenv
+    for env_cand in [BASE_DIR / ".env", BASE_DIR.parent / "PlanAProject" / ".env", BASE_DIR.parent / ".env"]:
+        if env_cand.exists():
+            load_dotenv(env_cand)
+            break
+except ImportError:
+    pass
 
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-denso-hackathon-winning-secret-key-2026')
 DEBUG = True

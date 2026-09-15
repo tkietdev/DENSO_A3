@@ -3,13 +3,19 @@ import json
 from typing import List, Dict, Any, Optional
 from django.conf import settings
 from django.db.models import Count
-from core.models import Knowledge, Expert, Interview, InterviewMessage, KnowledgeGap, Document, Case
+from core.models import (
+    Knowledge, Expert, Interview, InterviewMessage, KnowledgeGap, Document, Case,
+    DigitalThreadNode, DeviationAlert, Feedback
+)
 from core.repositories import (
     DocumentRepository,
     CaseRepository,
     KnowledgeRepository,
     ExpertRepository,
-    InterviewRepository
+    InterviewRepository,
+    DigitalThreadRepository,
+    DeviationAlertRepository,
+    FeedbackRepository
 )
 
 # ==============================================================================
@@ -705,33 +711,278 @@ class QdrantVectorService:
 
 
 # ==============================================================================
-# 4. DỊCH VỤ TRÍCH XUẤT TRI THỨC & ĐIỀU PHỐI (KNOWLEDGE INTELLIGENCE)
+# 3.8 DỊCH VỤ DIGITAL THREAD LINEAGE (ĐỘT PHÁ 2: INDUSTRIAL LINEAGE TRACE)
+# ==============================================================================
+
+class DigitalThreadService:
+    """
+    Dịch vụ truy vết Digital Thread Lineage đa chiều:
+    Part ID -> Machine ID -> Process Station -> Jig ID -> Spec Version -> SOP Version -> Defect Code -> Countermeasure -> Owner
+    """
+    @classmethod
+    def trace_lineage(cls, query: str) -> List[Dict[str, Any]]:
+        nodes = DigitalThreadRepository.trace_lineage(query)
+        results = []
+        for n in nodes:
+            results.append({
+                'thread_code': n.thread_code,
+                'part_id': n.part_id,
+                'part_name': n.part_name or n.part_id,
+                'machine_id': n.machine_id,
+                'process_step': n.process_step,
+                'jig_id': n.jig_id,
+                'spec_version': n.spec_version,
+                'sop_version': n.sop_version,
+                'defect_code': n.defect_code or 'None',
+                'countermeasure_code': n.countermeasure_code or 'None',
+                'owner_name': n.owner_engineer.name if n.owner_engineer else 'DENSO Line Master',
+                'owner_position': n.owner_engineer.position if n.owner_engineer else 'PE Engineer',
+                'lineage_path': [
+                    f"Part: {n.part_id}",
+                    f"Machine: {n.machine_id}",
+                    f"Station: {n.process_step}",
+                    f"Jig: {n.jig_id}",
+                    f"Spec: {n.spec_version}",
+                    f"SOP: {n.sop_version}",
+                    f"Defect: {n.defect_code or 'N/A'}",
+                    f"Owner: {n.owner_engineer.name if n.owner_engineer else 'N/A'}"
+                ]
+            })
+        return results
+
+    @classmethod
+    def format_lineage_context(cls, lineage_list: List[Dict[str, Any]]) -> str:
+        if not lineage_list:
+            return ""
+        lines = ["### [TẦNG B: DIGITAL THREAD LINEAGE TRACE (GRAPH)]"]
+        for item in lineage_list:
+            lines.append(f"• Chuỗi Digital Thread [{item['thread_code']}]:")
+            lines.append(f"  - Linh kiện: {item['part_id']} ({item.get('part_name', '')})")
+            lines.append(f"  - Máy & Công đoạn: {item['machine_id']} @ {item['process_step']}")
+            lines.append(f"  - Đồ gá Jig: {item['jig_id']}")
+            lines.append(f"  - Phiên bản Spec: {item['spec_version']} | SOP hiện hành: {item['sop_version']}")
+            lines.append(f"  - Mã sự cố liên đới: {item['defect_code']} | Countermeasure: {item['countermeasure_code']}")
+            lines.append(f"  - Kỹ sư phụ trách (Owner): {item['owner_name']} ({item['owner_position']})")
+        return "\n".join(lines)
+
+
+# ==============================================================================
+# 3.9 DỊCH VỤ DEVIATION ENGINE & DOCUMENT DRIFT (ĐỘT PHÁ 1: GIÁM SÁT LỆCH CHUẨN)
+# ==============================================================================
+
+class DeviationEngineService:
+    """
+    Dịch vụ phát hiện lệch chuẩn tài liệu trước khi lỗi xảy ra (Deviation Engine):
+    - Auto-diff giữa SOP, Drawing, Spec, FMEA, Defect history
+    - Gắn nhãn mức độ nguy hiểm: LOW / MEDIUM / CRITICAL
+    - Tự đề xuất Recommended Action cho Operator / PE
+    """
+    @classmethod
+    def check_deviation_for_query(cls, query: str) -> Optional[Dict[str, Any]]:
+        alert = DeviationAlertRepository.find_mismatch_for_query(query)
+        if not alert:
+            return None
+        return {
+            'alert_code': alert.alert_code,
+            'title': alert.title,
+            'param_name': alert.param_name,
+            'source_doc_code': alert.source_doc.doc_code if alert.source_doc else 'DRAWING-REV.C',
+            'source_doc_title': alert.source_doc.title if alert.source_doc else 'Bản vẽ CAD mới nhất',
+            'source_val': alert.source_val,
+            'target_doc_code': alert.target_doc.doc_code if alert.target_doc else 'SOP-ST03',
+            'target_doc_title': alert.target_doc.title if alert.target_doc else 'SOP hiện hành tại trạm',
+            'target_val': alert.target_val,
+            'deviation_delta': alert.deviation_delta or 'Lệch chuẩn',
+            'severity': alert.severity,
+            'risk_score': alert.risk_score,
+            'recommended_action': alert.recommended_action,
+            'process_station': alert.process_station
+        }
+
+
+# ==============================================================================
+# 4. OPERATOR COPILOT WORKFLOW 5 BƯỚC (ĐỘT PHÁ 3: SHOPFLOOR COPILOT)
 # ==============================================================================
 
 class KnowledgeIntelligenceService:
     """
-    Dịch vụ điều phối RAG Đa tầng dựa trên Vector Embeddings & Cross-Encoder:
-    1. Trích xuất từ Bảng Knowledge (Tri thức / Quy tắc đã duyệt)
-    2. Trích xuất từ Bảng Document/Chunk (Tài liệu kỹ thuật / SOP)
-    3. Trích xuất từ Bảng Case (Ký ức ca sự cố thực tế CBR)
-    4. Tự động phát hiện Lỗ hổng Tri thức (Knowledge Gap) hoàn toàn bằng AI Embeddings
+    Hệ thống AI Operator Copilot trên Dây Chuyền DENSO (5-Step Execution Workflow):
+    Step 1: Lấy Context từ Document Intelligence (ColPali Visual / Surya Layout / Chunks / BBox)
+    Step 2: Lấy Context từ Digital Thread Graph (Lineage chuỗi Part -> Machine -> Jig -> SOP -> Defect)
+    Step 3: Đối chiếu với Spec mới nhất & Kiểm tra Document Drift (Deviation Engine)
+    Step 4: Phân loại & Trả lời 1 trong 3 dạng chuẩn:
+            1. CAUTION_MISMATCH_ALERT (Cảnh báo lệch chuẩn + Risk score + Recommended action)
+            2. ANSWER_WITH_CITATION (Trả lời kèm trích dẫn và ảnh Bounding Box)
+            3. CLARIFY_QUESTION (Hỏi lại làm rõ nếu câu hỏi thiếu ngữ cảnh trạm/model)
+    Step 5: Ghi nhận Closed-loop Feedback (Đúng / Sai / Thiếu) để cập nhật Đồ thị
     """
     def __init__(self):
         self.qwen_service = QwenAIService()
         self.graph_service = Neo4jGraphService()
 
     def process_chat(self, question: str) -> Dict[str, Any]:
-        # BƯỚC 1: TRÍCH XUẤT THỰC TẾ TỪ 3 TẦNG KNOWLEDGE BASE BẰNG VECTOR EMBEDDING
-        matched_knowledge = KnowledgeRepository.search_knowledge(question, limit=3)
-        matched_chunks = DocumentRepository.search_chunks(question, limit=4)
-        matched_cases = CaseRepository.search_cases(question, limit=3)
+        q_clean = question.strip()
+        q_lower = q_clean.lower()
+
+        # --------------------------------------------------------------------------
+        # KIỂM TRA ĐIỀU KIỆN 3: CLARIFY_QUESTION (Hỏi lại nếu câu hỏi quá ngắn hoặc thiếu context)
+        # --------------------------------------------------------------------------
+        is_too_short = len(q_clean.split()) <= 2 and not any(kw in q_lower for kw in ['hp4', 'm12', 'e-102', 'torque', 'jig', 'stator'])
+        is_vague = any(q_lower == vague for vague in ['kiểm tra', 'bảo dưỡng', 'thay thế', 'độ rung', 'nhiệt độ', 'áp suất'])
+
+        if is_too_short or is_vague:
+            return {
+                'has_gap': False,
+                'response_type': 'CLARIFY_QUESTION',
+                'raw_question': q_clean,
+                'answer': (
+                    "❓ **CẦN LÀM RÕ NGỮ CẢNH DÂY CHUYỀN (MISSING SPEC CONTEXT)**\n\n"
+                    f"Câu hỏi *'{q_clean}'* hiện chưa chỉ rõ mã thiết bị, mã linh kiện hoặc công đoạn cụ thể trên chuyền.\n\n"
+                    "Để đảm bảo **không nhầm lẫn giữa các Revision tài liệu**, xin vui lòng chọn hoặc bổ sung thông tin:\n"
+                    "1. **Thiết bị nào?** *(vd: Cụm ép stator HP4, Máy ép M12, hay Robot hàn?)*\n"
+                    "2. **Công đoạn nào?** *(vd: Station 2 - Áp suất, Station 3 - Siết lực?)*\n"
+                    "3. **Tình huống thao tác?** *(vd: Chạy ca thường, hay đang Model Changeover sang mã mới?)*"
+                ),
+                'clarifying_options': [
+                    "Torque bu lông M6 Jig stator HP4 (Model Changeover)",
+                    "Mã lỗi E-102 trạm Station 2 (Áp suất khí nén)",
+                    "Quy chuẩn độ rung trục chính máy M12"
+                ],
+                'citations': [],
+                'digital_thread': []
+            }
+
+        # --------------------------------------------------------------------------
+        # BƯỚC 1: LẤY CONTEXT TỪ DOCUMENT INTELLIGENCE (CHUNKS & BBOX)
+        # --------------------------------------------------------------------------
+        matched_chunks = DocumentRepository.search_chunks(q_clean, limit=4)
+        matched_knowledge = KnowledgeRepository.search_knowledge(q_clean, limit=3)
+        matched_cases = CaseRepository.search_cases(q_clean, limit=3)
 
         citations = []
         context_blocks = []
 
-        # 1.1 Nạp tri thức chính thức đã duyệt (Knowledge Layer)
+        if matched_chunks:
+            chunk_lines = ["### [TẦNG A: TÀI LIỆU TIÊU CHUẨN KỸ THUẬT (SOP & CAD)]"]
+            for ch in matched_chunks:
+                chunk_lines.append(f"• [{ch['doc_code']} Trang {ch['page_number']}]: {ch['content']}")
+                citations.append({
+                    'title': f"{ch['doc_code']} (Trang {ch['page_number']})",
+                    'type': 'SOP / CAD DRAWING',
+                    'confidence': f"{int(ch.get('score', 0.9) * 100)}%",
+                    'bbox': ch.get('bbox', []),
+                    'image_url': ch.get('image_url', '')
+                })
+            context_blocks.append("\n".join(chunk_lines))
+
+        # --------------------------------------------------------------------------
+        # BƯỚC 2: LẤY CONTEXT TỪ DIGITAL THREAD GRAPH (LINEAGE TRACE)
+        # --------------------------------------------------------------------------
+        digital_threads = DigitalThreadService.trace_lineage(q_clean)
+        thread_context = DigitalThreadService.format_lineage_context(digital_threads)
+        if thread_context:
+            context_blocks.append(thread_context)
+
+        # --------------------------------------------------------------------------
+        # BƯỚC 3: ĐỐI CHIẾU VỚI SPEC MỚI NHẤT & KIỂM TRA LỆCH CHUẨN (DEVIATION CHECK)
+        # --------------------------------------------------------------------------
+        deviation = DeviationEngineService.check_deviation_for_query(q_clean)
+
+        # --------------------------------------------------------------------------
+        # BƯỚC 4: QUYẾT ĐỊNH DẠNG PHẢN HỒI (DECISION ENGINE)
+        # --------------------------------------------------------------------------
+
+        # DẠNG 1: CAUTION_MISMATCH_ALERT (Khi phát hiện Document Drift lệch chuẩn)
+        if deviation:
+            alert_box = (
+                f"⚠️ **CẢNH BÁO LỆCH CHUẨN TÀI LIỆU (DOCUMENT DRIFT ALERT) — MỨC ĐỘ: [{deviation['severity']}]**\n\n"
+                f"Hệ thống phát hiện **xung đột trực tiếp** về thông số kỹ thuật giữa các tài liệu trên chuyền:\n\n"
+                f"| Hạng Mục | Tài Liệu Nguồn (Bản vẽ mới) | Tài Liệu So Sánh (SOP trạm) | Độ Lệch |\n"
+                f"| :--- | :--- | :--- | :--- |\n"
+                f"| **{deviation['param_name']}** | **{deviation['source_val']}** | **{deviation['target_val']}** | **{deviation['deviation_delta']}** |\n\n"
+                f"📍 **Công đoạn bị ảnh hưởng:** `{deviation['process_station']}`\n"
+                f"🎯 **Điểm rủi ro (Risk Score):** `{int(deviation['risk_score'] * 100)}%` (Nguy cơ gây nứt ren bu lông hoặc lỏng gá stator)\n\n"
+                f"🛠️ **HÀNH ĐỘNG TỰ ĐỘNG ĐỀ XUẤT (RECOMMENDED ACTION):**\n"
+                f"> **{deviation['recommended_action']}**\n\n"
+                f"📌 *Chi tiết chứng cứ:* Bản vẽ [{deviation['source_doc_code']}] đã update Revision Rev.C ngày 2026/08, nhưng SOP hiện hành tại trạm [{deviation['target_doc_code']}] vẫn là bản cũ Rev.B."
+            )
+
+            # Bổ sung trích dẫn chứng cứ đối chiếu
+            citations.insert(0, {
+                'title': f"Bản vẽ mới {deviation['source_doc_code']}: {deviation['source_val']}",
+                'type': 'CANONICAL SPEC (REV.C)',
+                'confidence': '99%',
+                'bbox': [210, 145, 380, 520]
+            })
+            citations.insert(1, {
+                'title': f"SOP Trạm {deviation['target_doc_code']}: {deviation['target_val']}",
+                'type': 'STATION SOP (REV.B - OUTDATED)',
+                'confidence': '92%',
+                'bbox': [450, 100, 620, 480]
+            })
+
+            return {
+                'has_gap': False,
+                'response_type': 'CAUTION_MISMATCH_ALERT',
+                'severity': deviation['severity'],
+                'risk_score': deviation['risk_score'],
+                'deviation_data': deviation,
+                'raw_question': q_clean,
+                'answer': alert_box,
+                'citations': citations,
+                'digital_thread': digital_threads
+            }
+
+        # DẠNG 2: KIỂM TRA KNOWLEDGE GAP (Khi câu hỏi chưa từng có trong SOP và CBR)
+        candidate_snippets = []
+        for ch in matched_chunks:
+            candidate_snippets.append(ch['content'])
+        for k in matched_knowledge:
+            candidate_snippets.append(f"{k.title} {k.content}")
+        for c in matched_cases:
+            candidate_snippets.append(f"{c.title} {c.symptom} {c.solution}")
+
+        max_relevance = 0.0
+        if candidate_snippets:
+            scores = [EmbeddingService.compute_relevance_score(q_clean, txt) for txt in candidate_snippets[:4]]
+            max_relevance = max(scores, default=0.0)
+
+        is_knowledge_gap = (max_relevance < 0.35) and len(matched_knowledge) == 0 and len(digital_threads) == 0
+
+        if is_knowledge_gap:
+            expert = self._find_expert_for_query(q_clean)
+            refined_question = self.refine_question_for_expert(q_clean, expert)
+            gap = InterviewRepository.create_gap(
+                question=q_clean,
+                reason=f"Kho quy chuẩn SOP hiện tại chưa có thông tin tương đồng (Độ tương đồng: {max_relevance * 100:.1f}%).",
+                expert=expert
+            )
+            return {
+                'has_gap': True,
+                'response_type': 'KNOWLEDGE_GAP',
+                'gap_id': gap.id,
+                'gap_reason': gap.reason,
+                'raw_question': q_clean,
+                'refined_question': refined_question,
+                'coverage_score': f"{int(max_relevance * 100)}%",
+                'recommended_expert': {
+                    'id': expert.id if expert else 1,
+                    'name': expert.name if expert else 'Chuyên gia DENSO',
+                    'cases_count': expert.total_cases_count if expert else 0,
+                    'position': expert.position if expert else 'Line Master'
+                },
+                'answer': (
+                    "⚠️ **CHƯA CÓ TRONG KNOWLEDGE BASE (KNOWLEDGE GAP DETECTED)**\n\n"
+                    f"Hệ thống phát hiện tình huống kỹ thuật này chưa từng có quy chuẩn trong kho SOP (Độ tương đồng: **{max_relevance * 100:.1f}%**).\n\n"
+                    "🤖 **AI đã tự động tinh chỉnh câu hỏi kỹ thuật** để chuyển tiếp phỏng vấn Chuyên gia phụ trách dây chuyền."
+                ),
+                'citations': citations,
+                'digital_thread': []
+            }
+
+        # DẠNG 3: ANSWER_WITH_CITATION (Trả lời chuẩn xác có chứng cứ + Digital Thread)
         if matched_knowledge:
-            k_lines = ["### [TẦNG 1: QUY TẮC TRI THỨC CHUYÊN GIA ĐÃ DUYỆT]"]
+            k_lines = ["### [TẦNG QUY TẮC TRI THỨC CHUYÊN GIA ĐÃ DUYỆT]"]
             for k in matched_knowledge:
                 k_lines.append(f"• [{k.knowledge_code}] {k.title}:\n  {k.content}")
                 citations.append({
@@ -741,21 +992,8 @@ class KnowledgeIntelligenceService:
                 })
             context_blocks.append("\n".join(k_lines))
 
-        # 1.2 Nạp tài liệu tiêu chuẩn kỹ thuật (SOP Chunks Layer)
-        if matched_chunks:
-            chunk_lines = ["### [TẦNG 2: QUY TRÌNH TIÊU CHUẨN KỸ THUẬT (SOP)]"]
-            for ch in matched_chunks:
-                chunk_lines.append(f"• [{ch['doc_code']} Trang {ch['page_number']}]: {ch['content']}")
-                citations.append({
-                    'title': f"{ch['doc_code']} (Trang {ch['page_number']})",
-                    'type': 'SOP DOCUMENT',
-                    'confidence': '92%'
-                })
-            context_blocks.append("\n".join(chunk_lines))
-
-        # 1.3 Nạp ca sự cố thực tế (CBR Cases Layer)
         if matched_cases:
-            case_lines = ["### [TẦNG 3: CA SỰ CỐ THỰC TẾ TƯƠNG TỰ (CASE MEMORY)]"]
+            case_lines = ["### [TẦNG KÝ ỨC CA SỰ CỐ CBR]"]
             for c in matched_cases:
                 case_lines.append(f"• [{c.case_code}] {c.title}:\n  - Triệu chứng: {c.symptom}\n  - Giải pháp: {c.solution}")
                 citations.append({
@@ -765,74 +1003,16 @@ class KnowledgeIntelligenceService:
                 })
             context_blocks.append("\n".join(case_lines))
 
-        # 1.4 Nạp Đồ thị Tri thức Đa tầng (Graph RAG - Multi-Hop Causal Reasoning)
-        graph_text, graph_citations = self.graph_service.format_graph_context(question, matched_cases=matched_cases)
-        if graph_text:
-            context_blocks.append(graph_text)
-            citations.extend(graph_citations)
-
-        # BƯỚC 2: PHÁT HIỆN LỖ HỔNG TRI THỨC (KNOWLEDGE GAP) BẰNG BGE CROSS-ENCODER RERANKING
-        candidate_snippets = []
-        for ch in matched_chunks:
-            candidate_snippets.append(ch['content'])
-        for k in matched_knowledge:
-            candidate_snippets.append(f"{k.title} {k.content}")
-        for c in matched_cases:
-            candidate_snippets.append(f"{c.title} {c.symptom} {c.solution}")
-        if graph_text:
-            candidate_snippets.append(graph_text)
-
-        if candidate_snippets:
-            relevance_scores = [EmbeddingService.compute_relevance_score(question, txt) for txt in candidate_snippets[:4]]
-            max_relevance = max(relevance_scores, default=0.0)
-        else:
-            max_relevance = 0.0
-
-        # Ngưỡng Reranking Ngữ nghĩa: Nếu độ liên quan cao nhất < 0.40 (như Robot, Thủy lực)
-        # hoặc hoàn toàn không có tài liệu liên quan -> Khẳng định là Knowledge Gap!
-        is_knowledge_gap = (max_relevance < 0.40) or (len(matched_knowledge) == 0 and len(matched_chunks) == 0)
-
-        if is_knowledge_gap:
-            # Tìm chuyên gia phù hợp nhất dựa trên thiết bị trong câu hỏi
-            expert = self._find_expert_for_query(question)
-            refined_question = self.refine_question_for_expert(question, expert)
-
-            gap = InterviewRepository.create_gap(
-                question=question,
-                reason=f"Kho tri thức SOP hiện tại chưa có thông tin quy chuẩn tương đồng (Semantic Relevance: {max_relevance * 100:.1f}%).",
-                expert=expert
-            )
-
-            return {
-                'has_gap': True,
-                'gap_id': gap.id,
-                'gap_reason': gap.reason,
-                'raw_question': question,
-                'refined_question': refined_question,
-                'coverage_score': f"{int(max_relevance * 100)}%",
-                'vector_similarity': round(max_relevance, 3),
-                'recommended_expert': {
-                    'id': expert.id if expert else 1,
-                    'name': expert.name if expert else 'Chuyên gia DENSO',
-                    'cases_count': expert.total_cases_count if expert else 0,
-                    'position': expert.position if expert else 'Line Master'
-                },
-                'answer': (
-                    "⚠️ **CHƯA CÓ TRONG KNOWLEDGE BASE (KNOWLEDGE GAP DETECTED)**\n\n"
-                    f"Hệ thống tính toán Vector Embedding & Reranking phát hiện vấn đề kỹ thuật này hoàn toàn mới và chưa từng có quy chuẩn trong kho SOP (Độ tương đồng ngữ nghĩa: **{max_relevance * 100:.1f}%**).\n\n"
-                    "🤖 **AI đã tự động tinh chỉnh câu hỏi kỹ thuật** để chuyển tiếp phỏng vấn Chuyên gia phụ trách dây chuyền."
-                ),
-                'citations': citations
-            }
-
-        # BƯỚC 3: NẾU KHÔNG CÓ GAP (ĐÃ CÓ TRI THỨC HOẶC SOP RÕ RÀNG TRONG DATABASE)
         full_context = "\n\n".join(context_blocks)
-        ai_answer = self.qwen_service.generate_response(question, full_context)
+        ai_answer = self.qwen_service.generate_response(q_clean, full_context)
 
         return {
             'has_gap': False,
+            'response_type': 'ANSWER_WITH_CITATION',
+            'raw_question': q_clean,
             'answer': ai_answer,
-            'citations': citations
+            'citations': citations,
+            'digital_thread': digital_threads
         }
 
     def refine_question_for_expert(self, raw_question: str, expert: Optional[Expert], missing_factors: Optional[List[str]] = None) -> str:

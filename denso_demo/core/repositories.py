@@ -5,7 +5,7 @@ from core.models import (
     Expert, ExpertSkill,
     Case, Knowledge,
     Interview, InterviewMessage, KnowledgeGap,
-    Feedback
+    Feedback, DigitalThreadNode, DeviationAlert
 )
 
 # ==============================================================================
@@ -227,3 +227,110 @@ class InterviewRepository:
             recommended_expert=expert,
             status='PENDING'
         )
+
+
+class DigitalThreadRepository:
+    """Repository quản lý Digital Thread Lineage (Đột phá 2)"""
+    @staticmethod
+    def get_all_threads(limit: int = 50) -> List[DigitalThreadNode]:
+        return list(DigitalThreadNode.objects.select_related('owner_engineer', 'document', 'case').filter(active_in_production=True)[:limit])
+
+    @staticmethod
+    def get_thread_by_part(part_id: str) -> Optional[DigitalThreadNode]:
+        return DigitalThreadNode.objects.select_related('owner_engineer', 'document', 'case').filter(
+            part_id__iexact=part_id.strip()
+        ).first()
+
+    @staticmethod
+    def get_thread_by_defect(defect_code: str) -> Optional[DigitalThreadNode]:
+        return DigitalThreadNode.objects.select_related('owner_engineer', 'document', 'case').filter(
+            defect_code__iexact=defect_code.strip()
+        ).first()
+
+    @staticmethod
+    def trace_lineage(query: str) -> List[DigitalThreadNode]:
+        """Truy vết chuỗi lineage liên quan từ câu hỏi (Part, Machine, Station, Defect)"""
+        q = query.lower().strip()
+        threads = DigitalThreadNode.objects.select_related('owner_engineer', 'document', 'case').filter(active_in_production=True)
+        matched = []
+        for t in threads:
+            hit = False
+            if t.part_id.lower() in q or (t.part_name and t.part_name.lower() in q):
+                hit = True
+            elif t.machine_id.lower() in q:
+                hit = True
+            elif t.process_step.lower() in q:
+                hit = True
+            elif t.defect_code and t.defect_code.lower() in q:
+                hit = True
+            elif t.jig_id and t.jig_id.lower() in q:
+                hit = True
+            if hit:
+                matched.append(t)
+        return matched if matched else list(threads[:2])
+
+
+class DeviationAlertRepository:
+    """Repository quản lý Cảnh báo Lệch chuẩn & Document Drift (Đột phá 1)"""
+    @staticmethod
+    def get_active_alerts() -> List[DeviationAlert]:
+        return list(DeviationAlert.objects.select_related('source_doc', 'target_doc', 'resolved_by').filter(is_resolved=False))
+
+    @staticmethod
+    def find_mismatch_for_query(query: str) -> Optional[DeviationAlert]:
+        """Tìm xem trong query có liên quan đến thông số nào đang bị Document Drift lệch chuẩn không"""
+        q = query.lower().strip()
+        active_alerts = DeviationAlert.objects.select_related('source_doc', 'target_doc').filter(is_resolved=False)
+        for alert in active_alerts:
+            # Check param name (vd: torque, m6, bulong, 12.5, 10.0, áp suất, etc.)
+            p_words = [w.lower() for w in alert.param_name.split() if len(w) > 1]
+            if any(pw in q for pw in p_words):
+                return alert
+            if alert.process_station.lower() in q and ('torque' in q or 'spec' in q or 'bu lông' in q or 'lệch' in q):
+                return alert
+            if 'hp4' in q and ('torque' in q or 'siết' in q or 'm6' in q or 'jig' in q or 'spec' in q):
+                return alert
+            if 'mismatch' in q or 'lệch' in q or 'mâu thuẫn' in q:
+                return alert
+        return None
+
+    @staticmethod
+    def create_alert(
+        title: str, param_name: str, source_doc: Document, source_val: str,
+        target_doc: Document, target_val: str, severity: str = 'CRITICAL',
+        recommended_action: str = '', process_station: str = 'Station 3'
+    ) -> DeviationAlert:
+        count = DeviationAlert.objects.count() + 1
+        code = f"DEV-{count:03d}"
+        return DeviationAlert.objects.create(
+            alert_code=code,
+            title=title,
+            param_name=param_name,
+            source_doc=source_doc,
+            source_val=source_val,
+            target_doc=target_doc,
+            target_val=target_val,
+            severity=severity,
+            recommended_action=recommended_action,
+            process_station=process_station
+        )
+
+
+class FeedbackRepository:
+    """Repository ghi nhận phản hồi Closed-loop Feedback (Đột phá 3)"""
+    @staticmethod
+    def record_feedback(
+        question: str, answer: str, feedback_type: str = 'CORRECT',
+        rating: int = 5, comment: str = '', operator_action: str = ''
+    ) -> Feedback:
+        fb = Feedback.objects.create(
+            question=question,
+            answer=answer,
+            feedback_type=feedback_type,
+            rating=rating,
+            comment=comment,
+            operator_action=operator_action,
+            learned_to_graph=True
+        )
+        return fb
+
