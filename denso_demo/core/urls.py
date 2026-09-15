@@ -22,6 +22,7 @@ from core.views import (
 urlpatterns = [
     # Màn hình HTML
     path('', dashboard_view, name='dashboard'),
+    path('dashboard/', dashboard_view, name='dashboard_alias'),
     path('documents/', documents_view, name='documents'),
     path('documents/<int:pk>/', document_detail_view, name='document_detail'),
     path('search/', search_view, name='search'),
