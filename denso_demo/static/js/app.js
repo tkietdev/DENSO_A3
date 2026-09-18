@@ -153,6 +153,14 @@ function renderMismatchAlert(data, msgId) {
         <div style="height:6px;background:rgba(255,255,255,0.08);border-radius:3px;overflow:hidden;">
           <div style="height:100%;width:${riskPct}%;background:linear-gradient(90deg,#f59e0b,#ef4444);border-radius:3px;"></div>
         </div>
+        <div style="margin:12px 0 6px;display:flex;gap:8px;flex-wrap:wrap;">
+          <button onclick="openGlobalVisualModal('${escapeHtml(dev.source_doc_code || 'DOC-DWG-HP4')}', 1)" style="background:rgba(37,99,235,0.25);border:1px solid #3b82f6;color:#60a5fa;font-size:11px;font-weight:700;padding:6px 12px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:6px;">
+            👁️ Soi BBox Bản Vẽ Nguồn [REV.C]
+          </button>
+          <button onclick="openGlobalVisualModal('${escapeHtml(dev.target_doc_code || 'DOC-SOP-HP4')}', 1)" style="background:rgba(239,68,68,0.25);border:1px solid #ef4444;color:#f87171;font-size:11px;font-weight:700;padding:6px 12px;border-radius:6px;cursor:pointer;display:flex;align-items:center;gap:6px;">
+            📄 Soi BBox SOP Trạm [REV.B]
+          </button>
+        </div>
         ${actionHtml}
         ${renderCitationBadges(data.citations || [])}
         ${renderDigitalThreadChain(data.digital_thread || [])}
@@ -250,10 +258,25 @@ function renderDigitalThreadChain(threads) {
 function renderCitationBadges(citations) {
   if (!citations || citations.length === 0) return '';
   const badges = citations.map(c => {
-    const title = escapeHtml(typeof c === 'string' ? c : (c.title || ''));
+    const rawTitle = typeof c === 'string' ? c : (c.title || '');
+    const title = escapeHtml(rawTitle);
     const type = escapeHtml(c.type || 'SOP');
     const conf = c.confidence ? ` <span style="color:#34d399;font-size:10px;">${escapeHtml(c.confidence)}</span>` : '';
-    return `<span class="badge" style="background:rgba(37,99,235,0.2);color:#60a5fa;">${title} (${type})${conf}</span>`;
+    
+    // Tự động nhận diện doc_code để soi Bounding Box
+    let docCode = 'DOC-DWG-HP4';
+    if (rawTitle.includes('DOC-DWG') || rawTitle.includes('Bản vẽ') || rawTitle.includes('CAD') || rawTitle.includes('REV.C')) {
+      docCode = 'DOC-DWG-HP4';
+    } else if (rawTitle.includes('DOC-SOP') || rawTitle.includes('SOP') || rawTitle.includes('Trạm') || rawTitle.includes('REV.B')) {
+      docCode = 'DOC-SOP-HP4';
+    } else {
+      const match = rawTitle.match(/[A-Z0-9_-]{4,}/);
+      if (match) docCode = match[0];
+    }
+
+    return `<span class="badge" onclick="openGlobalVisualModal('${escapeHtml(docCode)}', 1)" style="background:rgba(37,99,235,0.2);color:#60a5fa;border:1px solid rgba(59,130,246,0.35);cursor:pointer;display:inline-flex;align-items:center;gap:4px;" title="Bấm để mở Visual Canvas soi Bounding Box đỏ">
+      👁️ <span>${title} (${type})</span>${conf}
+    </span>`;
   }).join('');
   return `<div style="margin-top:12px;padding-top:8px;border-top:1px solid var(--border-subtle);display:flex;flex-wrap:wrap;gap:8px;">${badges}</div>`;
 }
@@ -414,4 +437,68 @@ function escapeHtml(text) {
   if (typeof text !== 'string') text = String(text || '');
   const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
   return text.replace(/[&<>"']/g, m => map[m]);
+}
+
+// ==============================================================================
+// ĐỘT PHÁ 1 & 3: GLOBAL VISUAL MODAL & QUERY PARAM AUTO-SEND
+// ==============================================================================
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. Tự động nhận câu hỏi từ Visual Inspection Pipeline hoặc URL query param
+  const params = new URLSearchParams(window.location.search);
+  const qParam = params.get('q');
+  if (qParam) {
+    const chatInput = document.getElementById('chat-input');
+    if (chatInput) {
+      chatInput.value = qParam;
+      setTimeout(() => { sendMessage(); }, 350);
+    }
+  }
+});
+
+let _globalModalRawUrl = '';
+let _globalModalAnnUrl = '';
+
+async function openGlobalVisualModal(docCode, pageNum = 1) {
+  const modal = document.getElementById('global-visual-modal');
+  const title = document.getElementById('global-modal-title');
+  const img = document.getElementById('global-modal-image');
+  if (!modal || !title || !img) return;
+
+  title.innerText = `Đang tải bản vẽ [${docCode}] trang ${pageNum}...`;
+  modal.style.display = 'flex';
+
+  try {
+    const res = await fetch(`/api/document-page/${encodeURIComponent(docCode)}/?page=${pageNum}`);
+    const data = await res.json();
+    if (data.success && data.page) {
+      _globalModalRawUrl = data.page.raw_image_url;
+      _globalModalAnnUrl = data.page.annotated_image_url;
+      title.innerText = `Bản vẽ Kỹ thuật [${docCode}] — Tọa độ Bounding Box Đỏ (AI Grounded)`;
+      toggleGlobalModalAnnotation(true);
+    }
+  } catch (e) {
+    console.error("Visual modal error:", e);
+  }
+}
+
+function toggleGlobalModalAnnotation(isAnnotated) {
+  const img = document.getElementById('global-modal-image');
+  const btnAnn = document.getElementById('btn-global-toggle-annotated');
+  const btnRaw = document.getElementById('btn-global-toggle-raw');
+  if (!img) return;
+
+  if (isAnnotated) {
+    img.src = _globalModalAnnUrl;
+    if (btnAnn) { btnAnn.style.background = '#e60012'; btnAnn.style.boxShadow = '0 0 15px rgba(230,0,18,0.35)'; }
+    if (btnRaw) { btnRaw.style.background = '#334155'; btnRaw.style.boxShadow = 'none'; }
+  } else {
+    img.src = _globalModalRawUrl;
+    if (btnAnn) { btnAnn.style.background = '#334155'; btnAnn.style.boxShadow = 'none'; }
+    if (btnRaw) { btnRaw.style.background = '#2563eb'; btnRaw.style.boxShadow = '0 0 15px rgba(37,99,235,0.35)'; }
+  }
+}
+
+function closeGlobalVisualModal() {
+  const modal = document.getElementById('global-visual-modal');
+  if (modal) modal.style.display = 'none';
 }

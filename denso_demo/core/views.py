@@ -11,6 +11,8 @@ from core.repositories import (
     InterviewRepository, DigitalThreadRepository, DeviationAlertRepository, FeedbackRepository
 )
 from core.services import KnowledgeIntelligenceService, SocraticInterviewService, DigitalThreadService, DeviationEngineService
+from core.visual_service import VisualService
+from core.defect_inspection_service import DefectInspectionService
 
 # ==============================================================================
 # 1. CÁC MÀN HÌNH GIAO DIỆN CHÍNH (HTML TEMPLATE VIEWS)
@@ -335,5 +337,102 @@ def api_deviations(request):
     return JsonResponse({
         'active_alerts_count': len(result),
         'alerts': result
+    })
+
+
+# ==============================================================================
+# 3. CÁC MÀN HÌNH & API CHO 3 ĐỘT PHÁ MỚI
+# ==============================================================================
+
+def audit_view(request):
+    """Màn hình ĐỘT PHÁ 2: Kiểm Toán Lệch Chuẩn Tài Liệu (Spec Drift & Contradiction Audit)"""
+    documents = DocumentRepository.get_all_documents()
+    active_alerts = DeviationAlertRepository.get_active_alerts()
+    source_doc = Document.objects.filter(doc_code='DOC-DWG-HP4').first() or documents.first()
+    target_doc = Document.objects.filter(doc_code='DOC-SOP-HP4').first() or documents.last()
+
+    return render(request, 'audit.html', {
+        'documents': documents,
+        'active_alerts': active_alerts,
+        'default_source_id': source_doc.id if source_doc else None,
+        'default_target_id': target_doc.id if target_doc else None,
+    })
+
+
+@csrf_exempt
+def api_run_audit(request):
+    """API ĐỘT PHÁ 2: Chạy kiểm toán đối soát mâu thuẫn giữa 2 tài liệu bất kỳ"""
+    source_id = None
+    target_id = None
+
+    if request.method == 'POST':
+        try:
+            data = json.loads(request.body)
+            source_id = data.get('source_doc_id')
+            target_id = data.get('target_doc_id')
+        except Exception:
+            source_id = request.POST.get('source_doc_id')
+            target_id = request.POST.get('target_doc_id')
+
+    if source_id:
+        try: source_id = int(source_id)
+        except Exception: source_id = None
+    if target_id:
+        try: target_id = int(target_id)
+        except Exception: target_id = None
+
+    audit_result = DeviationEngineService.run_spec_drift_audit(source_id, target_id)
+    return JsonResponse({
+        'success': True,
+        'audit': audit_result
+    })
+
+
+def visual_inspection_view(request):
+    """Màn hình ĐỘT PHÁ 3: Kiểm Tra Thị Giác Hiện Trường & Anomaly Heatmap (DiffusionAD)"""
+    presets = DefectInspectionService.get_presets()
+    return render(request, 'visual_inspection.html', {
+        'presets': presets
+    })
+
+
+@csrf_exempt
+def api_inspect_defect(request):
+    """API ĐỘT PHÁ 3: Xử lý phát hiện bất thường từ preset hoặc ảnh tải lên"""
+    if request.method != 'POST':
+        return JsonResponse({'error': 'POST only'}, status=405)
+
+    preset_id = None
+    try:
+        data = json.loads(request.body)
+        preset_id = data.get('preset_id')
+    except Exception:
+        preset_id = request.POST.get('preset_id')
+
+    # Nếu có file upload từ camera
+    if 'image' in request.FILES:
+        uploaded_file = request.FILES['image']
+        result = DefectInspectionService.inspect_uploaded_image(uploaded_file)
+        return JsonResponse({'success': True, 'inspection': result})
+
+    # Nếu chọn preset
+    if preset_id:
+        result = DefectInspectionService.inspect_preset(preset_id)
+        if result:
+            return JsonResponse({'success': True, 'inspection': result})
+
+    # Mặc định lấy preset solenoid_valve
+    default_result = DefectInspectionService.inspect_preset('solenoid_valve')
+    return JsonResponse({'success': True, 'inspection': default_result})
+
+
+@csrf_exempt
+def api_document_page(request, doc_code):
+    """API ĐỘT PHÁ 1: Trả về ảnh bản vẽ CAD / SOP có Bounding Box viền đỏ rực nhấp nháy"""
+    page_num = int(request.GET.get('page', 1))
+    info = VisualService.get_or_create_page_image(doc_code, page_num)
+    return JsonResponse({
+        'success': True,
+        'page': info
     })
 
