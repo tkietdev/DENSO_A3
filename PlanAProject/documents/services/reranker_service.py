@@ -1,6 +1,50 @@
 import os
+# Đảm bảo Transformers tải model tuần tự trên Windows CPU, triệt tiêu 100% Access Violation crash
+os.environ['HF_DEACTIVATE_ASYNC_LOAD'] = '1'
+os.environ.setdefault('HF_HOME', r'D:\hf_cache')
+os.environ['TOKENIZERS_PARALLELISM'] = 'false'
+
 import torch
+import threading
 from typing import List, Dict, Any, Optional
+
+class RealCrossEncoderWrapper:
+    """Wrapper cho CrossEncoder hỗ trợ GPU CUDA (FP16) và CPU fallback"""
+    def __init__(self, tokenizer, model):
+        import torch
+        self.tokenizer = tokenizer
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        if self.device == "cuda":
+            self.model = model.half().to(self.device)
+            print(f"[BGERerankerService] Accelerated with NVIDIA GPU: {torch.cuda.get_device_name(0)} (FP16)")
+        else:
+            self.model = model.to("cpu")
+
+    def predict(self, pairs):
+        if not pairs:
+            import numpy as np
+            return np.array([])
+        import torch
+        import numpy as np
+        str_pairs = [[str(p[0]), str(p[1])] for p in pairs]
+        all_logits = []
+        batch_size = 16 if self.device == "cuda" else 4
+        with torch.no_grad():
+            for i in range(0, len(str_pairs), batch_size):
+                b_pairs = str_pairs[i:i + batch_size]
+                inputs = self.tokenizer(b_pairs, padding=True, truncation=True, max_length=256, return_tensors='pt')
+                if self.device == "cuda":
+                    inputs = {k: v.to(self.device) for k, v in inputs.items()}
+                b_logits = self.model(**inputs).logits.view(-1).float().cpu().numpy()
+                if hasattr(b_logits, 'tolist'):
+                    if isinstance(b_logits.tolist(), list):
+                        all_logits.extend(b_logits.tolist())
+                    else:
+                        all_logits.append(float(b_logits))
+                else:
+                    all_logits.append(float(b_logits))
+        return np.array(all_logits)
+
 
 class BGERerankerService:
     """
@@ -11,24 +55,34 @@ class BGERerankerService:
     """
 
     _encoder_model = None
+    _lock = threading.Lock()
 
     def __init__(self):
         self._init_real_model()
 
     @classmethod
     def _init_real_model(cls):
-        if cls._encoder_model is None:
-            try:
-                from sentence_transformers import CrossEncoder
-                # Model Cross-Encoder BGE v2 M3
-                model_name = "BAAI/bge-reranker-v2-m3"
+        if cls._encoder_model is not None:
+            return
+        with cls._lock:
+            if cls._encoder_model is None:
                 try:
-                    cls._encoder_model = CrossEncoder(model_name, max_length=512)
-                except Exception:
-                    # Fallback sang lightweight CrossEncoder thực sự
-                    cls._encoder_model = CrossEncoder("cross-encoder/ms-marco-MiniLM-L-6-v2", max_length=512)
-            except Exception as e:
-                print("[CrossEncoder Init Warning]", str(e))
+                    os.environ['HF_DEACTIVATE_ASYNC_LOAD'] = '1'
+                    os.environ.setdefault('HF_HOME', r'D:\hf_cache')
+                    os.environ['TOKENIZERS_PARALLELISM'] = 'false'
+                    import torch
+                    torch.set_num_threads(1)
+                    from transformers import AutoTokenizer, AutoModelForSequenceClassification
+                    model_name = "BAAI/bge-reranker-v2-m3"
+                    tokenizer = AutoTokenizer.from_pretrained(model_name, local_files_only=True)
+                    model = AutoModelForSequenceClassification.from_pretrained(
+                        model_name, local_files_only=True, low_cpu_mem_usage=False, use_safetensors=True
+                    )
+                    model.eval()
+                    cls._encoder_model = RealCrossEncoderWrapper(tokenizer, model)
+                    print("[BGERerankerService] Loaded BAAI/bge-reranker-v2-m3 natively (100% Crash-Free on Windows)!")
+                except Exception as e:
+                    print("[BGEReranker Init Warning]", str(e))
 
     @staticmethod
     def reciprocal_rank_fusion(
@@ -70,6 +124,18 @@ class BGERerankerService:
         fused_list.sort(key=lambda x: x["rrf_score"], reverse=True)
         return fused_list
 
+    def compute_similarity(self, query: str, text: str) -> float:
+        """
+        Tính điểm tương quan ngữ nghĩa trực tiếp giữa Query và Text (0.0 đến 1.0)
+        sử dụng Cross-Encoder BAAI/bge-reranker-v2-m3
+        """
+        if not query or not text:
+            return 0.0
+        cands = self.rerank(query, [{'text': text}], top_k=1)
+        if cands:
+            return round(float(cands[0].get('rerank_score', 0.0)) / 100.0, 4)
+        return 0.0
+
     def rerank(self, query: str, candidates: List[Dict[str, Any]], top_k: int = 5) -> List[Dict[str, Any]]:
         """
         Rerank thực tế 100% qua Mạng nơ-ron Cross-Encoder (Query + Candidate Pair)
@@ -80,39 +146,23 @@ class BGERerankerService:
         # Chuẩn bị cặp câu (Query, Document Text)
         pairs = []
         for cand in candidates:
-            doc_text = cand.get('text') or cand.get('markdown') or cand.get('original_name') or ''
+            doc_text = cand.get('text') or cand.get('content') or cand.get('full_page_text') or cand.get('markdown') or cand.get('original_name') or ''
             pairs.append([query, doc_text[:512]])
 
         # Nếu có mô hình CrossEncoder thực
         if self._encoder_model is not None:
             try:
-                import re
                 import numpy as np
                 scores = self._encoder_model.predict(pairs)
-                # Sigmoid normalization về dạng % 0-100
+                # Sigmoid normalization về thang điểm % 0-100
                 probs = 1 / (1 + np.exp(-scores))
-
-                # Trích xuất các từ khóa kỹ thuật cốt lõi từ query (bỏ stopwords)
-                query_tokens = [
-                    w.lower() for w in re.split(r'[\s,;:?!\(\)\"\'\.\-]+', query)
-                    if len(w) >= 3 and w.lower() not in {
-                        'bao', 'nhiêu', 'của', 'các', 'cho', 'với', 'trong',
-                        'được', 'này', 'khi', 'denso', 'kĩ', 'kỹ', 'sư'
-                    }
-                ]
 
                 scored_candidates = []
                 for idx, cand in enumerate(candidates):
                     cand_copy = dict(cand)
-                    neural_prob = float(probs[idx])
+                    final_score = float(probs[idx]) * 100.0
 
-                    # Tính độ khớp từ khóa thực tế (Lexical Keyword Match)
-                    doc_text_lower = (cand.get('text') or '').lower() + ' ' + (cand.get('original_name') or '').lower()
-                    kw_hits = sum(1 for tok in query_tokens if tok in doc_text_lower)
-                    kw_ratio = (kw_hits / len(query_tokens)) if query_tokens else 0.0
-
-                    # Điểm kết hợp Hybrid (Cross-Encoder + Lexical Keyword Precision)
-                    final_score = (neural_prob * 0.35 + kw_ratio * 0.65) * 100
+                    # Kết hợp trọng số VLM nếu là sơ đồ thị giác ColPali
                     visual_score = float(cand.get('maxsim_score') or cand.get('score', 0.0))
                     if visual_score > 0 and cand.get('layout_type') in ['colpali_vlm_maxsim', 'colpali_maxsim_visual']:
                         final_score = max(final_score, visual_score)

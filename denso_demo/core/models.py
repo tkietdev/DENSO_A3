@@ -126,6 +126,7 @@ class Case(models.Model):
     solution = models.TextField(verbose_name="Biện pháp xử lý đã thực hiện")
     result = models.CharField(max_length=64, default='Resolved (Đã khắc phục)', verbose_name="Kết quả")
     expert = models.ForeignKey(Expert, on_delete=models.SET_NULL, null=True, blank=True, related_name='cases', verbose_name="Chuyên gia xử lý")
+    category = models.ForeignKey('SpecCategory', on_delete=models.SET_NULL, null=True, blank=True, related_name='cases', verbose_name="Danh mục kỹ thuật")
     embedding_json = models.TextField(blank=True, null=True, verbose_name="Vector Embedding JSON")
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -151,6 +152,7 @@ class Knowledge(models.Model):
 
     knowledge_code = models.CharField(max_length=64, unique=True, default='K001', verbose_name="Mã tri thức")
     title = models.CharField(max_length=255, verbose_name="Tiêu đề tri thức")
+    category = models.ForeignKey('SpecCategory', on_delete=models.SET_NULL, null=True, blank=True, related_name='knowledge_rules', verbose_name="Danh mục kỹ thuật")
     content = models.TextField(verbose_name="Nội dung quy tắc / tri thức")
     knowledge_type = models.CharField(max_length=20, choices=KNOWLEDGE_TYPE_CHOICES, default='RULE', verbose_name="Loại tri thức")
     source_type = models.CharField(max_length=50, default='EXPERT', verbose_name="Nguồn gốc (EXPERT / DOCUMENT)")
@@ -235,19 +237,124 @@ class KnowledgeGap(models.Model):
 
 
 # ==============================================================================
-# NHÓM 5: PHẢN HỒI KỸ SƯ (FEEDBACK)
+# NHÓM 5: PHẢN HỒI KỸ SƯ HIỆN TRƯỜNG & CLOSED-LOOP FEEDBACK
 # ==============================================================================
 
 class Feedback(models.Model):
-    """Bảng 11: feedback — Đánh giá của kỹ sư hiện trường sau câu trả lời AI"""
+    """Bảng 11: feedback — Đánh giá Đúng/Sai/Thiếu của công nhân/kỹ sư để cập nhật Đồ thị"""
+    FEEDBACK_TYPE_CHOICES = (
+        ('CORRECT', 'Đúng / Chính xác (Thumbs Up)'),
+        ('WRONG', 'Sai lệch / Nguy hiểm (Thumbs Down)'),
+        ('MISSING', 'Thiếu thông tin ngữ cảnh / Cần bổ sung'),
+    )
+
     question = models.TextField(verbose_name="Câu hỏi kỹ sư")
     answer = models.TextField(verbose_name="Câu trả lời của AI")
+    feedback_type = models.CharField(max_length=20, choices=FEEDBACK_TYPE_CHOICES, default='CORRECT', verbose_name="Phân loại phản hồi")
     rating = models.IntegerField(default=5, verbose_name="Đánh giá sao (1-5)")
     comment = models.TextField(blank=True, null=True, verbose_name="Góp ý của kỹ sư")
+    operator_action = models.TextField(blank=True, null=True, verbose_name="Hành động thực tế đã làm tại trạm")
+    learned_to_graph = models.BooleanField(default=False, verbose_name="Đã cập nhật vào Neo4j Graph")
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ['-created_at']
 
     def __str__(self):
-        return f"Feedback ({self.rating}★): {self.question[:40]}..."
+        return f"Feedback [{self.feedback_type}] ({self.rating}★): {self.question[:40]}..."
+
+
+# ==============================================================================
+# NHÓM 6: DIGITAL THREAD LINEAGE (ĐỘT PHÁ 2: TRUY VẾT XUYÊN SUỐT VẬN HÀNH)
+# ==============================================================================
+
+class DigitalThreadNode(models.Model):
+    """
+    Bảng 12: digital_thread — Chuỗi Digital Thread liên kết đa chiều:
+    Part ID -> Machine ID -> Process step -> Jig ID -> Spec version -> SOP version -> Defect code -> Countermeasure code -> Owner
+    """
+    thread_code = models.CharField(max_length=64, unique=True, default='DT-001', verbose_name="Mã Digital Thread")
+    part_id = models.CharField(max_length=64, verbose_name="Part ID (Mã linh kiện)")
+    part_name = models.CharField(max_length=128, blank=True, null=True, verbose_name="Tên linh kiện")
+    machine_id = models.CharField(max_length=64, verbose_name="Machine ID (Mã máy / Thiết bị)")
+    process_step = models.CharField(max_length=128, verbose_name="Công đoạn / Station (vd: Station 3)")
+    jig_id = models.CharField(max_length=64, default='N/A', verbose_name="Jig ID (Mã đồ gá)")
+    spec_version = models.CharField(max_length=64, default='Rev.C', verbose_name="Phiên bản Spec / Bản vẽ")
+    sop_version = models.CharField(max_length=64, default='Rev.B', verbose_name="Phiên bản SOP thao tác")
+    defect_code = models.CharField(max_length=64, blank=True, null=True, verbose_name="Mã sự cố / Defect Code")
+    countermeasure_code = models.CharField(max_length=64, blank=True, null=True, verbose_name="Mã giải pháp / Countermeasure")
+    owner_engineer = models.ForeignKey(Expert, on_delete=models.SET_NULL, null=True, blank=True, related_name='owned_threads', verbose_name="Kỹ sư phụ trách")
+    document = models.ForeignKey(Document, on_delete=models.SET_NULL, null=True, blank=True, related_name='digital_threads', verbose_name="Tài liệu liên kết")
+    case = models.ForeignKey(Case, on_delete=models.SET_NULL, null=True, blank=True, related_name='digital_threads', verbose_name="Ca sự cố liên kết")
+    active_in_production = models.BooleanField(default=True, verbose_name="Đang áp dụng trên dây chuyền")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"[{self.thread_code}] Part {self.part_id} @ {self.process_step} ({self.machine_id})"
+
+
+# ==============================================================================
+# NHÓM 7: DEVIATION ENGINE & DOCUMENT DRIFT (ĐỘT PHÁ 1: PHÁT HIỆN LỆCH CHUẨN)
+# ==============================================================================
+
+class SpecCategory(models.Model):
+    """
+    Bảng 14: spec_categories — Quản lý danh mục phân loại & quy tắc nhận diện thông số kỹ thuật
+    Lưu trữ cấu hình 100% trong CSDL: mã phân loại, tên danh mục, mẫu regex, đơn vị đo, ngưỡng cảnh báo
+    """
+    code = models.CharField(max_length=64, unique=True, verbose_name="Mã phân loại (vd: TORQUE, TOLERANCE, JIG)")
+    name = models.CharField(max_length=128, verbose_name="Tên danh mục phân loại")
+    unit = models.CharField(max_length=32, blank=True, null=True, verbose_name="Đơn vị đo tiêu chuẩn")
+    regex_pattern = models.CharField(max_length=500, blank=True, null=True, verbose_name="Mẫu regex nhận diện thông số")
+    is_numeric = models.BooleanField(default=False, verbose_name="Là thông số dạng số đo (Numeric)")
+    critical_threshold_pct = models.FloatField(default=15.0, verbose_name="Ngưỡng sai lệch nghiêm trọng (%)")
+    description = models.TextField(blank=True, null=True, verbose_name="Mô tả phạm vi áp dụng")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['code']
+        verbose_name = "Danh mục thông số"
+        verbose_name_plural = "Danh mục thông số kỹ thuật"
+
+    def __str__(self):
+        return f"{self.name} ({self.code})"
+
+
+class DeviationAlert(models.Model):
+    """
+    Bảng 13: deviation_alerts — Cảnh báo lệch chuẩn tự động giữa các phiên bản tài liệu
+    (Spec vs SOP vs Drawing vs Defect history)
+    """
+    SEVERITY_CHOICES = (
+        ('LOW', 'Thấp (Low) — Lưu ý kiểm tra'),
+        ('MEDIUM', 'Trung bình (Medium) — Cảnh báo có nguy cơ lệch chuẩn'),
+        ('CRITICAL', 'Nghiêm trọng (Critical) — Nguy cơ dừng máy / Sai hỏng sản phẩm'),
+    )
+
+    alert_code = models.CharField(max_length=64, unique=True, default='DEV-001', verbose_name="Mã cảnh báo lệch chuẩn")
+    title = models.CharField(max_length=255, verbose_name="Tiêu đề lệch chuẩn")
+    category = models.ForeignKey(SpecCategory, on_delete=models.SET_NULL, null=True, blank=True, related_name='deviations', verbose_name="Danh mục phân loại")
+    param_name = models.CharField(max_length=128, verbose_name="Thông số bị lệch (vd: Torque M6)")
+    source_doc = models.ForeignKey(Document, on_delete=models.CASCADE, related_name='source_deviations', verbose_name="Tài liệu nguồn (Mới/Gốc)")
+    source_val = models.CharField(max_length=128, verbose_name="Giá trị trong tài liệu nguồn (vd: 12.5 Nm)")
+    target_doc = models.ForeignKey(Document, on_delete=models.CASCADE, related_name='target_deviations', verbose_name="Tài liệu so sánh (SOP hiện hành)")
+    target_val = models.CharField(max_length=128, verbose_name="Giá trị trong tài liệu so sánh (vd: 10.0 Nm)")
+    deviation_delta = models.CharField(max_length=128, blank=True, null=True, verbose_name="Độ lệch chênh lệch (vd: +2.5 Nm)")
+    severity = models.CharField(max_length=20, choices=SEVERITY_CHOICES, default='CRITICAL', verbose_name="Mức độ nguy hiểm")
+    risk_score = models.FloatField(default=0.95, verbose_name="Điểm rủi ro (Risk Score 0.0 - 1.0)")
+    recommended_action = models.TextField(verbose_name="Hành động tự động đề xuất (Recommended Action)")
+    process_station = models.CharField(max_length=128, default='Station 3', verbose_name="Công đoạn bị ảnh hưởng")
+    is_resolved = models.BooleanField(default=False, verbose_name="Đã xử lý / Đã đồng bộ")
+    resolved_by = models.ForeignKey(Expert, on_delete=models.SET_NULL, null=True, blank=True, related_name='resolved_deviations', verbose_name="Người phê duyệt giải quyết")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f"[{self.severity}] {self.title} ({self.param_name}: {self.source_val} vs {self.target_val})"
+
+

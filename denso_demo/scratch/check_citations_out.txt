@@ -1,0 +1,42 @@
+ANSWER:
+Dựa trên tài liệu tiêu chuẩn kỹ thuật nhà máy DENSO và kinh nghiệm chuyên gia đã phê duyệt:
+
+### 1. Tiêu chuẩn Vận hành & Quy chuẩn Kỹ thuật (SOP)
+
+- [SOP-023 Trang 1 | TÀI LIỆU CHUẨN DẪN CHIẾU (REFERENCED SPEC)]: Mức rung cho phép trục chính máy M12 dưới 2.5 mm/s RMS. Khi độ rung nằm trong dải 2.5 - 4.5 mm/s cần theo dõi sát sao. Nếu vượt quá 4.5 mm/s, phải dừng máy ngay lập tức để kiểm tra bearing B-230.
+
+- Phiên bản Spec: Rev.A | SOP hiện hành: SOP-023
+
+- Mã sự cố liên đới: VIB-WARN-01 | Countermeasure: CM-SOP-023
+
+### 2. Khuyến cáo từ Chuyên gia Nhà máy
+
+- [K-002] Quy tắc chuyên gia: Xử lý Máy M12 bị rung giật khi nhiệt độ xưởng lên 45°C (Kỹ sư Nguyễn Văn A):
+
+- 2. Nguyên nhân cốt lõi xác định qua phỏng vấn:**
+
+- 3. Khuyến cáo quy trình chuẩn:** Ưu tiên kiểm tra điều kiện nhiệt độ/bôi trơn trước khi tháo dỡ cơ khí nhằm bảo toàn dung sai chuẩn của dây chuyền.
+
+### 3. Kinh nghiệm từ Ca sự cố Thực tế tương tự (Case CBR)
+
+- [CASE-101] Rung trục chính máy M12 do mòn Bearing B-230 sau 6 tháng vận hành:
+
+- Triệu chứng: Cảm biến rung đo được 4.8 mm/s, phát tiếng kêu rít kim loại khi đạt 3,000 RPM.
+
+- [CASE-102] Máy M12 rung giật bất thường khi nhiệt độ phòng máy xưởng tăng cao (>40°C):
+
+### 4. Truy vết Chuỗi số (Digital Thread)
+
+- Chuỗi Digital Thread [DT-M12-B230]:
+
+- Linh kiện: BEARING-B-230 (Cum Vong Bi Truc Chinh Spindle B-230)
+
+- Máy & Công đoạn: M12 @ Station 1 (Truc Chinh Spindle M12)
+
+*(Hệ thống đã tự động khoanh vùng chứng cứ Bounding Box và mở tài liệu liên quan ở khung Canvas bên phải).*
+
+TOTAL CITATIONS: 4
+ - [96%] (score=0.96) type=TÀI LIỆU CHUẨN DẪN CHIẾU (REFERENCED SPEC) : SOP-023 (Trang 1)
+ - [99%] (score=0.99) type=EXPERT RULE (ACTIVE) : K-001: Tiêu chuẩn đánh giá độ rung động cơ và trục chính máy M12
+ - [96%] (score=0.96) type=EXPERT RULE (ACTIVE) : K-002: Quy tắc chuyên gia: Xử lý Máy M12 bị rung giật khi nhiệt độ xưởng lên 45°C (Kỹ sư Nguyễn Văn A)
+ - [88%] (score=0.88) type=CASE CBR : CASE-101: Rung trục chính máy M12 do mòn Bearing B-230 sau 6 tháng vận hành

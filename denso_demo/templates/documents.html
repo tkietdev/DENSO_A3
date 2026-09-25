@@ -1,34 +1,417 @@
 {% extends "base.html" %}
 
-{% block title %}Kho Tài liệu & SOP — DENSO Factory Memory{% endblock %}
+{% block title %}Kho Tài liệu & Bóc tách PlanA Surya — DENSO Factory Memory{% endblock %}
 
 {% block content %}
 <div class="view-container">
-  <div class="page-title">📚 Kho Tài liệu Kỹ thuật & SOP (Document Intelligence - A3)</div>
-  <div class="page-subtitle">Quản lý hồ sơ quy chuẩn, cẩm nang bảo trì và sơ đồ kỹ thuật đã được số hóa kèm Bounding Box.</div>
+  <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; flex-wrap: wrap; gap: 16px;">
+    <div>
+      <div class="page-title">📚 Kho Tài liệu Kỹ thuật & Bóc Tách Đa Phương Thức (PlanA Surya)</div>
+      <div class="page-subtitle">Sử dụng trực tiếp Deep Learning Surya Layout & Table Extractor từ PlanAProject để bóc tách Text, Bounding Box 2D và Bảng biểu kỹ thuật.</div>
+    </div>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+      <button class="btn btn-secondary" onclick="openBatchModal()" style="display: flex; align-items: center; gap: 8px; background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(96, 165, 250, 0.4); color: #93c5fd; font-weight: 600;">
+        <span>🔄</span> Trích Xuất & Lưu Toàn Bộ Vào Qdrant
+      </button>
+      <button class="btn btn-primary" onclick="toggleUploadModal()" style="display: flex; align-items: center; gap: 8px;">
+        <span>📤</span> Tải Lên & Bóc Tách Mới
+      </button>
+    </div>
+  </div>
 
-  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; margin-top: 16px;">
-    {% for doc in documents %}
-    <div class="quick-card" style="padding: 16px; display: flex; flex-direction: column; justify-content: space-between;">
-      <div>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-          <span style="font-family: var(--font-mono); font-weight: 700; color: #60a5fa;">{{ doc.doc_code }}</span>
-          <span class="badge" style="background: rgba(16, 185, 129, 0.2); color: #34d399;">{{ doc.doc_type }}</span>
+  <!-- Batch Extraction & Qdrant Sync Modal -->
+  <div id="batch-modal-panel" class="quick-card" style="display: none; padding: 22px; margin-bottom: 24px; border: 1px solid #3b82f6; background: linear-gradient(135deg, rgba(15, 23, 42, 0.98), rgba(11, 15, 25, 0.98)); box-shadow: 0 10px 40px rgba(59, 130, 246, 0.25); border-radius: 12px;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 12px;">
+      <div style="font-size: 16px; font-weight: 700; color: #60a5fa; display: flex; align-items: center; gap: 8px;">
+        <span>⚡</span> TRÍCH XUẤT & ĐỒNG BỘ TOÀN BỘ KHO TÀI LIỆU VÀO QDRANT VECTOR DB
+      </div>
+      <button onclick="closeBatchModal()" style="background: none; border: none; color: var(--text-dim); font-size: 18px; cursor: pointer;">✕</button>
+    </div>
+
+    <div style="margin-bottom: 16px; font-size: 13px; color: #cbd5e1; line-height: 1.6;">
+      Hệ thống sẽ duyệt qua toàn bộ tài liệu kỹ thuật DENSO trong CSDL, bóc tách cấu trúc và sinh vector nhúng chuẩn đa ngôn ngữ <strong>BAAI/bge-m3 (1024 chiều)</strong> nạp vào Qdrant HNSW Collection <code>denso_chunks</code>.
+    </div>
+
+    <!-- Mode Selection -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 18px;">
+      <label style="display: flex; align-items: flex-start; gap: 10px; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(96, 165, 250, 0.3); border-radius: 8px; cursor: pointer;">
+        <input type="radio" name="batch-mode" value="fast_sync" checked style="margin-top: 3px;">
+        <div>
+          <div style="color: #60a5fa; font-weight: 700; font-size: 13px;">⚡ Chế độ 1: Đồng bộ Vector nhanh (Khuyên dùng)</div>
+          <div style="font-size: 11px; color: #94a3b8; margin-top: 3px;">Vector hóa toàn bộ 3,700+ Chunks hiện có bằng batch neural embeddings. Tốc độ rất nhanh, không cần ColPali GPU.</div>
         </div>
-        <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 6px; color: #fff;">{{ doc.title }}</h3>
-        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">{{ doc.description }}</p>
+      </label>
+
+      <label style="display: flex; align-items: flex-start; gap: 10px; padding: 12px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 8px; cursor: pointer;">
+        <input type="radio" name="batch-mode" value="full" style="margin-top: 3px;">
+        <div>
+          <div style="color: #f59e0b; font-weight: 700; font-size: 13px;">🔄 Chế độ 2: Bóc tách lại toàn diện (Full Re-extract)</div>
+          <div style="font-size: 11px; color: #94a3b8; margin-top: 3px;">Đọc lại file gốc từ ổ cứng, chạy Surya LayoutLM + Bảng biểu + Chunks + Qdrant. Thời gian xử lý lâu hơn.</div>
+        </div>
+      </label>
+    </div>
+
+    <!-- Progress Indicator -->
+    <div id="batch-progress-section" style="display: none; margin-bottom: 18px;">
+      <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 6px;">
+        <span id="batch-progress-status" style="color: #93c5fd; font-weight: 600;">⏳ Đang khởi tạo kết nối Qdrant...</span>
+        <span id="batch-progress-percent" style="color: #34d399; font-weight: 700;">Đang xử lý</span>
+      </div>
+      <div style="width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden;">
+        <div id="batch-progress-fill" style="width: 100%; height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.3s ease; animation: pulseProgress 2s infinite;"></div>
+      </div>
+    </div>
+
+    <!-- Live Console Output -->
+    <div id="batch-console" style="display: none; max-height: 180px; overflow-y: auto; background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 10px; font-family: var(--font-mono); font-size: 11px; color: #a7f3d0; margin-bottom: 16px; line-height: 1.5;">
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 10px; align-items: center;">
+      <button type="button" id="btn-stop-batch" onclick="stopBatchExtraction()" class="btn btn-secondary" style="display: none; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5;">🛑 Dừng Lại</button>
+      <button type="button" id="btn-close-batch" onclick="closeBatchModal()" class="btn btn-secondary">Đóng</button>
+      <button type="button" id="btn-start-batch" onclick="startBatchExtraction()" class="btn btn-primary" style="padding: 10px 22px; font-weight: 700; background: linear-gradient(135deg, #2563eb, #1d4ed8);">
+        🚀 Bắt Đầu Trích Xuất & Lưu Vào Qdrant
+      </button>
+    </div>
+  </div>
+
+  <style>
+  @keyframes pulseProgress {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+  }
+  </style>
+
+  <!-- Upload Modal / Ingestion Card -->
+  <div id="upload-panel" class="quick-card" style="display: none; padding: 20px; margin-bottom: 24px; border: 1px solid var(--accent-blue); background: linear-gradient(135deg, rgba(17, 26, 46, 0.95), rgba(11, 15, 25, 0.98)); box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;">
+      <div style="font-size: 16px; font-weight: 700; color: #60a5fa; display: flex; align-items: center; gap: 8px;">
+        <span>⚡</span> TẢI LÊN TÀI LIỆU KỸ THUẬT & GỌI PLANA SURYA EXTRACTOR
+      </div>
+      <button onclick="toggleUploadModal()" style="background: none; border: none; color: var(--text-dim); font-size: 18px; cursor: pointer;">✕</button>
+    </div>
+
+    <form id="upload-doc-form" onsubmit="handleUploadDocument(event)" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;">
+      <div>
+        <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 6px; font-weight: 600;">CHỌN FILE (PDF, CAD Image, DOCX, XLSX)</label>
+        <input type="file" id="doc-file-input" required accept=".pdf,.png,.jpg,.jpeg,.webp,.docx,.xlsx,.txt" style="width: 100%; padding: 10px; background: rgba(0,0,0,0.4); border: 1px dashed rgba(96, 165, 250, 0.4); border-radius: 8px; color: #fff; font-size: 13px;">
       </div>
 
-      <div style="margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center;">
-        <span style="font-size: 11px; color: var(--text-dim);">📄 {{ doc.total_pages }} trang số hóa</span>
-        <a href="{% url 'document_detail' doc.id %}" class="badge badge-approved" style="text-decoration: none; padding: 6px 12px;">
-          Xem Chi tiết Bóc tách ➔
-        </a>
+      <div>
+        <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 6px; font-weight: 600;">TIÊU ĐỀ TÀI LIỆU (TÙY CHỌN)</label>
+        <input type="text" id="doc-title-input" placeholder="Ví dụ: SOP Lắp Ráp Bơm HP4 Trạm 3" style="width: 100%; padding: 10px; background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 13px;">
+      </div>
+
+      <div>
+        <label style="font-size: 12px; color: var(--text-muted); display: block; margin-bottom: 6px; font-weight: 600;">LOẠI TÀI LIỆU</label>
+        <select id="doc-type-input" style="width: 100%; padding: 10px; background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); border-radius: 8px; color: #fff; font-size: 13px;">
+          <option value="SOP">Quy trình Thao tác Chuẩn (SOP)</option>
+          <option value="DRAWING">Bản vẽ Kỹ thuật 2D CAD (DRAWING)</option>
+          <option value="MANUAL">Cẩm nang Vận hành (MANUAL)</option>
+          <option value="CATALOG">Bảng Thông số / Catalog (CATALOG)</option>
+          <option value="OTHER">Tài liệu Kỹ thuật khác (OTHER)</option>
+        </select>
+      </div>
+
+      <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 12px; align-items: center; margin-top: 8px;">
+        <span id="upload-status-text" style="font-size: 12px; color: #f59e0b; display: none;">⏳ Đang gửi file và gọi PlanA Surya Vision...</span>
+        <button type="button" onclick="toggleUploadModal()" class="btn btn-secondary">Hủy</button>
+        <button type="submit" id="btn-submit-upload" class="btn btn-primary" style="padding: 10px 24px; font-weight: 700;">
+          🚀 Bắt Đầu Bóc Tách PlanA
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Documents Grid -->
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px;">
+    {% for doc in documents %}
+    <div class="quick-card" style="padding: 18px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 12px; background: rgba(17, 26, 46, 0.65); border: 1px solid rgba(255,255,255,0.06); transition: all 0.3s ease;">
+      <div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <span style="font-family: var(--font-mono); font-weight: 700; color: #60a5fa; font-size: 13px;">{{ doc.doc_code }}</span>
+          <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.3);">{{ doc.doc_type }}</span>
+        </div>
+        <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 8px; color: #fff; line-height: 1.4;">{{ doc.title }}</h3>
+        <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5; max-height: 48px; overflow: hidden; text-overflow: ellipsis;">{{ doc.description|default:"Tài liệu quy chuẩn sản xuất dây chuyền DENSO." }}</p>
+      </div>
+
+      <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; gap: 8px;">
+        <div style="font-size: 11px; color: var(--text-dim); display: flex; flex-direction: column;">
+          <span>📄 {{ doc.total_pages }} trang số hóa</span>
+          <span style="color: #10b981;">✓ PlanA Ready</span>
+        </div>
+
+        <div style="display: flex; gap: 6px;">
+          <button onclick="reExtractDocument({{ doc.id }}, this)" class="btn btn-secondary" style="padding: 6px 10px; font-size: 11px;" title="Chạy lại PlanA Surya Layout Extractor">
+            ⚡ Trích xuất lại
+          </button>
+          <a href="{% url 'document_detail' doc.id %}" class="badge badge-approved" style="text-decoration: none; padding: 6px 12px; font-size: 11px; display: inline-flex; align-items: center; gap: 4px;">
+            Chi tiết BBox ➔
+          </a>
+        </div>
       </div>
     </div>
     {% empty %}
-    <div style="color: var(--text-dim);">Chưa có tài liệu nào trong hệ thống.</div>
+    <div style="grid-column: 1 / -1; padding: 40px; text-align: center; color: var(--text-dim); background: var(--bg-card); border-radius: 12px;">
+      Chưa có tài liệu nào trong hệ thống. Hãy bấm nút "Tải Lên & Bóc Tách Mới" ở trên để đưa tài liệu vào!
+    </div>
     {% endfor %}
   </div>
 </div>
+
+<script>
+function toggleUploadModal() {
+  const panel = document.getElementById('upload-panel');
+  panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+  if (panel.style.display === 'block') {
+    panel.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+async function handleUploadDocument(e) {
+  e.preventDefault();
+  const fileInput = document.getElementById('doc-file-input');
+  const titleInput = document.getElementById('doc-title-input');
+  const typeInput = document.getElementById('doc-type-input');
+  const statusText = document.getElementById('upload-status-text');
+  const btnSubmit = document.getElementById('btn-submit-upload');
+
+  if (!fileInput.files || fileInput.files.length === 0) {
+    alert("Vui lòng chọn 1 file để tải lên!");
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('file', fileInput.files[0]);
+  if (titleInput.value.trim()) formData.append('title', titleInput.value.trim());
+  formData.append('doc_type', typeInput.value);
+
+  btnSubmit.disabled = true;
+  statusText.style.display = 'inline';
+  statusText.innerText = "⏳ Đang gọi Surya FastLayout & Table Extractor từ PlanAProject...";
+
+  try {
+    const res = await fetch('/api/documents/upload/', {
+      method: 'POST',
+      body: formData
+    });
+    const data = await res.json();
+    if (data.success) {
+      statusText.innerText = `✓ ${data.message || 'Thành công!'}`;
+      setTimeout(() => {
+        window.location.href = data.redirect_url || '/documents/';
+      }, 1000);
+    } else {
+      alert("Lỗi khi bóc tách tài liệu: " + (data.error || 'Thất bại'));
+      btnSubmit.disabled = false;
+      statusText.style.display = 'none';
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Lỗi kết nối tới máy chủ khi bóc tách!");
+    btnSubmit.disabled = false;
+    statusText.style.display = 'none';
+  }
+}
+
+async function reExtractDocument(docId, btn) {
+  if (!confirm("Bạn có chắc muốn chạy lại bộ bóc tách Surya/LayoutLM của PlanA cho tài liệu này?")) return;
+  const origText = btn.innerText;
+  btn.disabled = true;
+  btn.innerText = "⏳ Đang trích xuất...";
+
+  try {
+    const res = await fetch(`/api/documents/${docId}/extract/`, { method: 'POST' });
+    let data;
+    try {
+      data = await res.json();
+    } catch (parseErr) {
+      alert(`Lỗi máy chủ (HTTP ${res.status}): Không thể xử lý phản hồi.`);
+      btn.disabled = false;
+      btn.innerText = origText;
+      return;
+    }
+    if (data.success) {
+      alert(data.message);
+      window.location.reload();
+    } else {
+      alert("Lỗi trích xuất: " + (data.error || 'Không thể bóc tách tài liệu này'));
+      btn.disabled = false;
+      btn.innerText = origText;
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Lỗi kết nối: " + (err.message || "Không thể kết nối đến máy chủ!"));
+    btn.disabled = false;
+    btn.innerText = origText;
+  }
+}
+
+function openBatchModal() {
+  const panel = document.getElementById('batch-modal-panel');
+  panel.style.display = 'block';
+  panel.scrollIntoView({ behavior: 'smooth' });
+}
+
+function closeBatchModal() {
+  const panel = document.getElementById('batch-modal-panel');
+  panel.style.display = 'none';
+}
+
+let shouldStopBatch = false;
+
+function stopBatchExtraction() {
+  shouldStopBatch = true;
+  const btnStop = document.getElementById('btn-stop-batch');
+  if (btnStop) {
+    btnStop.disabled = true;
+    btnStop.innerText = "⏳ Đang dừng...";
+  }
+}
+
+async function startBatchExtraction() {
+  const modeRadio = document.querySelector('input[name="batch-mode"]:checked');
+  const mode = modeRadio ? modeRadio.value : 'fast_sync';
+
+  const btnStart = document.getElementById('btn-start-batch');
+  const btnClose = document.getElementById('btn-close-batch');
+  const btnStop = document.getElementById('btn-stop-batch');
+  const progressSection = document.getElementById('batch-progress-section');
+  const progressFill = document.getElementById('batch-progress-fill');
+  const progressStatus = document.getElementById('batch-progress-status');
+  const progressPercent = document.getElementById('batch-progress-percent');
+  const consoleBox = document.getElementById('batch-console');
+
+  btnStart.disabled = true;
+  btnClose.disabled = true;
+  if (btnStop) {
+    btnStop.style.display = 'inline-block';
+    btnStop.disabled = false;
+    btnStop.innerText = "🛑 Dừng Lại";
+  }
+
+  progressSection.style.display = 'block';
+  consoleBox.style.display = 'block';
+  consoleBox.innerHTML = '';
+  progressFill.style.width = '0%';
+  progressFill.style.animation = 'none';
+
+  function logConsole(msg, type = 'success') {
+    const time = new Date().toLocaleTimeString();
+    let color = '#34d399';
+    if (type === 'error') color = '#f87171';
+    else if (type === 'warning') color = '#fbbf24';
+    else if (type === 'info') color = '#60a5fa';
+
+    consoleBox.innerHTML += `<div style="color: ${color}; margin-bottom: 3px; font-family: monospace;">[${time}] ${msg}</div>`;
+    consoleBox.scrollTop = consoleBox.scrollHeight;
+  }
+
+  logConsole(`Khởi động tiến trình đồng bộ Qdrant (Chế độ: ${mode.toUpperCase()})...`, 'info');
+  progressStatus.innerText = "⏳ Đang tải danh sách tài liệu từ CSDL...";
+  progressPercent.innerText = "0% (0/0)";
+
+  try {
+    const listRes = await fetch('/api/documents/batch-list/');
+    const listData = await listRes.json();
+    const docList = listData.documents || [];
+    const total = docList.length;
+
+    if (total === 0) {
+      logConsole("Không có tài liệu nào trong CSDL để xử lý!", "warning");
+      progressStatus.innerText = "Kho tài liệu trống.";
+      btnStart.disabled = false;
+      btnClose.disabled = false;
+      if (btnStop) btnStop.style.display = 'none';
+      return;
+    }
+
+    logConsole(`✓ Đã nạp ${total} tài liệu từ CSDL.`, 'info');
+
+    if (!listData.neo4j_online) {
+      logConsole(`🚨 CẢNH BÁO DOCKER: ${listData.neo4j_warning || 'Không kết nối được Neo4j (bolt://localhost:7687)!'}`, 'error');
+      logConsole(`👉 Vui lòng kiểm tra Docker Desktop và container 'denso-neo4j'.`, 'warning');
+    } else {
+      logConsole(`✓ Máy chủ Neo4j Graph DB: ONLINE (Sẵn sàng đồng bộ đồ thị tri thức)`, 'info');
+    }
+
+    let successCount = 0;
+    let failCount = 0;
+    let neoWarningCount = 0;
+    shouldStopBatch = false;
+
+    for (let i = 0; i < total; i++) {
+      if (shouldStopBatch) {
+        logConsole(`🛑 Người dùng đã bấm dừng tiến trình tại tài liệu ${i}/${total}.`, 'warning');
+        break;
+      }
+
+      const doc = docList[i];
+      const currentNum = i + 1;
+      const currentPct = Math.round(((i) / total) * 100);
+
+      progressStatus.innerText = `⏳ [${currentNum}/${total}] Đang xử lý: ${doc.doc_code} - ${doc.title.substring(0, 32)}...`;
+      progressPercent.innerText = `${currentPct}% (${currentNum}/${total})`;
+
+      try {
+        const itemRes = await fetch('/api/documents/batch-process-item/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ doc_id: doc.id, mode: mode })
+        });
+        const itemData = await itemRes.json();
+        const detail = itemData.detail || {};
+
+        const donePct = Math.round(((currentNum) / total) * 100);
+        progressFill.style.width = donePct + '%';
+        progressPercent.innerText = `${donePct}% (${currentNum}/${total})`;
+
+        if (detail.status === 'SUCCESS') {
+          successCount++;
+          const cCount = detail.chunks_count || detail.vectors_indexed || 0;
+          if (detail.neo4j_warning) {
+            neoWarningCount++;
+            logConsole(`[${currentNum}/${total}] ⚠ ${doc.doc_code}: ${doc.title.substring(0, 28)} (${cCount} chunks -> Qdrant OK | ⚠ ${detail.neo4j_warning})`, 'warning');
+          } else {
+            logConsole(`[${currentNum}/${total}] ✓ ${doc.doc_code}: ${doc.title.substring(0, 28)} (${cCount} chunks -> Qdrant + Neo4j OK)`, 'success');
+          }
+        } else if (detail.status === 'SKIPPED') {
+          logConsole(`[${currentNum}/${total}] ⚠ ${doc.doc_code}: Bỏ qua (${detail.message || 'Chưa có chunks'})`, 'warning');
+        } else {
+          failCount++;
+          logConsole(`[${currentNum}/${total}] ✗ ${doc.doc_code}: ${detail.error || 'Lỗi xử lý'}`, 'error');
+        }
+      } catch (docErr) {
+        failCount++;
+        logConsole(`[${currentNum}/${total}] ✗ ${doc.doc_code}: Lỗi kết nối (${docErr.message})`, 'error');
+      }
+    }
+
+    progressFill.style.width = '100%';
+    progressPercent.innerText = '100% Xong';
+    progressStatus.innerText = `✓ Hoàn tất! (${successCount}/${total} thành công, ${failCount} lỗi)`;
+    logConsole("=======================================================", 'info');
+    if (neoWarningCount > 0) {
+      logConsole(`⚠ TỔNG KẾT: Hoàn tất ${successCount}/${total} tài liệu vào Qdrant, NHƯNG có ${neoWarningCount} tài liệu KHÔNG LƯU ĐƯỢC NEO4J!`, 'error');
+    } else {
+      logConsole(`✓ TỔNG KẾT: Đã hoàn tất đồng bộ ${successCount}/${total} tài liệu vào cả Qdrant và Đồ thị Neo4j thành công!`, 'success');
+    }
+
+    btnStart.disabled = false;
+    btnClose.disabled = false;
+    btnStart.innerText = "🔄 Chạy Lại";
+    if (btnStop) btnStop.style.display = 'none';
+
+  } catch (err) {
+    console.error(err);
+    logConsole(`✗ Lỗi tải danh sách: ${err.message}`, 'error');
+    progressStatus.innerText = "✗ Gặp lỗi tiến trình!";
+    btnStart.disabled = false;
+    btnClose.disabled = false;
+    if (btnStop) btnStop.style.display = 'none';
+  }
+}
+</script>
 {% endblock %}

@@ -387,48 +387,20 @@ class DocumentPreviewView(View):
                     annotated_map[str(p_num)] = annotated_url
                     continue
 
-                if not base_page_path.exists() and doc.file and os.path.exists(doc.file.path):
-                    import fitz
-                    pdf_doc = fitz.open(doc.file.path)
-                    if p_num - 1 < len(pdf_doc):
-                        page = pdf_doc[p_num - 1]
-                        pix = page.get_pixmap(dpi=150)
-                        pix.save(str(base_page_path))
-                        original_map[str(p_num)] = base_page_url
-                    pdf_doc.close()
+                # Tận dụng ảnh có sẵn từ cả hai thư mục media, tuyệt đối không tạo file ảnh mới
+                other_media_dir = Path(str(settings.BASE_DIR).replace('PlanAProject', 'denso_demo')) / "media" / "extracted_images"
+                if not base_page_path.exists() and other_media_dir.exists():
+                    other_base = other_media_dir / base_page_filename
+                    if other_base.exists() and other_base.stat().st_size > 0:
+                        base_page_path = other_base
+                        original_map[str(p_num)] = f"{settings.MEDIA_URL}extracted_images/{base_page_filename}"
 
-                if base_page_path.exists():
-                    with Image.open(base_page_path) as img:
-                        img = img.convert("RGB")
-                        w, h = img.size
-                        draw = ImageDraw.Draw(img)
-
-                        for chunk in p_chunks:
-                            bbox = chunk.get('bbox') or [50, 50, 950, 950]
-                            x0 = int((bbox[0] / 1000.0) * w)
-                            y0 = int((bbox[1] / 1000.0) * h)
-                            x1 = int((bbox[2] / 1000.0) * w)
-                            y1 = int((bbox[3] / 1000.0) * h)
-
-                            l_type = (chunk.get('layout_type') or 'paragraph').lower()
-                            if 'table' in l_type:
-                                color = "#10b981"
-                                label_text = f"TABLE #{chunk.get('chunk_id')}"
-                            elif 'title' in l_type:
-                                color = "#f59e0b"
-                                label_text = f"TITLE #{chunk.get('chunk_id')}"
-                            else:
-                                color = "#ef4444"
-                                label_text = f"BBOX #{chunk.get('chunk_id')}: {l_type.upper()}"
-
-                            draw.rectangle([x0, y0, x1, y1], outline=color, width=4)
-                            draw.rectangle([x0, max(0, y0 - 18), x0 + min(160, len(label_text)*9), y0], fill=color)
-                            draw.text((x0 + 4, max(0, y0 - 15)), label_text, fill="white")
-
-                        img.save(annotated_path, "PNG")
-                        annotated_map[str(p_num)] = annotated_url
+                if not annotated_path.exists() and other_media_dir.exists():
+                    other_anno = other_media_dir / annotated_filename
+                    if other_anno.exists() and other_anno.stat().st_size > 0:
+                        annotated_map[str(p_num)] = f"{settings.MEDIA_URL}extracted_images/{annotated_filename}"
         except Exception as e:
-            print("[Generate Annotated Pages Error]", str(e))
+            print("[Check Annotated Pages Error]", str(e))
 
         return original_map, annotated_map
 
@@ -526,7 +498,7 @@ class RAGChatbotAPIView(APIView):
                         except Exception:
                             pass
 
-            # 2. Pipeline Surya + LayoutLM + all-MiniLM (Chạy khi mode là 'surya_layout' hoặc 'hybrid')
+            # 2. Pipeline Surya + LayoutLM + Multilingual Neural E5 (Chạy khi mode là 'surya_layout' hoặc 'hybrid')
             if mode in ['surya_layout', 'hybrid']:
                 from documents.services.vector_db_service import QdrantVectorDBService
                 vec_service = QdrantVectorDBService()

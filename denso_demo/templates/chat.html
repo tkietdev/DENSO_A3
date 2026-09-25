@@ -1,70 +1,337 @@
 {% extends "base.html" %}
 
-{% block title %}Trò chuyện Kỹ thuật — DENSO Factory Memory{% endblock %}
+{% block title %}AI Operator Copilot & Split-Screen PlanA Canvas — DENSO Shopfloor{% endblock %}
 
 {% block content %}
-<!-- Sidebar -->
-<aside class="app-sidebar">
+<!-- Sidebar: Demo Scenarios -->
+<aside class="app-sidebar" style="width: 250px; min-width: 250px;">
+  <!-- Architecture Status Strip -->
   <div class="sidebar-section">
-    <div class="section-label">TỔNG QUAN TRI THỨC</div>
+    <div class="section-label">KIẾN TRÚC ĐỘT PHÁ 2026</div>
+    <div class="layer-status-strip">
+      <div class="layer-pill layer-pill-a" title="Surya Layout + ColPali Visual + Bounding Box">
+        <span>👁️ PlanA Eye</span>
+      </div>
+      <div class="layer-pill layer-pill-b" title="Digital Thread Lineage: Part -> Machine -> Jig -> Defect">
+        <span>🔗 Thread</span>
+      </div>
+      <div class="layer-pill layer-pill-c" title="Giám sát lệch chuẩn trước khi sự cố xảy ra">
+        <span>⚠️ Deviation</span>
+      </div>
+    </div>
+
     <div class="stats-grid">
       <div class="stat-box">
         <div class="stat-value" id="stat-docs">{{ total_documents|default:0 }}</div>
-        <div class="stat-name">SOP Kỹ thuật</div>
+        <div class="stat-name">SOP / Bản vẽ</div>
       </div>
       <div class="stat-box">
         <div class="stat-value" id="stat-cases" style="color: #f59e0b;">{{ total_cases|default:0 }}</div>
-        <div class="stat-name">Ca Sự cố CBR</div>
+        <div class="stat-name">Ca Sự Cố CBR</div>
       </div>
     </div>
   </div>
 
   <div class="sidebar-section" style="flex: 1; overflow-y: auto;">
-    <div class="section-label">KỊCH BẢN DEMO 4 BƯỚC (GRAND SLAM)</div>
+    <div class="section-label">KỊCH BẢN THUYẾT TRÌNH (DEMO 90S)</div>
 
+    <!-- Hero Demo 1: Model Changeover & Spec Drift -->
+    <div class="quick-card" onclick="setDemoQuery('hero')" style="border-left: 3px solid #ef4444; background: rgba(239, 68, 68, 0.08); margin-bottom: 8px;">
+      <div class="quick-card-title" style="color: #f87171;">🏆 Hero Demo: Model Changeover</div>
+      <div class="quick-card-desc">"Torque bu lông M6 Jig stator HP4" ➔ Tự động mở BBox 12.5 Nm trên Bản vẽ Rev.C và phát hiện lệch 10.0 Nm!</div>
+    </div>
+
+    <!-- Demo 2: Knowledge Gap & Socratic Room -->
+    <div class="quick-card" onclick="setDemoQuery(2)" style="border-left: 3px solid #f59e0b; background: rgba(245, 158, 11, 0.08); margin-bottom: 8px;">
+      <div class="quick-card-title" style="color: #fbbf24;">⚡ Điểm mù: Xưởng nóng 45°C</div>
+      <div class="quick-card-desc">"Máy M12 rung giật khi xưởng 45°C" ➔ Chuyển ngay sang Socratic Room & sinh Node Neo4j trực tiếp!</div>
+    </div>
+
+    <!-- Demo 3: Digital Thread Lineage -->
+    <div class="quick-card" onclick="setDemoQuery('thread')" style="border-left: 3px solid #8b5cf6; margin-bottom: 8px;">
+      <div class="quick-card-title" style="color: #c4b5fd;">🔗 Digital Thread: Mã lỗi E-102</div>
+      <div class="quick-card-desc">"Mã lỗi E-102 trạm 2" ➔ Truy vết chuỗi Machine &rarr; Solenoid &rarr; O-ring &rarr; Chuyên gia.</div>
+    </div>
+
+    <!-- Demo 4: Clarifying Question -->
+    <div class="quick-card" onclick="setDemoQuery('clarify')" style="border-left: 3px solid #3b82f6; margin-bottom: 8px;">
+      <div class="quick-card-title" style="color: #60a5fa;">❓ Hỏi thiếu ngữ cảnh trạm</div>
+      <div class="quick-card-desc">"Kiểm tra độ dơ" ➔ AI chủ động hỏi lại để tránh sai Revision.</div>
+    </div>
+
+    <!-- Demo 5: Standard SOP -->
     <div class="quick-card" onclick="setDemoQuery(1)">
-      <div class="quick-card-title">1️⃣ Bước 1: Câu hỏi Tiêu chuẩn</div>
-      <div class="quick-card-desc">"Quy chuẩn độ rung máy M12 là bao nhiêu?" (AI trả lời theo SOP-023)</div>
-    </div>
-
-    <div class="quick-card" onclick="setDemoQuery(2)">
-      <div class="quick-card-title" style="color: #f87171;">2️⃣ Bước 2: Ngoại lệ Chưa có SOP</div>
-      <div class="quick-card-desc">"Máy M12 rung giật khi nhiệt độ xưởng lên 45°C, có nên thay bearing ngay không?" (Kích hoạt Knowledge Gap)</div>
-    </div>
-
-    <div class="quick-card" onclick="setDemoQuery(3)">
-      <div class="quick-card-title" style="color: #34d399;">4️⃣ Bước 4: Hỏi lại sau khi Duyệt</div>
-      <div class="quick-card-desc">"Nhiệt độ 45°C máy M12 rung thì xử lý thế nào?" (AI trả lời ngay theo Rule K-102 mới duyệt!)</div>
+      <div class="quick-card-title">1️⃣ Tra cứu SOP Tiêu chuẩn</div>
+      <div class="quick-card-desc">"Quy chuẩn độ rung máy M12" ➔ Trích xuất SOP-023.</div>
     </div>
   </div>
 
-  <div style="background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.3); padding: 12px; border-radius: 8px;">
-    <div style="font-size: 11px; font-weight: 700; color: #60a5fa; margin-bottom: 4px;">QWEN2.5-VL-72B & NEO4J</div>
-    <div style="font-size: 11px; color: var(--text-dim);">Tự động phát hiện điểm mù dữ liệu và điều phối phỏng vấn chuyên gia hiện trường.</div>
+  <div style="background: rgba(230, 0, 18, 0.08); border: 1px solid rgba(230, 0, 18, 0.25); padding: 10px; border-radius: 8px;">
+    <div style="font-size: 11px; font-weight: 700; color: #f87171; margin-bottom: 3px;">PLANA SPLIT-SCREEN CANVAS</div>
+    <div style="font-size: 11px; color: var(--text-dim);">Không cần mở tab mới: Mọi Bounding Box và Đồ thị Neo4j được vẽ ngay trên màn hình bên phải!</div>
   </div>
 </aside>
 
-<!-- Chat Area -->
-<main class="app-main">
-  <div class="chat-workspace">
-    <!-- Messages Scroll Area -->
-    <div class="chat-history" id="chat-history">
-      <div class="message-row assistant">
-        <div class="message-avatar">D</div>
-        <div class="message-bubble">
-          <strong>Xin chào Kỹ sư DENSO!</strong> Tôi là Trợ lý Tri thức Nhà máy DENSO (Factory Memory Mind).<br>
-          Tôi có thể tra cứu toàn bộ hồ sơ tiêu chuẩn <strong>SOP-023</strong>, bản vẽ kỹ thuật, và <strong>14 ca sự cố thực tế</strong> của máy M12.<br>
-          Hãy bấm vào các câu hỏi mẫu bên trái hoặc nhập tình huống hiện trường cần hỗ trợ!
+<!-- Main Area: Split Screen (Chat Stream vs Interactive Canvas) -->
+<main class="app-main" style="padding: 0; overflow: hidden;">
+  <div class="chat-split-layout">
+    
+    <!-- LEFT COLUMN: Chat Stream -->
+    <div class="chat-column">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; background: rgba(15, 23, 42, 0.7); border-bottom: 1px solid rgba(255, 255, 255, 0.08);">
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 8px #10b981;"></span>
+          <span style="font-size: 11px; font-weight: 700; color: #cbd5e1; letter-spacing: 0.5px;">HỘI THOẠI COPILOT HIỆN TRƯỜNG</span>
+          <span id="chat-session-count" style="font-size: 10px; color: #64748b;"></span>
         </div>
+        <button type="button" onclick="clearChatSession()" style="background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3); color: #fca5a5; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: all 0.2s;" onmouseover="this.style.background='rgba(239,68,68,0.25)'" onmouseout="this.style.background='rgba(239,68,68,0.12)'" title="Xóa lịch sử để bắt đầu phiên mới">
+          <span>🗑️</span> Làm mới hội thoại
+        </button>
+      </div>
+      <div class="chat-history" id="chat-history" style="padding: 16px;">
+        <div class="message-row assistant">
+          <div class="message-avatar">D</div>
+          <div class="message-bubble">
+            <strong>Chào mừng Kỹ sư / Giám khảo DENSO!</strong><br>
+            Tôi là <strong>LINE-SENSEI Copilot</strong> tích hợp trực tiếp <strong>PlanA Multimodal Canvas</strong>.<br><br>
+            Khác biệt vượt trội:<br>
+            • 📐 <strong>Khi hỏi thông số kỹ thuật:</strong> Màn hình bên phải tự động mở Bản vẽ CAD/SOP và <em>zoom/pan chuẩn xác đến BBox màu đỏ</em>.<br>
+            • 🧠 <strong>Khi phát hiện Điểm Mù (Knowledge Gap):</strong> Màn hình bên phải chuyển sang <em>Phòng Phỏng Vấn Socratic & vẽ thêm Node mới vào Neo4j Graph ngay trước mắt bạn</em>!<br><br>
+            <em>Bấm vào các kịch bản demo bên trái để bắt đầu trải nghiệm!</em>
+          </div>
+        </div>
+      </div>
+
+      <!-- Input Bar -->
+      <div class="chat-input-area" style="padding: 12px 16px;">
+        <input type="text" id="chat-input" class="chat-input" placeholder="Nhập câu hỏi: vd 'Torque bu lông M6 Jig stator HP4'..." onkeydown="if(event.key==='Enter') sendMessage()">
+        <button class="btn-send" id="btn-send" onclick="sendMessage()">
+          <span>Gửi Copilot</span> ➔
+        </button>
       </div>
     </div>
 
-    <!-- Input Bar -->
-    <div class="chat-input-area">
-      <input type="text" id="chat-input" class="chat-input" placeholder="Nhập câu hỏi kỹ thuật, tình trạng máy M12, nhiệt độ, độ rung..." onkeydown="if(event.key==='Enter') sendMessage()">
-      <button class="btn-send" id="btn-send" onclick="sendMessage()">
-        <span>Gửi</span> ➔
-      </button>
+    <!-- DRAGGABLE SPLITTER DIVIDER (KÉO RA KÉO VÀO) -->
+    <div id="split-drag-handle" class="split-drag-handle" title="Nhấn giữ và kéo sang trái/phải để điều chỉnh độ rộng khung nhìn">
+      <div class="split-drag-line"></div>
+    </div>
+
+    <!-- RIGHT COLUMN: Interactive Dual-Mode Split-Screen Canvas -->
+    <div class="split-canvas-column">
+      
+      <!-- Canvas Header & Toolbar -->
+      <div class="canvas-toolbar">
+        <div class="canvas-mode-tabs">
+          <button id="btn-mode-bbox" class="canvas-mode-btn active" onclick="switchCanvasMode('bbox')">
+            <span>📐</span> Visual BBox Canvas (PlanA Eye)
+          </button>
+          <button id="btn-mode-socratic" class="canvas-mode-btn" onclick="switchCanvasMode('socratic')">
+            <span>🧠</span> Socratic Room & Neo4j Graph
+          </button>
+        </div>
+
+        <div class="canvas-controls">
+          <span id="canvas-doc-badge" style="font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.12); padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(56, 189, 248, 0.3); max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+            Chờ câu hỏi tra cứu
+          </span>
+          <button class="ctrl-btn" onclick="zoomCanvas(0.25)" title="Phóng to">+</button>
+          <button class="ctrl-btn" onclick="zoomCanvas(-0.25)" title="Thu nhỏ">-</button>
+          <button class="ctrl-btn" onclick="resetCanvasZoom()" title="Reset góc nhìn">⟲ Reset</button>
+          <button class="ctrl-btn" onclick="toggleCanvasExpand()" id="btn-toggle-expand" title="Phóng to / Thu nhỏ Canvas" style="color: #38bdf8; font-weight: 700;">⛶ Mở rộng</button>
+        </div>
+      </div>
+
+      <!-- VIEWPORT 1: Visual BBox Canvas (PlanA Eye with Auto-Pan & Zoom) -->
+      <div id="canvas-panel-bbox" class="canvas-view-container">
+        
+        <!-- Empty / Waiting State when no query is made -->
+        <div id="canvas-empty-state" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; width: 100%; text-align: center; padding: 40px;">
+          <div style="font-size: 52px; margin-bottom: 16px; opacity: 0.7;">📐</div>
+          <div style="font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 8px;">BẰNG CHỨNG TRÍCH XUẤT THỜI GIAN THỰC (EVIDENCE PROVENANCE)</div>
+          <div style="font-size: 13px; line-height: 1.6; max-width: 440px; color: #94a3b8;">
+            Hệ thống đang ở trạng thái chờ. Khi bạn nhập câu hỏi tra cứu ở khung chat bên trái, AI sẽ truy vấn kho tri thức thực tế và tự động khoanh vùng Bounding Box (BBox) tại đây để chứng minh nguồn gốc câu trả lời.
+          </div>
+        </div>
+
+        <!-- Real Image Canvas (Only displayed when a document/BBox is queried) -->
+        <div id="canvas-img-wrapper" class="canvas-img-wrapper" style="display: none;">
+          <img id="canvas-target-img" src="" alt="Tài liệu kỹ thuật">
+          <svg id="canvas-svg-overlay" class="bbox-svg-overlay"></svg>
+        </div>
+
+        <!-- Dedicated Canvas HUD Tag (Pinned to canvas top-left, NEVER overlaps drawing or text content) -->
+        <div id="canvas-floating-tag" class="floating-bbox-tag" style="display: none;"></div>
+
+        <!-- Structured Text/Markdown Document View (For text/md documents or when image is not present) -->
+        <div id="canvas-text-wrapper" style="display: none; width: 100%; height: 100%; overflow-y: auto; padding: 24px; box-sizing: border-box;">
+          <div style="background: rgba(17, 24, 39, 0.95); border: 1px solid var(--border-color); border-radius: 12px; padding: 22px; max-width: 760px; margin: 0 auto; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 12px;">
+              <div>
+                <span id="canvas-text-badge" class="badge badge-approved" style="font-family: var(--font-mono); font-size: 11px;">DOC-CODE</span>
+                <h3 id="canvas-text-title" style="font-size: 15px; font-weight: 700; color: #fff; margin: 6px 0 0 0;">Tiêu đề tài liệu</h3>
+              </div>
+              <span class="badge" style="background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3);">
+                📄 TEXT & MARKDOWN VIEW
+              </span>
+            </div>
+            <div id="canvas-text-body" style="font-size: 13px; color: #e2e8f0; line-height: 1.7; white-space: pre-wrap; font-family: var(--font-main);">
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating BBox Quick Drawer at bottom -->
+        <div id="canvas-bbox-drawer" style="display: none; position: absolute; bottom: 12px; left: 16px; right: 16px; background: rgba(11, 15, 25, 0.9); backdrop-filter: blur(12px); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 14px; justify-content: space-between; align-items: center; z-index: 20;">
+          <div style="font-size: 12px; display: flex; align-items: center; gap: 8px;">
+            <span id="canvas-bbox-status-dot" style="color: #ef4444; font-weight: 700;">● BBOX FOCUS:</span>
+            <span id="canvas-bbox-info-text" style="color: #fff; font-family: var(--font-mono); font-size: 11px;"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEWPORT 2: Socratic Interview & Live Neo4j Knowledge Graph Studio -->
+      <div id="canvas-panel-socratic" class="socratic-studio-container" style="display: none;">
+        
+        <!-- Expert Dialogue Studio Card -->
+        <div class="studio-card" style="border-left: 4px solid #f59e0b;">
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ef4444); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; color: #fff;">
+                H
+              </div>
+              <div>
+                <div id="studio-expert-name" style="font-size: 14px; font-weight: 700; color: #fff;">Kỹ sư Nguyễn Văn Hùng</div>
+                <div id="studio-expert-position" style="font-size: 11px; color: var(--text-dim);">Senior Line Master • 15 năm kinh nghiệm Bảo trì Cơ điện</div>
+              </div>
+            </div>
+            <span class="badge" style="background: rgba(245, 158, 11, 0.15); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3);">
+              Socratic Interview Active
+            </span>
+          </div>
+
+          <!-- AI Socratic Question Card -->
+          <div style="background: rgba(37, 99, 235, 0.12); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 8px; padding: 10px 14px; margin-bottom: 12px;">
+            <div style="font-size: 10px; font-weight: 700; color: #60a5fa; text-transform: uppercase; margin-bottom: 4px;">CÂU HỎI SOCRATIC TỪ AI:</div>
+            <div id="studio-ai-question" style="font-size: 13px; color: #e5e7eb; line-height: 1.5; font-style: italic;">
+              "Chào anh Hùng, hệ thống phát hiện xưởng 45°C máy ép rung giật do tụt áp khí nén van solenoid. Theo kinh nghiệm thực tế của anh, cần điều chỉnh tần suất xả áp và vệ sinh buồng van thế nào?"
+            </div>
+          </div>
+
+          <!-- Quick Preset Response for Pitching -->
+          <button onclick="applyExpertPitchPreset()" class="quick-card" style="width: 100%; text-align: left; padding: 8px 12px; margin-bottom: 10px; background: rgba(16, 185, 129, 0.1); border: 1px dashed rgba(16, 185, 129, 0.4); cursor: pointer;">
+            <div style="font-size: 11px; font-weight: 700; color: #34d399; margin-bottom: 2px;">⚡ BẤM ĐỂ DÙNG PHẢN HỒI THỰC TẾ CỦA CHUYÊN GIA (DEMO NHANH):</div>
+            <div style="font-size: 12px; color: #d1d5db; line-height: 1.4;">"Do keo bôi trơn dãn nở tràn vào van solenoid E-102 khi nhiệt độ >40°C, cần tăng chu kỳ xả áp từ 2h lên 30p và làm sạch ty van bằng dung môi an toàn."</div>
+          </button>
+
+          <!-- Expert Reply Input -->
+          <div style="display: flex; gap: 8px;">
+            <input type="text" id="studio-expert-input" style="flex: 1; padding: 9px 12px; background: rgba(0,0,0,0.4); border: 1px solid var(--border-subtle); border-radius: 6px; color: #fff; font-size: 13px;" placeholder="Nhập kinh nghiệm thực tế của chuyên gia..." onkeydown="if(event.key==='Enter') submitExpertStudioReply()">
+            <button id="btn-studio-submit-expert" onclick="submitExpertStudioReply()" class="btn btn-primary" style="padding: 9px 16px; font-weight: 700; font-size: 12px; white-space: nowrap;">
+              Gửi AI Phân Tích
+            </button>
+          </div>
+
+          <!-- Rule Approval Action -->
+          <div id="studio-rule-approval-box" style="display: none; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-subtle);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;">
+              <div style="flex: 1;">
+                <span id="studio-distilled-code" style="font-size: 10px; color: #34d399; font-weight: 700;">AI ĐÃ CHẮT LỌC THÀNH QUY TẮC TRI THỨC MỚI:</span>
+                <div id="studio-distilled-title" style="font-size: 13px; font-weight: 600; color: #fff; margin-top: 2px;">Quy tắc xả áp van Solenoid E-102 khi nhiệt độ xưởng &gt; 40°C</div>
+                <div id="studio-distilled-content" style="font-size: 11px; color: var(--text-dim); margin-top: 4px; font-style: italic;">Nội dung quy tắc chắt lọc...</div>
+              </div>
+              <button onclick="approveAndSyncToNeo4j(this)" class="btn btn-primary" style="background: linear-gradient(135deg, #10b981, #059669); border: none; font-weight: 700; font-size: 12px; padding: 8px 16px; white-space: nowrap;">
+                ✓ Ký Duyệt & Đẩy Vào Neo4j Graph
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Neo4j Graph Studio Visualization -->
+        <div class="studio-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div style="font-size: 13px; font-weight: 700; color: #38bdf8; display: flex; align-items: center; gap: 8px;">
+              <span>🌐</span> ĐỒ THỊ TRI THỨC NHÀ MÁY THỜI GIAN THỰC (NEO4J GRAPH RAG)
+            </div>
+            <div id="neo4j-sync-status" style="font-size: 11px; color: #34d399; font-family: var(--font-mono); display: flex; align-items: center; gap: 6px;">
+              <span style="width: 8px; height: 8px; border-radius: 50%; background: #10b981; display: inline-block; box-shadow: 0 0 8px #10b981;"></span>
+              bolt://localhost:7687 • Synced
+            </div>
+          </div>
+
+          <!-- Dynamic SVG Neo4j Graph Network -->
+          <svg id="neo4j-graph-svg" class="neo4j-network-svg" viewBox="0 0 600 320">
+            <!-- Graph Definitions: Arrow markers -->
+            <defs>
+              <marker id="arrow-edge" viewBox="0 -5 10 10" refX="28" refY="0" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,-5L10,0L0,5" fill="#475569" />
+              </marker>
+              <marker id="arrow-new-edge" viewBox="0 -5 10 10" refX="28" refY="0" markerWidth="6" markerHeight="6" orient="auto">
+                <path d="M0,-5L10,0L0,5" fill="#fbbf24" />
+              </marker>
+            </defs>
+
+            <!-- Pre-existing Causal Edges -->
+            <line x1="80" y1="80" x2="220" y2="80" stroke="#334155" stroke-width="2" marker-end="url(#arrow-edge)" />
+            <line x1="220" y1="80" x2="360" y2="80" stroke="#334155" stroke-width="2" marker-end="url(#arrow-edge)" />
+            <line x1="360" y1="80" x2="500" y2="80" stroke="#334155" stroke-width="2" marker-end="url(#arrow-edge)" />
+            <line x1="220" y1="80" x2="220" y2="220" stroke="#334155" stroke-width="2" marker-end="url(#arrow-edge)" />
+
+            <!-- Dynamic New Edge (Appears on approval) -->
+            <line id="graph-new-edge-1" x1="220" y1="220" x2="440" y2="220" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5,5" marker-end="url(#arrow-new-edge)" style="display: none;" />
+            <line id="graph-new-edge-2" x1="360" y1="80" x2="440" y2="220" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5,5" marker-end="url(#arrow-new-edge)" style="display: none;" />
+
+            <!-- Edge Labels -->
+            <text x="145" y="72" fill="#64748b" font-size="10" text-anchor="middle" font-family="monospace">HAS_PART</text>
+            <text x="285" y="72" fill="#64748b" font-size="10" text-anchor="middle" font-family="monospace">EXHIBITS</text>
+            <text x="425" y="72" fill="#64748b" font-size="10" text-anchor="middle" font-family="monospace">CAUSED_BY</text>
+            <text x="210" y="155" fill="#64748b" font-size="10" text-anchor="middle" font-family="monospace">EXPERT_OF</text>
+            <text id="graph-new-label" x="330" y="235" fill="#fbbf24" font-size="10" text-anchor="middle" font-family="monospace" style="display: none;">STANDARDIZED_RULE</text>
+
+            <!-- Node 1: Machine PRESS-02 -->
+            <g transform="translate(80, 80)">
+              <circle r="22" fill="#1e1b4b" stroke="#6366f1" stroke-width="2.5" />
+              <text y="4" fill="#c7d2fe" font-size="9" font-weight="bold" text-anchor="middle">PRESS-02</text>
+              <text y="32" fill="#94a3b8" font-size="9" text-anchor="middle">Machine</text>
+            </g>
+
+            <!-- Node 2: Part Solenoid -->
+            <g transform="translate(220, 80)">
+              <circle r="22" fill="#0f2b48" stroke="#38bdf8" stroke-width="2.5" />
+              <text y="4" fill="#bae6fd" font-size="8" font-weight="bold" text-anchor="middle">SOL-24V</text>
+              <text y="32" fill="#94a3b8" font-size="9" text-anchor="middle">Component</text>
+            </g>
+
+            <!-- Node 3: Symptom E-102 -->
+            <g transform="translate(360, 80)">
+              <circle r="22" fill="#431407" stroke="#f97316" stroke-width="2.5" />
+              <text y="4" fill="#ffedd5" font-size="8" font-weight="bold" text-anchor="middle">E-102 Áp</text>
+              <text y="32" fill="#94a3b8" font-size="9" text-anchor="middle">Symptom</text>
+            </g>
+
+            <!-- Node 4: RootCause Kẹt ty van -->
+            <g transform="translate(500, 80)">
+              <circle r="22" fill="#450a0a" stroke="#ef4444" stroke-width="2.5" />
+              <text y="4" fill="#fecaca" font-size="8" font-weight="bold" text-anchor="middle">Kẹt Keo</text>
+              <text y="32" fill="#94a3b8" font-size="9" text-anchor="middle">RootCause</text>
+            </g>
+
+            <!-- Node 5: Expert Nguyễn Văn Hùng -->
+            <g transform="translate(220, 220)">
+              <circle r="22" fill="#064e3b" stroke="#10b981" stroke-width="2.5" />
+              <text y="4" fill="#a7f3d0" font-size="8" font-weight="bold" text-anchor="middle">KS Hùng</text>
+              <text y="32" fill="#94a3b8" font-size="9" text-anchor="middle">Expert</text>
+            </g>
+
+            <!-- NEW NODE: Spawns live on approval -->
+            <g id="graph-new-node-group" transform="translate(440, 220)" style="display: none;">
+              <circle id="graph-new-circle" class="new-knowledge-node" r="24" fill="#78350f" stroke="#fbbf24" stroke-width="3" />
+              <text id="graph-new-node-code" y="0" fill="#fef08a" font-size="8" font-weight="bold" text-anchor="middle">KR-2026</text>
+              <text id="graph-new-node-title" y="10" fill="#fef08a" font-size="7" text-anchor="middle">45°C Quy tắc</text>
+              <text y="36" fill="#fbbf24" font-size="9" font-weight="bold" text-anchor="middle">KnowledgeRule (NEW)</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
     </div>
   </div>
 </main>

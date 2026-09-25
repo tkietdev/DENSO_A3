@@ -39,3 +39,12 @@ PlanAProject/media/uploaded_documents/*
 .DS_Store
 .gemini/
 PlanAProject/scratch_*.py
+Denso_23/
+
+# Storage, Media & Vector Caches
+**/qdrant_storage/
+qdrant_storage/
+denso_demo/media/
+NewIdea/neo4j_storage/
+NewIdea/media/
+NewIdea/db.sqlite3

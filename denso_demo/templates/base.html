@@ -14,7 +14,7 @@
   <!-- Markdown parser -->
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/style.css?v=3.5">
 </head>
 
 <body>
@@ -28,27 +28,30 @@
     <!-- Navigation Tabs -->
     <nav class="header-nav">
       <a href="{% url 'dashboard' %}"
-        class="nav-tab {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+        class="nav-tab {% if request.resolver_match.url_name == 'dashboard' or request.resolver_match.url_name == 'dashboard_alias' %}active{% endif %}">
         📊 Dashboard
       </a>
       <a href="{% url 'chat' %}" class="nav-tab {% if request.resolver_match.url_name == 'chat' %}active{% endif %}">
-        💬 Trò chuyện Kỹ thuật (A3)
+        💬 LINE-SENSEI Copilot (A3)
+      </a>
+      <a href="{% url 'audit' %}" class="nav-tab {% if request.resolver_match.url_name == 'audit' %}active{% endif %}" style="border-color: rgba(230, 0, 18, 0.4);">
+        ⚠️ Đối Soát Sai Lệch (Spec Drift)
+      </a>
+      <a href="{% url 'documents' %}"
+        class="nav-tab {% if request.resolver_match.url_name == 'documents' or request.resolver_match.url_name == 'document_detail' %}active{% endif %}" style="border-color: rgba(59, 130, 246, 0.4);">
+        📚 Bóc Tách Tài Liệu (PlanA Surya)
       </a>
       <a href="{% url 'knowledge' %}"
         class="nav-tab {% if request.resolver_match.url_name == 'knowledge' %}active{% endif %}">
-        🧠 Tri thức Đã duyệt (A2)
-      </a>
-      <a href="{% url 'documents' %}"
-        class="nav-tab {% if request.resolver_match.url_name == 'documents' or request.resolver_match.url_name == 'document_detail' %}active{% endif %}">
-        📚 Kho Tài liệu & SOP
+        🧠 Tri Thức Tích Lũy (A2)
       </a>
       <a href="{% url 'experts' %}"
-        class="nav-tab {% if request.resolver_match.url_name == 'experts' or request.resolver_match.url_name == 'interview_detail' %}active{% endif %}">
-        👨‍🔧 Chuyên gia Hiện trường
+        class="nav-tab {% if request.resolver_match.url_name == 'experts' %}active{% endif %}">
+        👨‍🔧 Mạng Lưới Chuyên Gia
       </a>
       <a href="{% url 'search' %}"
         class="nav-tab {% if request.resolver_match.url_name == 'search' %}active{% endif %}">
-        🔍 Tìm kiếm Đa phương thức
+        🔍 Tìm Kiếm Vector HNSW
       </a>
     </nav>
 
@@ -67,7 +70,34 @@
     {% endblock %}
   </div>
 
-  <script src="/static/js/app.js?v=2.3"></script>
+  <!-- Global Interactive Visual Modal for Drawing / SOP Inspection -->
+  <div id="global-visual-modal" style="display: none; position: fixed; inset: 0; z-index: 99999; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); align-items: center; justify-content: center; padding: 20px;">
+    <div style="background: #0f172a; border: 1px solid #334155; border-radius: 16px; max-width: 1050px; width: 100%; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);">
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid #1e293b; background: #1e293b;">
+        <div style="font-weight: 700; color: #f8fafc; font-size: 15px; display: flex; align-items: center; gap: 8px;">
+          <span style="background: #e60012; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 4px;">LINE-SENSEI EYE</span>
+          <span id="global-modal-title">Bản vẽ Kỹ thuật CAD — Tọa độ Bounding Box</span>
+        </div>
+        <button onclick="closeGlobalVisualModal()" style="background: transparent; border: none; color: #94a3b8; font-size: 22px; cursor: pointer; padding: 2px 8px;">✕</button>
+      </div>
+      <div style="padding: 16px 20px; flex: 1; overflow-y: auto; text-align: center;">
+        <div style="margin-bottom: 12px; display: flex; justify-content: center; gap: 12px; align-items: center;">
+          <button id="btn-global-toggle-annotated" onclick="toggleGlobalModalAnnotation(true)" style="background: #e60012; color: #fff; border: none; padding: 7px 18px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: 0 0 15px rgba(230,0,18,0.35);">
+            🔴 Hiển thị Bounding Box Đỏ (AI Grounded)
+          </button>
+          <button id="btn-global-toggle-raw" onclick="toggleGlobalModalAnnotation(false)" style="background: #334155; color: #cbd5e1; border: none; padding: 7px 18px; border-radius: 6px; font-size: 12px; font-weight: 700; cursor: pointer;">
+            ⚪ Bản vẽ Sạch Nguyên Bản
+          </button>
+          <span style="font-size: 11px; color: #94a3b8; margin-left: 8px;">(Tự động định vị vùng linh kiện theo tọa độ 1000x1000)</span>
+        </div>
+        <div style="background: #0b0f19; border: 1px solid #1e293b; border-radius: 10px; padding: 8px; display: inline-block; max-width: 100%;">
+          <img id="global-modal-image" src="" alt="Bản vẽ kỹ thuật" style="max-width: 100%; height: auto; border-radius: 6px; display: block; box-shadow: 0 10px 30px rgba(0,0,0,0.6);">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js?v=3.5"></script>
   {% block scripts %}{% endblock %}
 </body>
 

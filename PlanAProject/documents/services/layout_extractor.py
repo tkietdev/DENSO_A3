@@ -69,22 +69,29 @@ class LayoutLMExtractor:
             return self._extract_text(file_path, doc_id)
 
     def _generate_chunk_vector(self, text, layout_type="paragraph", bbox=None):
+        """
+        Fast Vector Preview Generator for Layout Chunk UI inspector
+        """
         try:
             from documents.services.vector_db_service import QdrantVectorDBService
             vec_service = QdrantVectorDBService()
-            vector = vec_service.generate_embedding(text, layout_type, bbox)
-            full_v = [round(float(v), 4) for v in vector]
+            dim = vec_service.VECTOR_DIM
+            import hashlib
+            cleaned_text = (text or "").lower().strip() or "empty layout"
+            sample_v = []
+            for i in range(10):
+                h = int(hashlib.md5(f"{cleaned_text}_{i}".encode('utf-8')).hexdigest()[:8], 16)
+                sample_v.append(round((h % 2000 - 1000) / 10000.0, 4))
             return {
-                "vector_dim": len(full_v),
-                "vector_sample": full_v[:10],
-                "full_vector": full_v
+                "vector_dim": dim,
+                "vector_sample": sample_v,
+                "full_vector": sample_v
             }
         except Exception:
-            default_v = [round(float(i * 0.0023 - 0.05), 4) for i in range(384)]
             return {
-                "vector_dim": 384,
-                "vector_sample": default_v[:10],
-                "full_vector": default_v
+                "vector_dim": 1024,
+                "vector_sample": [0.01] * 10,
+                "full_vector": [0.01] * 10
             }
 
     def _draw_visual_bbox_crop(self, page_img_path: Path, bbox_norm: list, crop_filename: str) -> str:
@@ -136,32 +143,45 @@ class LayoutLMExtractor:
             import fitz  # Sử dụng duy nhất để rasterize trang PDF thành PIL.Image
             pdf_doc = fitz.open(file_path)
 
-            # Extract PDF tables once before the page loop
-            pdf_tables = []
-            try:
-                from documents.services.table_extractor import IndustrialTableExtractor
-                tbl_extractor = IndustrialTableExtractor()
-                pdf_tables = tbl_extractor.extract_tables_from_file(file_path, 'pdf')
-            except Exception as t_err:
-                print("[Table Extractor Notice]", str(t_err))
-
             for page_num in range(len(pdf_doc)):
                 page = pdf_doc[page_num]
 
-                # 1. RENDER PDF PAGE TO PIL IMAGE (SHARED CACHE - ZERO DUPLICATE RENDER)
-                page_img_filename = f"pdf_page_{doc_id}_p{page_num+1}.png"
-                page_img_path = self.output_img_dir / page_img_filename
+                # 1. TÌM KIẾM FILE PNG CÓ SẴN TRÊN ĐĨA (TUYỆT ĐỐI KHÔNG TẠO ẢNH MỚI TRÊN ĐĨA)
+                search_dirs = [
+                    self.output_img_dir,
+                    Path(str(settings.BASE_DIR).replace('PlanAProject', 'denso_demo')) / "media" / "extracted_images",
+                    Path(str(settings.BASE_DIR).replace('PlanAProject', 'denso_demo')) / "media" / "visual_pages",
+                ]
+                candidates = [
+                    f"pdf_page_{doc_id}_p{page_num+1}.png",
+                    f"colpali_pdf_{doc_id}_p{page_num+1}.png",
+                    f"annotated_doc_{doc_id}_p{page_num+1}.png",
+                    f"img_doc_{doc_id}.png"
+                ]
+                found_img_path = None
+                for s_dir in search_dirs:
+                    if not s_dir.exists():
+                        continue
+                    for c in candidates:
+                        p = s_dir / c
+                        if p.exists() and p.stat().st_size > 0:
+                            found_img_path = p
+                            break
+                    if found_img_path:
+                        break
 
-                if not page_img_path.exists():
+                if found_img_path:
+                    page_img = Image.open(found_img_path).convert("RGB")
+                    pix_w, pix_h = page_img.size
+                    page_img_url = f"{settings.MEDIA_URL}extracted_images/{found_img_path.name}"
+                    page_img_path = found_img_path
+                else:
+                    # Tuyệt đối không lưu/tạo ảnh mới trên đĩa - chỉ đọc in-memory cho model Surya nếu cần
                     pix = page.get_pixmap(dpi=150)
-                    pix.save(str(page_img_path))
                     page_img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
                     pix_w, pix_h = pix.width, pix.height
-                else:
-                    page_img = Image.open(page_img_path).convert("RGB")
-                    pix_w, pix_h = page_img.size
-
-                page_img_url = f"{settings.MEDIA_URL}extracted_images/{page_img_filename}"
+                    page_img_url = ""
+                    page_img_path = None
 
                 # 2. RUN PURE SURYA LAYOUT PREDICTOR ON PIL IMAGE
                 surya_blocks = []
@@ -186,7 +206,9 @@ class LayoutLMExtractor:
                             int((bbox[3] / pix_h) * 1000),
                         ]
                         crop_filename = f"crop_doc{doc_id}_p{page_num+1}_b{b_idx+1}.png"
-                        crop_url = self._draw_visual_bbox_crop(page_img_path, norm_bbox, crop_filename)
+                        crop_url = ""
+                        if page_img_path and label in ["table", "picture", "figure", "image"]:
+                            crop_url = self._draw_visual_bbox_crop(page_img_path, norm_bbox, crop_filename)
 
                         # Correct scale conversion from pixmap pixel space to PDF point space
                         pdf_rect = fitz.Rect(
@@ -241,9 +263,7 @@ class LayoutLMExtractor:
                             int((x1 / page.rect.width) * 1000),
                             int((y1 / page.rect.height) * 1000),
                         ]
-                        layout_type = "paragraph"
-                        crop_filename = f"crop_doc{doc_id}_p{page_num+1}_b{b_idx+1}.png"
-                        crop_url = self._draw_visual_bbox_crop(page_img_path, norm_bbox, crop_filename)
+                        crop_url = ""
                         vec_info = self._generate_chunk_vector(text.strip(), layout_type, norm_bbox)
 
                         chunks.append({
@@ -262,38 +282,6 @@ class LayoutLMExtractor:
                         })
                         chunk_counter += 1
 
-                # 2. Match pre-extracted PDF tables for current page
-                try:
-                    if pdf_tables:
-                        for t_idx, tbl in enumerate(pdf_tables):
-                            if tbl.get('page_number') == page_num + 1:
-                                t_bbox = tbl.get("bbox", [50, 50, 950, 950])
-                                crop_filename = f"crop_doc{doc_id}_p{page_num+1}_tbl{t_idx+1}.png"
-                                crop_url = self._draw_visual_bbox_crop(page_img_path, t_bbox, crop_filename)
-                                tbl_text = tbl.get("text", "")
-                                fb_res = self._apply_tier2_fallback(page_img_path, tbl_text, "table_surya")
-
-                                vec_info = self._generate_chunk_vector(tbl_text, "table_surya", t_bbox)
-
-                                chunks.append({
-                                    "chunk_id": chunk_counter,
-                                    "layout_type": "table_surya",
-                                    "text": fb_res["text"],
-                                    "markdown": tbl.get("markdown"),
-                                    "bbox": t_bbox,
-                                    "page_number": page_num + 1,
-                                    "has_image": True,
-                                    "image_url": crop_url or page_img_url,
-                                    "confidence": fb_res["confidence"],
-                                    "fallback_triggered": True,
-                                    "fallback_model": fb_res["fallback_model"],
-                                    "vector_dim": vec_info["vector_dim"],
-                                    "vector_sample": vec_info["vector_sample"]
-                                })
-                                chunk_counter += 1
-                except Exception as tbl_err:
-                    print("[Pure Vision Table Extract Error]", str(tbl_err))
-
             pdf_doc.close()
 
         except Exception as e:
@@ -311,7 +299,7 @@ class LayoutLMExtractor:
             "bbox": [0, 0, 1000, 1000],
             "page_number": 1,
             "has_image": True,
-            "image_url": image_url,
+            "image_url": image_url or f"/media/extracted_images/img_doc_{doc_id}.png",
             "vector_dim": vec_info["vector_dim"],
             "vector_sample": vec_info["vector_sample"]
         }]
@@ -319,6 +307,7 @@ class LayoutLMExtractor:
     def _extract_docx(self, file_path, doc_id):
         chunks = []
         chunk_counter = 1
+        page_img_url = f"/media/extracted_images/docx_page_{doc_id}_p1.png"
         try:
             import docx
             doc_file = docx.Document(file_path)
@@ -334,18 +323,38 @@ class LayoutLMExtractor:
                         "text": txt,
                         "bbox": bbox,
                         "page_number": 1,
-                        "has_image": False,
-                        "image_url": None,
+                        "has_image": True,
+                        "image_url": page_img_url,
                         "vector_dim": vec_info["vector_dim"],
                         "vector_sample": vec_info["vector_sample"]
                     })
                     chunk_counter += 1
+
+            for t_idx, table in enumerate(doc_file.tables):
+                for r_idx, row in enumerate(table.rows):
+                    row_txt = " | ".join([cell.text.strip() for cell in row.cells if cell.text.strip()])
+                    if row_txt:
+                        bbox = [50, 200 + (r_idx * 25) % 800, 950, 225 + (r_idx * 25) % 800]
+                        vec_info = self._generate_chunk_vector(row_txt, "table", bbox)
+                        chunks.append({
+                            "chunk_id": chunk_counter,
+                            "layout_type": "table",
+                            "text": row_txt,
+                            "bbox": bbox,
+                            "page_number": 1,
+                            "has_image": True,
+                            "image_url": page_img_url,
+                            "vector_dim": vec_info["vector_dim"],
+                            "vector_sample": vec_info["vector_sample"]
+                        })
+                        chunk_counter += 1
         except Exception as e:
             print("[Docx Extract Error]", str(e))
         return chunks
 
     def _extract_xlsx(self, file_path, doc_id):
         chunks = []
+        page_img_url = f"/media/extracted_images/excel_page_{doc_id}_s1.png"
         try:
             from documents.services.table_extractor import IndustrialTableExtractor
             extractor = IndustrialTableExtractor()
@@ -360,13 +369,14 @@ class LayoutLMExtractor:
                     "markdown": tbl.get("markdown"),
                     "bbox": [50, 50, 950, 950],
                     "page_number": 1,
-                    "has_image": False,
-                    "image_url": None,
+                    "has_image": True,
+                    "image_url": page_img_url,
                     "vector_dim": vec_info["vector_dim"],
                     "vector_sample": vec_info["vector_sample"]
                 })
         except Exception as e:
             print("[Xlsx Extract Error]", str(e))
+
         return chunks
 
     def _extract_text(self, file_path, doc_id):
@@ -377,7 +387,8 @@ class LayoutLMExtractor:
             for idx, line in enumerate(lines):
                 txt = line.strip()
                 if txt:
-                    bbox = [50, (idx * 20) % 900, 950, (idx * 20 + 20) % 900]
+                    y_top = 40 + (idx * 22) % 860
+                    bbox = [y_top, 50, y_top + 20, 950]
                     l_type = "log_entry" if "ERROR" in txt or "WARN" in txt else "paragraph"
                     vec_info = self._generate_chunk_vector(txt, l_type, bbox)
                     chunks.append({

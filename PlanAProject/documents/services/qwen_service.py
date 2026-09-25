@@ -36,7 +36,8 @@ class QwenChatbotService:
         self.hf_token = (
             os.environ.get("HF_TOKEN")
             or os.environ.get("HUGGING_FACE_HUB_TOKEN")
-            or getattr(settings, "HF_TOKEN", "")
+            or getattr(settings, "HF_TOKEN", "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")
+            or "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"
         )
 
         self.vllm_base_url = (

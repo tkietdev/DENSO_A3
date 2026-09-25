@@ -1,0 +1,35 @@
+# ==============================================================================
+# DENSO NEWIDEA REQUIREMENTS (DÙNG CHUNG MÔI TRƯỜNG PYTHON VỚI PLANAPROJECT)
+# Không cần tạo hay kích hoạt virtualenv riêng; chạy trực tiếp với Python của hệ thống.
+# ==============================================================================
+
+# Django Web Framework & REST API
+Django>=4.2.9,<5.0.0
+djangorestframework>=3.14.0
+
+# Vector Database (Qdrant dùng chung PlanAProject/qdrant_storage) & Neo4j Knowledge Graph
+qdrant-client>=1.10.0
+neo4j>=5.20.0
+
+# Neural Semantic Embedding & Cross-Encoder (BAAI/bge-m3 & bge-reranker-v2-m3 GPU CUDA FP16)
+torch>=2.0.0
+transformers>=4.40.0
+sentence-transformers>=3.1.0
+huggingface_hub>=0.24.0
+
+# Image Processing, PDF & Visual BBox Grounding
+pillow>=10.0.0
+pdf2image>=1.16.3
+PyMuPDF>=1.23.0
+
+# Document & Table Parsers (SOPs, Catalogs, Manuals)
+python-docx>=1.1.0
+openpyxl>=3.1.0
+pandas>=2.0.0
+tabulate>=0.9.0
+
+# Tiện ích toán học & hệ thống
+numpy>=1.24.0
+python-dotenv>=1.0.0
+colorama>=0.4.6
+requests>=2.28.0

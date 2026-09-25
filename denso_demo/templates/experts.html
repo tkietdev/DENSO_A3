@@ -64,8 +64,8 @@
             Chuyên gia: <strong>{{ itw.expert.name }}</strong> ({{ itw.expert.position }}) • Trạng thái: <span style="color: #60a5fa;">{{ itw.status }}</span> • Khởi tạo: {{ itw.created_at|date:"d/m/Y H:i" }}
           </div>
         </div>
-        <a href="{% url 'interview_detail' itw.id %}" class="btn-action" style="text-decoration: none; padding: 8px 14px; font-size: 12px;">
-          Mở phiên đối thoại ➔
+        <a href="/chat/?step=2" class="btn-action" style="text-decoration: none; padding: 8px 14px; font-size: 12px;">
+          Mở trên Copilot Chat ➔
         </a>
       </div>
       {% endfor %}

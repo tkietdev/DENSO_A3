@@ -1,52 +1,801 @@
 {% extends "base.html" %}
 
-{% block title %}{{ document.title }} — DENSO Factory Memory{% endblock %}
+{% block title %}{{ document.title }} — Bóc Tách PlanA Surya & LayoutLM Pure Vision{% endblock %}
 
 {% block content %}
-<div class="view-container" style="display: flex; flex-direction: column; height: 100%;">
-  <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
-    <div>
-      <a href="{% url 'documents' %}" style="color: #60a5fa; text-decoration: none; font-size: 12px; margin-bottom: 4px; display: inline-block;">← Quay lại danh mục tài liệu</a>
-      <div class="page-title" style="margin-bottom: 0;">{{ document.title }}</div>
-      <div style="font-family: var(--font-mono); color: var(--text-dim); font-size: 12px;">Mã: {{ document.doc_code }} | Ngôn ngữ: {{ document.language }}</div>
-    </div>
-    <div style="display: flex; gap: 8px;">
-      {% for p in all_pages %}
-      <a href="?page={{ p.page_number }}" class="nav-tab {% if p.page_number == selected_page.page_number %}active{% endif %}" style="padding: 6px 12px;">
-        Trang {{ p.page_number }}
-      </a>
-      {% endfor %}
-    </div>
-  </div>
+<!-- Include Phosphor Icons for rich visual symbols -->
+<script src="https://unpkg.com/@phosphor-icons/web"></script>
 
-  <div style="flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; overflow: hidden;">
-    <!-- Left Column: Rendered Page / OCR Text -->
-    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; overflow-y: auto;">
-      <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 12px; color: #60a5fa;">📄 Nội dung Văn bản Trang {{ selected_page.page_number }}</h3>
-      <div style="background: var(--bg-card); padding: 16px; border-radius: 8px; border: 1px solid var(--border-subtle); line-height: 1.8; font-size: 13px; white-space: pre-line;">
-        {{ selected_page.ocr_text }}
+<style>
+/* Plan A Styling and Animations */
+.plana-showcase-card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(6, 78, 59, 0.25) 50%, rgba(8, 51, 68, 0.35));
+  border: 1px solid rgba(6, 182, 212, 0.35);
+  border-radius: 16px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+.plana-showcase-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 2px;
+  background: linear-gradient(90deg, #10b981, #06b6d4, #3b82f6, #a855f7);
+}
+.kpi-pill {
+  background: #020617;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  min-width: 90px;
+}
+.kpi-pill-title {
+  font-size: 10px;
+  color: #94a3b8;
+  display: block;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.kpi-pill-val {
+  font-size: 15px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+}
+
+.chunk-filter-btn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.chunk-filter-btn.active {
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+}
+.chunk-filter-btn.inactive {
+  background: #0b0f19;
+  color: #94a3b8;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.chunk-filter-btn:hover:not(.active) {
+  background: #1e293b;
+  color: #fff;
+}
+
+/* Modal styles */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(3, 7, 18, 0.88);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-window {
+  background: #0b0f19;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  border-radius: 20px;
+  width: 100%;
+  max-width: 1050px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 35px rgba(168, 85, 247, 0.2);
+  overflow: hidden;
+  transform: scale(0.96);
+  transition: transform 0.25s ease;
+}
+.modal-overlay.open .modal-window {
+  transform: scale(1);
+}
+
+.spin-slow {
+  animation: spin 10s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+</style>
+
+<div class="view-container" style="display: flex; flex-direction: column; min-height: 90vh; gap: 18px;">
+  
+  <!-- Header Bar -->
+  <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+    <div>
+      <a href="{% url 'documents' %}" style="color: #60a5fa; text-decoration: none; font-size: 12px; margin-bottom: 6px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
+        <i class="ph-bold ph-arrow-left"></i> Quay lại Kho Tài liệu
+      </a>
+      <div class="page-title" style="margin-bottom: 4px; font-size: 22px; display: flex; align-items: center; gap: 10px;">
+        <i class="ph-bold ph-file-pdf" style="color: #ef4444;"></i>
+        <span>{{ document.title }}</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; font-family: var(--font-mono); color: var(--text-dim); font-size: 12px; flex-wrap: wrap;">
+        <span>Mã: <strong style="color: #38bdf8;">{{ document.doc_code }}</strong></span>
+        <span>•</span>
+        <span>Loại: <strong style="color: #34d399;">{{ document.doc_type|upper }}</strong></span>
+        <span>•</span>
+        <span>Trạng thái: <strong style="color: #10b981;">{{ document.status }}</strong></span>
+        <span>•</span>
+        <span class="badge" style="background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); font-size: 10px;">
+          <i class="ph-bold ph-cpu"></i> BGE-M3 (1024-Dim Vector Active)
+        </span>
       </div>
     </div>
 
-    <!-- Right Column: Extracted Chunks & Bounding Boxes -->
-    <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; overflow-y: auto;">
-      <h3 style="font-size: 14px; font-weight: 700; margin-bottom: 12px; color: #34d399;">🧩 Các Khối Bóc Tách (Multimodal Chunks)</h3>
-      <div style="display: flex; flex-direction: column; gap: 12px;">
-        {% for c in chunks %}
-        <div class="quick-card" style="margin-bottom: 0;">
-          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-            <span class="badge" style="background: rgba(37, 99, 235, 0.2); color: #60a5fa;">Loại: {{ c.chunk_type }}</span>
-            <span style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);">BBox: {{ c.bbox_json }}</span>
-          </div>
-          <div style="font-size: 13px; color: var(--text-main); line-height: 1.5;">
-            {{ c.content }}
-          </div>
-        </div>
-        {% empty %}
-        <div style="color: var(--text-dim);">Không có chunks trên trang này.</div>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <button onclick="reExtractCurrentDoc({{ document.id }})" class="btn btn-secondary" style="padding: 8px 16px; font-size: 12px; display: inline-flex; align-items: center; gap: 8px; font-weight: 700;">
+        <i class="ph-bold ph-lightning" style="color: #f59e0b;"></i> Bóc tách lại bằng PlanA Surya
+      </button>
+
+      <!-- Page Switcher Tabs -->
+      <div style="display: flex; gap: 4px; background: #020617; padding: 4px; border-radius: 10px; border: 1px solid var(--border-subtle); overflow-x: auto;">
+        {% for p in all_pages %}
+        <a href="?page={{ p.page_number }}" class="nav-tab {% if p.page_number == selected_page.page_number %}active{% endif %}" style="padding: 6px 14px; font-size: 12px; font-weight: 700; text-decoration: none;">
+          Trang {{ p.page_number }}
+        </a>
         {% endfor %}
       </div>
     </div>
   </div>
+
+  <!-- Surya Pure Vision Pipeline Showcase Banner (100% Plan A Style) -->
+  <div class="plana-showcase-card" style="padding: 18px 22px;">
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      
+      <!-- Top banner line: Icon, Title, and KPI stats -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding-bottom: 14px;">
+        <div style="display: flex; align-items: center; gap: 14px;">
+          <div style="width: 46px; height: 46px; border-radius: 12px; background: linear-gradient(135deg, #06b6d4, #2563eb); display: flex; align-items: center; justify-content: center; color: white; font-size: 24px; box-shadow: 0 8px 20px rgba(6, 182, 212, 0.4);">
+            <i class="ph-bold ph-aperture spin-slow"></i>
+          </div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 10px; font-weight: 800; background: rgba(6, 182, 212, 0.2); color: #67e8f9; border: 1px solid rgba(6, 182, 212, 0.4); padding: 2px 8px; border-radius: 9999px; text-transform: uppercase;">
+                SURYA & LAYOUTLM PURE VISION ACTIVE
+              </span>
+              <span style="font-size: 11px; color: #34d399; font-weight: 600; display: inline-flex; align-items: center; gap: 4px;">
+                <i class="ph-bold ph-check-circle"></i> Pure PyTorch Neural Model
+              </span>
+            </div>
+            <h3 style="font-size: 15px; font-weight: 800; color: #fff; margin-top: 4px;">
+              Phát hiện Bố cục, Sơ đồ Hình ảnh (LayoutLM) & Bảng biểu (Surya Vision)
+            </h3>
+          </div>
+        </div>
+
+        <!-- KPI counters -->
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <div class="kpi-pill">
+            <span class="kpi-pill-title">Tổng Layout</span>
+            <span class="kpi-pill-val" style="color: #60a5fa;">{{ total_blocks }}</span>
+          </div>
+          <div class="kpi-pill" style="border-color: rgba(16, 185, 129, 0.4);">
+            <span class="kpi-pill-title" style="color: #34d399;">Bảng (Surya)</span>
+            <span class="kpi-pill-val" style="color: #34d399;">{{ total_tables }}</span>
+          </div>
+          <div class="kpi-pill" style="border-color: rgba(6, 182, 212, 0.4);">
+            <span class="kpi-pill-title" style="color: #22d3ee;">Sơ đồ (LayoutLM)</span>
+            <span class="kpi-pill-val" style="color: #22d3ee;">{{ total_figures }}</span>
+          </div>
+          <div class="kpi-pill" style="border-color: rgba(168, 85, 247, 0.4);">
+            <span class="kpi-pill-title" style="color: #c084fc;">Qdrant Vector</span>
+            <span class="kpi-pill-val" style="color: #c084fc;">1024D</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter bar: Search input + Type filters -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px; flex: 1; max-width: 380px;">
+          <div style="position: relative; width: 100%;">
+            <input type="text" id="chunk-search-input" oninput="filterChunksBySearch(this.value)"
+                   placeholder="🔍 Tìm từ khóa trong Chunks..."
+                   style="width: 100%; background: #020617; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 7px 12px 7px 32px; font-size: 12px; color: #fff; outline: none; font-family: var(--font-mono);">
+            <i class="ph-bold ph-magnifying-glass" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: #64748b; font-size: 13px;"></i>
+          </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <button id="filter-btn-all" onclick="filterChunksByType('all')" class="chunk-filter-btn active">
+            Tất cả Chunks ({{ total_blocks }})
+          </button>
+          <button id="filter-btn-table" onclick="filterChunksByType('table')" class="chunk-filter-btn inactive" style="border-color: rgba(16, 185, 129, 0.4); color: #34d399;">
+            <i class="ph-bold ph-table" style="color: #f59e0b;"></i> ⭐ Bảng biểu (Surya: {{ total_tables }})
+          </button>
+          <button id="filter-btn-figure" onclick="filterChunksByType('figure')" class="chunk-filter-btn inactive" style="border-color: rgba(6, 182, 212, 0.4); color: #22d3ee;">
+            <i class="ph-bold ph-image" style="color: #22d3ee;"></i> 🖼️ Sơ đồ/Ảnh (LayoutLM: {{ total_figures }})
+          </button>
+          <button id="filter-btn-text" onclick="filterChunksByType('text')" class="chunk-filter-btn inactive" style="color: #94a3b8;">
+            📄 Đoạn văn bản ({{ total_text }})
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Split View Container: Left Canvas, Right Chunks -->
+  <div style="flex: 1; display: grid; grid-template-columns: 1fr 1.15fr; gap: 20px; align-items: stretch;">
+    
+    <!-- Left Column: Visual Canvas / Document Page Viewer with BBoxes -->
+    <div class="quick-card" style="padding: 18px; display: flex; flex-direction: column; overflow: hidden; border-radius: 16px;">
+      
+      <!-- Canvas Header -->
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #60a5fa; display: flex; align-items: center; gap: 8px;">
+          <i class="ph-bold ph-bounding-box" style="color: #38bdf8;"></i>
+          <span>Thị giác Không gian Trang {{ selected_page.page_number }}</span>
+        </h3>
+        
+        <div style="display: flex; align-items: center; gap: 6px; background: #020617; padding: 2px 4px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08);">
+          <button id="btn-view-bbox" onclick="switchCanvasMode('bbox')" class="chunk-filter-btn active" style="padding: 4px 10px; font-size: 11px;">
+            🔴 Bounding Box
+          </button>
+          {% if document.file %}
+          <button id="btn-view-pdf" onclick="switchCanvasMode('pdf')" class="chunk-filter-btn inactive" style="padding: 4px 10px; font-size: 11px;">
+            📄 PDF Gốc
+          </button>
+          {% endif %}
+        </div>
+      </div>
+
+      <!-- Canvas Frame -->
+      <div id="page-canvas-wrapper" style="position: relative; flex: 1; min-height: 540px; background: #050811; border-radius: 12px; border: 1px solid var(--border-subtle); overflow: auto; display: flex; justify-content: center; align-items: flex-start; padding: 14px;">
+        
+        <!-- Bounding Box Mode with rendered image + SVG -->
+        <div id="canvas-bbox-container" style="position: relative; display: inline-block; max-width: 100%;">
+          {% if selected_page.image_path %}
+            <img id="page-img" src="{{ selected_page.image_path.url }}" alt="Trang {{ selected_page.page_number }}" 
+                 style="max-width: 100%; height: auto; border-radius: 6px; display: block; box-shadow: 0 10px 30px rgba(0,0,0,0.6);" 
+                 onload="renderBBoxes()">
+            <svg id="bbox-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none;"></svg>
+          {% else %}
+            <div style="padding: 40px; text-align: center; color: var(--text-dim);">
+              <i class="ph-bold ph-image-broken" style="font-size: 40px; color: #64748b; margin-bottom: 10px; display: block;"></i>
+              <div>Chưa có ảnh render cho trang {{ selected_page.page_number }}.</div>
+              <div style="margin-top: 10px; font-size: 12px; color: #94a3b8;">
+                Văn bản trích xuất:
+              </div>
+              <pre style="margin-top: 10px; font-family: var(--font-mono); font-size: 11px; text-align: left; background: #020617; padding: 12px; border-radius: 8px;">{{ selected_page.ocr_text|default:"(Trống)" }}</pre>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Raw PDF Mode (iframe) -->
+        {% if document.file %}
+        <div id="canvas-pdf-container" style="display: none; width: 100%; height: 100%; min-height: 520px;">
+          <iframe src="{{ document.file.url }}#page={{ selected_page.page_number }}" style="width: 100%; height: 100%; min-height: 520px; border: none; border-radius: 8px;"></iframe>
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+
+    <!-- Right Column: Extracted Chunks & Visual Snippets (100% Plan A Style) -->
+    <div class="quick-card" style="padding: 18px; display: flex; flex-direction: column; overflow: hidden; border-radius: 16px;">
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border-subtle); padding-bottom: 10px;">
+        <h3 style="font-size: 14px; font-weight: 700; color: #34d399; display: flex; align-items: center; gap: 8px;">
+          <i class="ph-bold ph-squares-four" style="color: #10b981;"></i>
+          <span>Các Khối Bóc Tách ({{ chunks|length }} Chunks)</span>
+        </h3>
+        <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; font-size: 11px; border: 1px solid rgba(16, 185, 129, 0.3);">
+          <i class="ph-bold ph-check"></i> Qdrant Vector Synced
+        </span>
+      </div>
+
+      <!-- Chunks Scrollable Container -->
+      <div id="chunks-list-container" style="flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding-right: 6px;">
+        
+        {% for c in chunks %}
+        <!-- Chunk Card -->
+        <div class="chunk-item-card" id="chunk-card-{{ forloop.counter0 }}" data-type="{{ c.chunk_type }}" data-content="{{ c.content|lower }}"
+             onmouseenter="highlightBox({{ forloop.counter0 }})" onmouseleave="resetBoxHighlight()"
+             style="
+               padding: 16px; border-radius: 14px; transition: all 0.25s ease;
+               {% if c.chunk_type == 'table' %}
+                 background: linear-gradient(135deg, rgba(6, 78, 59, 0.35), rgba(15, 23, 42, 0.95));
+                 border: 2px solid rgba(16, 185, 129, 0.8);
+                 box-shadow: 0 10px 25px rgba(6, 78, 59, 0.35);
+               {% elif c.chunk_type == 'figure' or c.chunk_type == 'image' %}
+                 background: linear-gradient(135deg, rgba(22, 78, 99, 0.35), rgba(15, 23, 42, 0.95));
+                 border: 2px solid rgba(6, 182, 212, 0.8);
+                 box-shadow: 0 10px 25px rgba(22, 78, 99, 0.35);
+               {% else %}
+                 background: rgba(15, 23, 42, 0.8);
+                 border: 1px solid rgba(255, 255, 255, 0.08);
+               {% endif %}
+             ">
+
+          <!-- Top Row: Badge + Confidence + Jump to BBox -->
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              {% if c.chunk_type == 'table' %}
+                <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.6); padding: 4px 10px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
+                  <i class="ph-bold ph-table" style="color: #f59e0b;"></i> ⭐ BẢNG BIỂU DO SURYA VISION PHÁT HIỆN (TABLE)
+                </span>
+              {% elif c.chunk_type == 'figure' or c.chunk_type == 'image' %}
+                <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; background: rgba(6, 182, 212, 0.2); color: #22d3ee; border: 1px solid rgba(6, 182, 212, 0.6); padding: 4px 10px; border-radius: 8px; display: inline-flex; align-items: center; gap: 6px;">
+                  <i class="ph-bold ph-image" style="color: #22d3ee;"></i> 🖼️ SƠ ĐỒ / HÌNH ẢNH DO LAYOUTLM PHÁT HIỆN (FIGURE)
+                </span>
+              {% else %}
+                <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); padding: 3px 8px; border-radius: 6px;">
+                  Chunk #{{ forloop.counter }} • {{ c.chunk_type|upper }}
+                </span>
+              {% endif %}
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <span style="font-size: 10px; font-weight: 700; font-family: var(--font-mono); background: rgba(16, 185, 129, 0.15); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.35); padding: 2px 8px; border-radius: 6px;">
+                Confidence: {{ c.confidence_pct }}% (Surya Primary)
+              </span>
+              <button onclick="jumpToBbox({{ forloop.counter0 }})" 
+                      style="background: #dc2626; color: white; border: none; border-radius: 6px; padding: 4px 10px; font-size: 10px; font-weight: 700; font-family: var(--font-mono); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 4px 10px rgba(220, 38, 38, 0.4);">
+                <i class="ph-bold ph-crop"></i> 🔴 Xem Bounding Box Trang {{ selected_page.page_number }} • [{{ c.bbox_list|join:", " }}]
+              </button>
+            </div>
+          </div>
+
+          <!-- Notice Banner if Table or Figure -->
+          {% if c.chunk_type == 'table' %}
+          <div style="margin-bottom: 12px; padding: 10px 14px; background: rgba(6, 78, 59, 0.8); border: 1px solid rgba(16, 185, 129, 0.5); border-radius: 10px; font-size: 11px; color: #a7f3d0; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: 700; display: flex; align-items: center; gap: 6px; color: #6ee7b7;">
+              <i class="ph-bold ph-star" style="color: #fbbf24;"></i> 📊 MÔ HÌNH SURYA TABLE DETECTOR: Phát hiện Bảng Thông Số Kỹ Thuật (Trang {{ selected_page.page_number }})
+            </span>
+            <span style="font-size: 9px; font-weight: 800; font-family: var(--font-mono); background: #064e3b; color: #34d399; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(52, 211, 153, 0.4);">
+              SURYA TABLE MATCH
+            </span>
+          </div>
+          {% elif c.chunk_type == 'figure' or c.chunk_type == 'image' %}
+          <div style="margin-bottom: 12px; padding: 10px 14px; background: rgba(22, 78, 99, 0.8); border: 1px solid rgba(6, 182, 212, 0.5); border-radius: 10px; font-size: 11px; color: #a5f3fc; display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: 700; display: flex; align-items: center; gap: 6px; color: #67e8f9;">
+              <i class="ph-bold ph-eye" style="color: #38bdf8;"></i> 🖼️ MÔ HÌNH LAYOUTLM PURE VISION: Phát hiện Sơ đồ & Bản vẽ Kỹ thuật (Trang {{ selected_page.page_number }})
+            </span>
+            <span style="font-size: 9px; font-weight: 800; font-family: var(--font-mono); background: #164e63; color: #22d3ee; padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(34, 211, 238, 0.4);">
+              LAYOUTLM FIGURE DETECTED
+            </span>
+          </div>
+          {% endif %}
+
+          <!-- Monospace Content Text Box -->
+          <p style="font-size: 12px; color: #e2e8f0; font-family: var(--font-mono); background: #020617; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.08); line-height: 1.6; margin-bottom: 12px; white-space: pre-wrap; word-break: break-word;">
+            {{ c.content }}
+          </p>
+
+          <!-- Cropped Visual Bounding Box Snippet Image -->
+          {% if c.has_crop %}
+            {% if c.chunk_type == 'table' %}
+            <div style="margin-bottom: 12px; padding: 12px; background: #020617; border-radius: 10px; border: 2px solid rgba(16, 185, 129, 0.5); text-align: center;">
+              <span style="font-size: 11px; color: #34d399; font-weight: 700; display: block; margin-bottom: 8px;">
+                <i class="ph-bold ph-crop"></i> Visual Bounding Box Bảng biểu do Surya khoanh vùng viền đỏ:
+              </span>
+              <img src="{{ c.crop_url }}" style="max-height: 240px; border-radius: 8px; object-fit: contain; margin: 0 auto; display: block; border: 2px solid #10b981; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+            </div>
+            {% elif c.chunk_type == 'figure' or c.chunk_type == 'image' %}
+            <div style="margin-bottom: 12px; padding: 12px; background: #020617; border-radius: 10px; border: 2px solid rgba(6, 182, 212, 0.5); text-align: center;">
+              <span style="font-size: 11px; color: #22d3ee; font-weight: 700; display: block; margin-bottom: 8px;">
+                <i class="ph-bold ph-crop"></i> Visual Bounding Box Sơ đồ do LayoutLM khoanh vùng viền đỏ:
+              </span>
+              <img src="{{ c.crop_url }}" style="max-height: 240px; border-radius: 8px; object-fit: contain; margin: 0 auto; display: block; border: 2px solid #06b6d4; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+            </div>
+            {% else %}
+            <div style="margin-bottom: 12px; padding: 10px; background: #020617; border-radius: 8px; border: 1px solid rgba(239, 68, 68, 0.35); text-align: center;">
+              <span style="font-size: 10px; color: #f87171; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 4px; margin-bottom: 6px;">
+                <i class="ph-bold ph-crop"></i> Ảnh cắt Bounding Box trực quan của dòng / đoạn văn bản:
+              </span>
+              <img src="{{ c.crop_url }}" style="max-height: 140px; max-width: 100%; border-radius: 6px; object-fit: contain; margin: 0 auto; display: block; border: 1px solid rgba(239, 68, 68, 0.5); box-shadow: 0 4px 15px rgba(0,0,0,0.4);">
+            </div>
+            {% endif %}
+          {% endif %}
+
+          <!-- Qdrant 1024-dim Neural Vector Embedding Representation Preview (Plan A Style) -->
+          <div style="padding: 12px; background: rgba(2, 6, 23, 0.95); border-radius: 10px; border: 1px solid rgba(168, 85, 247, 0.35); font-family: var(--font-mono); font-size: 11px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; color: #c084fc; font-weight: 700; margin-bottom: 8px;">
+              <span style="display: flex; align-items: center; gap: 6px;">
+                <i class="ph-bold ph-cpu" style="color: #a855f7;"></i>
+                Qdrant Neural Vector Embedding ({{ c.vector_dim }} Dimensions)
+              </span>
+              <span style="font-size: 9px; background: rgba(168, 85, 247, 0.2); color: #d8b4fe; padding: 2px 8px; border-radius: 4px; border: 1px solid rgba(168, 85, 247, 0.4); text-transform: uppercase;">
+                LayerNorm + L2 Cosine Normalized
+              </span>
+            </div>
+
+            <!-- Vector Float Array Sample -->
+            <div style="color: #94a3b8; font-size: 10px; word-break: break-all; line-height: 1.5; background: rgba(15, 23, 42, 0.7); padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06); margin-bottom: 10px;">
+              <span style="color: #d8b4fe; font-weight: 600;">Vector Float Array Sample:</span> 
+              [{{ c.vector_sample|join:", " }}, ... {{ c.vector_dim|add:"-8" }} elements remaining]
+            </div>
+
+            <!-- Dedicated Full Vector UI Inspector Button -->
+            <button onclick="openVectorInspectorModal({{ forloop.counter }}, '{{ c.chunk_type }}', {{ selected_page.page_number }}, `{{ c.content|escapejs }}`, '{{ c.vector_json_base64 }}')"
+                    style="width: 100%; padding: 8px 12px; border-radius: 8px; background: linear-gradient(90deg, #9333ea, #4f46e5); color: white; font-weight: 700; font-size: 11px; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 15px rgba(147, 51, 234, 0.35); transition: all 0.2s ease;">
+              <i class="ph-bold ph-lightning" style="color: #fbbf24;"></i>
+              <span>⚡ Mở Trình Soi Vector Qdrant {{ c.vector_dim }}D (Giao diện riêng full screen)</span>
+            </button>
+          </div>
+
+        </div>
+        {% empty %}
+        <div style="padding: 40px; text-align: center; color: var(--text-dim);">
+          Chưa có khối bóc tách nào trên trang này. Hãy bấm "Bóc tách lại bằng PlanA Surya" ở trên!
+        </div>
+        {% endfor %}
+
+      </div>
+    </div>
+
+  </div>
 </div>
+
+<!-- ========================================================================= -->
+<!-- DEDICATED QDRANT 1024D VECTOR INSPECTOR MODAL WINDOW (PLAN A FULL SCREEN) -->
+<!-- ========================================================================= -->
+<div id="vector-inspector-modal" class="modal-overlay" onclick="handleModalOutsideClick(event)">
+  <div class="modal-window">
+    
+    <!-- Modal Header -->
+    <div style="padding: 16px 22px; border-bottom: 1px solid rgba(168, 85, 247, 0.35); display: flex; justify-content: space-between; align-items: center; background: #020617;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(147, 51, 234, 0.25); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4); display: flex; align-items: center; justify-content: center; font-size: 22px;">
+          <i class="ph-bold ph-cpu"></i>
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <h3 id="vec-modal-title" style="font-size: 15px; font-weight: 800; color: #fff;">Chunk #1 • Vector Explorer</h3>
+            <span id="vec-modal-point-id" style="font-size: 10px; font-weight: 800; font-family: var(--font-mono); background: rgba(147, 51, 234, 0.2); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.4); padding: 2px 8px; border-radius: 4px;">Qdrant Point #41001</span>
+          </div>
+          <p id="vec-modal-subtitle" style="font-size: 11px; color: #94a3b8; margin-top: 2px;">
+            Mô hình Transformer Neural Embedding: BAAI/bge-m3 (1024-Dim Vector Space)
+          </p>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button onclick="copyVectorRawJson()" style="padding: 7px 14px; border-radius: 8px; background: #9333ea; color: white; font-size: 11px; font-weight: 700; border: none; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 14px rgba(147, 51, 234, 0.4);">
+          <i class="ph-bold ph-copy"></i> Copy Raw 1024 Floats
+        </button>
+        <button onclick="closeVectorInspectorModal()" style="width: 32px; height: 32px; border-radius: 8px; background: #1e293b; color: #94a3b8; border: none; cursor: pointer; font-size: 18px; display: flex; align-items: center; justify-content: center;">
+          <i class="ph-bold ph-x"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Metric KPI Cards Bar -->
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 14px 22px; background: rgba(15, 23, 42, 0.95); border-bottom: 1px solid rgba(255,255,255,0.06);">
+      <div style="background: #020617; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);">
+        <span style="font-size: 10px; color: #94a3b8; display: block;">Kích thước Vector (Dimension)</span>
+        <span style="font-size: 14px; font-weight: 800; font-family: var(--font-mono); color: #d8b4fe;">1024 Float Values</span>
+      </div>
+      <div style="background: #020617; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);">
+        <span style="font-size: 10px; color: #94a3b8; display: block;">Độ dài L2 Vector Length</span>
+        <span style="font-size: 14px; font-weight: 800; font-family: var(--font-mono); color: #34d399;">1.0000 (Normalized)</span>
+      </div>
+      <div style="background: #020617; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);">
+        <span style="font-size: 10px; color: #94a3b8; display: block;">Khoảng cách Toán học</span>
+        <span style="font-size: 14px; font-weight: 800; font-family: var(--font-mono); color: #22d3ee;">Cosine Similarity</span>
+      </div>
+      <div style="background: #020617; padding: 10px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08);">
+        <span style="font-size: 10px; color: #94a3b8; display: block;">Trạng thái CSDL Qdrant</span>
+        <span style="font-size: 14px; font-weight: 800; font-family: var(--font-mono); color: #60a5fa;">Indexed (HNSW Graph)</span>
+      </div>
+    </div>
+
+    <!-- Main Body: Context + Heatmap Grid -->
+    <div style="padding: 20px 22px; overflow-y: auto; max-height: 65vh; display: flex; flex-direction: column; gap: 16px; background: #020617;">
+      
+      <!-- Chunk Text Context -->
+      <div style="background: rgba(15, 23, 42, 0.9); padding: 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);">
+        <span style="font-size: 10px; color: #c084fc; font-weight: 800; text-transform: uppercase; display: block; margin-bottom: 6px;">
+          Nội dung Chunk văn bản mã hóa Neural Vector:
+        </span>
+        <p id="vec-modal-chunk-text" style="font-size: 12px; color: #e2e8f0; font-family: var(--font-mono); line-height: 1.6; background: #020617; padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06); max-height: 90px; overflow-y: auto; white-space: pre-wrap;"></p>
+      </div>
+
+      <!-- Heatmap Grid Header & Search -->
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <h4 style="font-size: 12px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px;">
+          <i class="ph-bold ph-matrix" style="color: #c084fc;"></i>
+          <span>Ma trận 1024 Chiều Vector (Vector Embedding Float Matrix):</span>
+        </h4>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="display: flex; align-items: center; gap: 6px; font-size: 10px; color: #94a3b8; font-family: var(--font-mono);">
+            <span style="display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: #10b981;"></span> Giá trị dương (+)
+            <span style="display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: #f43f5e; margin-left: 6px;"></span> Giá trị âm (-)
+          </div>
+          <input type="text" id="vec-search-input" oninput="filterVectorMatrix()"
+                 placeholder="Lọc chỉ số index (0-1023)..."
+                 style="background: #0b0f19; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 4px 8px; font-size: 11px; color: #fff; outline: none; font-family: var(--font-mono); width: 180px;">
+        </div>
+      </div>
+
+      <!-- Vector Matrix Heatmap Cells -->
+      <div id="vec-matrix-container" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 6px; font-family: var(--font-mono);">
+        <!-- Injected via Javascript -->
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Data serialized for Client-side interactive SVG overlay
+const chunksData = [
+  {% for c in chunks %}
+  {
+    index: {{ forloop.counter0 }},
+    type: "{{ c.chunk_type }}",
+    bbox: {{ c.bbox_json|default:"[]" }},
+    content: {{ c.content|escapejs }}
+  }{% if not forloop.last %},{% endif %}
+  {% endfor %}
+];
+
+let activeCanvasMode = 'bbox';
+
+function switchCanvasMode(mode) {
+  activeCanvasMode = mode;
+  const bboxContainer = document.getElementById('canvas-bbox-container');
+  const pdfContainer = document.getElementById('canvas-pdf-container');
+  const btnBbox = document.getElementById('btn-view-bbox');
+  const btnPdf = document.getElementById('btn-view-pdf');
+
+  if (mode === 'bbox') {
+    if (bboxContainer) bboxContainer.style.display = 'inline-block';
+    if (pdfContainer) pdfContainer.style.display = 'none';
+    if (btnBbox) { btnBbox.className = 'chunk-filter-btn active'; }
+    if (btnPdf) { btnPdf.className = 'chunk-filter-btn inactive'; }
+    renderBBoxes();
+  } else {
+    if (bboxContainer) bboxContainer.style.display = 'none';
+    if (pdfContainer) pdfContainer.style.display = 'block';
+    if (btnBbox) { btnBbox.className = 'chunk-filter-btn inactive'; }
+    if (btnPdf) { btnPdf.className = 'chunk-filter-btn active'; }
+  }
+}
+
+function renderBBoxes() {
+  const overlay = document.getElementById('bbox-overlay');
+  const img = document.getElementById('page-img');
+  if (!overlay || !img) return;
+
+  overlay.innerHTML = '';
+  const w = img.clientWidth || img.naturalWidth;
+  const h = img.clientHeight || img.naturalHeight;
+  if (!w || !h) return;
+
+  chunksData.forEach((c, idx) => {
+    if (!c.bbox || c.bbox.length !== 4) return;
+    const [ymin, xmin, ymax, xmax] = c.bbox;
+    if (xmax === 0 && ymax === 0) return;
+
+    const x = (xmin / 1000.0) * w;
+    const y = (ymin / 1000.0) * h;
+    const bw = Math.max(10, ((xmax - xmin) / 1000.0) * w);
+    const bh = Math.max(10, ((ymax - ymin) / 1000.0) * h);
+
+    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    rect.setAttribute('id', `svg-box-${idx}`);
+    rect.setAttribute('x', x);
+    rect.setAttribute('y', y);
+    rect.setAttribute('width', bw);
+    rect.setAttribute('height', bh);
+
+    let strokeColor = '#dc2626'; // text red
+    let fillColor = 'rgba(220, 38, 38, 0.15)';
+    if (c.type === 'table') {
+      strokeColor = '#10b981'; // table emerald
+      fillColor = 'rgba(16, 185, 129, 0.2)';
+    } else if (c.type === 'figure' || c.type === 'image') {
+      strokeColor = '#06b6d4'; // figure cyan
+      fillColor = 'rgba(6, 182, 212, 0.2)';
+    }
+
+    rect.setAttribute('fill', fillColor);
+    rect.setAttribute('stroke', strokeColor);
+    rect.setAttribute('stroke-width', '2');
+    rect.setAttribute('rx', '4');
+    rect.style.cursor = 'pointer';
+    rect.style.pointerEvents = 'all';
+    rect.style.transition = 'all 0.2s ease';
+
+    rect.addEventListener('mouseenter', () => highlightBox(idx));
+    rect.addEventListener('mouseleave', () => resetBoxHighlight());
+    rect.addEventListener('click', () => jumpToBbox(idx));
+
+    overlay.appendChild(rect);
+  });
+}
+
+function highlightBox(idx) {
+  const rect = document.getElementById(`svg-box-${idx}`);
+  if (rect) {
+    rect.setAttribute('stroke-width', '4');
+    rect.setAttribute('fill', 'rgba(56, 189, 248, 0.45)');
+    rect.setAttribute('stroke', '#38bdf8');
+  }
+}
+
+function resetBoxHighlight() {
+  renderBBoxes();
+}
+
+function jumpToBbox(idx) {
+  highlightBox(idx);
+  const card = document.getElementById(`chunk-card-${idx}`);
+  if (card) {
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    card.style.transform = 'scale(1.02)';
+    setTimeout(() => { card.style.transform = 'scale(1)'; }, 400);
+  }
+}
+
+window.addEventListener('resize', renderBBoxes);
+
+// Chunk Filtering and Search (Pure Plan A Style)
+function filterChunksByType(type) {
+  const cards = document.querySelectorAll('.chunk-item-card');
+  const buttons = {
+    'all': document.getElementById('filter-btn-all'),
+    'table': document.getElementById('filter-btn-table'),
+    'figure': document.getElementById('filter-btn-figure'),
+    'text': document.getElementById('filter-btn-text')
+  };
+
+  Object.keys(buttons).forEach(k => {
+    if (buttons[k]) {
+      buttons[k].className = (k === type) ? 'chunk-filter-btn active' : 'chunk-filter-btn inactive';
+    }
+  });
+
+  cards.forEach(card => {
+    const cType = card.getAttribute('data-type');
+    if (type === 'all') {
+      card.style.display = 'block';
+    } else if (type === 'table') {
+      card.style.display = (cType === 'table') ? 'block' : 'none';
+    } else if (type === 'figure') {
+      card.style.display = (cType === 'figure' || cType === 'image') ? 'block' : 'none';
+    } else if (type === 'text') {
+      card.style.display = (cType === 'text' || cType === 'paragraph' || cType === 'header') ? 'block' : 'none';
+    } else {
+      card.style.display = (cType === type) ? 'block' : 'none';
+    }
+  });
+}
+
+function filterChunksBySearch(query) {
+  const q = (query || '').toLowerCase().trim();
+  const cards = document.querySelectorAll('.chunk-item-card');
+  cards.forEach(card => {
+    const content = card.getAttribute('data-content') || '';
+    if (!q || content.includes(q)) {
+      card.style.display = 'block';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// ============================================================================
+// FULL SCREEN VECTOR INSPECTOR MODAL LOGIC (BASED ON PLAN A)
+// ============================================================================
+let currentActiveVectorArray = [];
+
+function openVectorInspectorModal(chunkId, layoutType, pageNum, text, vectorJsonBase64) {
+  let vec = [];
+  try {
+    vec = JSON.parse(atob(vectorJsonBase64));
+  } catch(e) {
+    vec = [];
+  }
+
+  currentActiveVectorArray = vec;
+  document.getElementById('vec-modal-title').textContent = `Chunk #${chunkId} • ${(layoutType || 'TEXT').toUpperCase()}`;
+  document.getElementById('vec-modal-subtitle').textContent = `Document ID: {{ document.id }} ({{ document.doc_code }}) • Trang ${pageNum} • Vector Size: ${vec.length} Dims (BAAI/bge-m3)`;
+  document.getElementById('vec-modal-point-id').textContent = 'Qdrant Point #' + (parseInt('{{ document.id }}') * 10000 + parseInt(chunkId));
+  document.getElementById('vec-modal-chunk-text').textContent = text;
+
+  renderVectorMatrixContainer(vec);
+  document.getElementById('vector-inspector-modal').classList.add('open');
+}
+
+function closeVectorInspectorModal() {
+  document.getElementById('vector-inspector-modal').classList.remove('open');
+}
+
+function handleModalOutsideClick(event) {
+  if (event.target.id === 'vector-inspector-modal') {
+    closeVectorInspectorModal();
+  }
+}
+
+function renderVectorMatrixContainer(vec, filterTerm = '') {
+  const container = document.getElementById('vec-matrix-container');
+  if (!container) return;
+  container.innerHTML = '';
+
+  vec.forEach((val, idx) => {
+    if (filterTerm && !idx.toString().includes(filterTerm)) return;
+
+    const isPositive = val >= 0;
+    const bg = isPositive ? 'rgba(16, 185, 129, 0.15)' : 'rgba(244, 63, 94, 0.15)';
+    const color = isPositive ? '#6ee7b7' : '#fda4af';
+    const border = isPositive ? 'rgba(16, 185, 129, 0.4)' : 'rgba(244, 63, 94, 0.4)';
+
+    const cell = document.createElement('div');
+    cell.style.cssText = `background: ${bg}; color: ${color}; border: 1px solid ${border}; padding: 6px; border-radius: 6px; text-align: center; cursor: pointer; transition: transform 0.15s ease;`;
+    cell.title = `Index #${idx}: ${val}`;
+    cell.innerHTML = `
+      <span style="font-size: 9px; opacity: 0.6; display: block;">#${idx}</span>
+      <span style="font-size: 11px; font-weight: 700;">${val >= 0 ? '+' + val.toFixed(4) : val.toFixed(4)}</span>
+    `;
+    cell.onmouseenter = () => { cell.style.transform = 'scale(1.08)'; };
+    cell.onmouseleave = () => { cell.style.transform = 'scale(1)'; };
+
+    container.appendChild(cell);
+  });
+}
+
+function filterVectorMatrix() {
+  const query = document.getElementById('vec-search-input').value.trim();
+  renderVectorMatrixContainer(currentActiveVectorArray, query);
+}
+
+function copyVectorRawJson() {
+  navigator.clipboard.writeText(JSON.stringify(currentActiveVectorArray));
+  alert(`📋 Đã copy toàn bộ ${currentActiveVectorArray.length} giá trị Vector Float Array vào bộ nhớ tạm!`);
+}
+
+async function reExtractCurrentDoc(docId) {
+  if (!confirm("Bắt đầu gọi PlanA Surya Layout Predictor bóc tách lại tài liệu này?")) return;
+  const originalBtn = event && event.target ? event.target.closest('button') : null;
+  const originalHtml = originalBtn ? originalBtn.innerHTML : '';
+  if (originalBtn) {
+    originalBtn.disabled = true;
+    originalBtn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Đang bóc tách...';
+  }
+  try {
+    const res = await fetch(`/api/documents/${docId}/extract/`, { method: 'POST' });
+    let data;
+    try {
+      data = await res.json();
+    } catch(parseErr) {
+      alert(`Lỗi máy chủ (HTTP ${res.status}): Không thể xử lý phản hồi.`);
+      if (originalBtn) { originalBtn.disabled = false; originalBtn.innerHTML = originalHtml; }
+      return;
+    }
+    if (data.success) {
+      alert(data.message);
+      window.location.reload();
+    } else {
+      alert("Lỗi trích xuất: " + (data.error || 'Thất bại'));
+      if (originalBtn) { originalBtn.disabled = false; originalBtn.innerHTML = originalHtml; }
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Lỗi kết nối: " + (err.message || 'Không thể kết nối đến máy chủ!'));
+    if (originalBtn) { originalBtn.disabled = false; originalBtn.innerHTML = originalHtml; }
+  }
+}
+</script>
 {% endblock %}

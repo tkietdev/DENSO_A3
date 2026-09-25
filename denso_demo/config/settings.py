@@ -1,14 +1,24 @@
 import os
+import sys
 from pathlib import Path
-from dotenv import load_dotenv
-
 BASE_DIR = Path(__file__).resolve().parent.parent
+os.environ.setdefault('HF_HOME', r'D:\hf_cache')
+os.environ['HF_DEACTIVATE_ASYNC_LOAD'] = '1'
+os.environ['TOKENIZERS_PARALLELISM'] = 'false'
 
-# Nạp .env từ PlanAProject hoặc từ thư mục gốc
-for env_cand in [BASE_DIR / ".env", BASE_DIR.parent / "PlanAProject" / ".env", BASE_DIR.parent / ".env"]:
-    if env_cand.exists():
-        load_dotenv(env_cand)
-        break
+# Connect PlanAProject module namespace directly
+PLANA_DIR = BASE_DIR.parent / 'PlanAProject'
+if PLANA_DIR.exists() and str(PLANA_DIR) not in sys.path:
+    sys.path.insert(0, str(PLANA_DIR))
+
+try:
+    from dotenv import load_dotenv
+    for env_cand in [BASE_DIR / ".env", PLANA_DIR / ".env", BASE_DIR.parent / ".env"]:
+        if env_cand.exists():
+            load_dotenv(env_cand)
+            break
+except ImportError:
+    pass
 
 SECRET_KEY = os.getenv('SECRET_KEY', 'django-insecure-denso-hackathon-winning-secret-key-2026')
 DEBUG = True

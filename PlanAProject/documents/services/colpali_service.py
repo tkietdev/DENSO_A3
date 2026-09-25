@@ -47,7 +47,6 @@ class ColPaliVisualIndexer:
                 coll_info = self.client.get_collection(self.COLLECTION_NAME)
                 vec_size = coll_info.config.params.vectors.size
                 is_multivec = bool(getattr(coll_info.config.params.vectors, 'multivector_config', None))
-                # Nếu collection cũ chưa phải là Multi-Vector 128 chiều của ColPali -> Tái tạo
                 if vec_size != self.VECTOR_DIM or not is_multivec:
                     print(f"[ColPali] Recreating Collection to ColPali Multi-Vector 128-dim (MaxSim)...")
                     self.client.delete_collection(self.COLLECTION_NAME)
@@ -68,12 +67,39 @@ class ColPaliVisualIndexer:
         except Exception as e:
             print("[ColPali Collection Error]", str(e))
 
+    def check_health(self) -> bool:
+        """
+        Kiểm tra trạng thái ColPali Engine (Kaggle).
+        Trả về True nếu ColPali đang hoạt động bình thường, False nếu offline.
+        """
+        if not self.colpali_base_url:
+            return False
+        headers = {"ngrok-skip-browser-warning": "true"}
+        for ep, method in [("/health", "GET"), ("/docs", "GET"), ("/embed_query", "POST")]:
+            try:
+                if method == "POST":
+                    r = requests.post(f"{self.colpali_base_url}{ep}", json={"query": "ping"}, headers=headers, timeout=4.0)
+                else:
+                    r = requests.get(f"{self.colpali_base_url}{ep}", headers=headers, timeout=4.0)
+                if r.status_code == 200:
+                    return True
+            except Exception:
+                continue
+        return False
+
     def index_document_colpali(self, doc_file) -> Dict[str, Any]:
         """
         Nạp ảnh trang tài liệu lên ColPali Engine (Kaggle) -> Nhận về 1024 Multi-Vectors -> Lưu vào Qdrant
+        Nếu ColPali offline (ngrok hết hạn/chưa bật): Ghi log thông báo và tiếp tục, không chặn luồng Surya.
         """
-        if not self.colpali_base_url:
-            raise ConnectionError("Chưa cấu hình COLPALI_BASE_URL trong file .env! Hãy khởi động ColPali trên Kaggle.")
+        if not self.check_health():
+            print("[ColPali Notice] ColPali VLM Engine dang offline (ngrok het han/chua bat). Bo qua buoc Visual Multi-Vector, khong chan luong Surya.")
+            return {
+                "doc_id": getattr(doc_file, 'id', 0),
+                "total_pages": 0,
+                "indexed_pages": 0,
+                "status": "skipped"
+            }
 
         file_path = doc_file.file.path
         doc_id = doc_file.id
@@ -85,15 +111,15 @@ class ColPaliVisualIndexer:
         elif category == 'image':
             pages_data = [{
                 'page_number': 1,
-                'image_url': doc_file.file.url if doc_file.file else "",
+                'image_url': doc_file.file.url if getattr(doc_file, 'file', None) else "",
                 'image_path': file_path
             }]
+        elif category in ['docx', 'doc']:
+            pages_data = self._render_docx_pages(file_path, doc_id)
+        elif category in ['xlsx', 'xls', 'csv']:
+            pages_data = self._render_excel_pages(file_path, doc_id)
         else:
-            pages_data = [{
-                'page_number': 1,
-                'image_url': doc_file.file.url if doc_file.file else "",
-                'image_path': file_path
-            }]
+            pages_data = self._render_text_pages(file_path, doc_id)
 
         points = []
         headers = {"ngrok-skip-browser-warning": "true"}
@@ -144,10 +170,14 @@ class ColPaliVisualIndexer:
 
         if points and self.client:
             try:
-                self.client.upsert(
-                    collection_name=self.COLLECTION_NAME,
-                    points=points
-                )
+                # Phân mảnh batch tối đa 5 trang / lần gửi để không vượt ngưỡng 32MB JSON payload của Qdrant
+                BATCH_SIZE = 5
+                for b_idx in range(0, len(points), BATCH_SIZE):
+                    sub_batch = points[b_idx:b_idx + BATCH_SIZE]
+                    self.client.upsert(
+                        collection_name=self.COLLECTION_NAME,
+                        points=sub_batch
+                    )
             except Exception as e:
                 print("[ColPali Upsert Error]", str(e))
 
@@ -157,41 +187,101 @@ class ColPaliVisualIndexer:
             "indexed_pages": len(points)
         }
 
+    @staticmethod
+    def _setup_page_font(page):
+        fontfile = "C:/Windows/Fonts/arial.ttf" if os.path.exists("C:/Windows/Fonts/arial.ttf") else None
+        if fontfile:
+            try:
+                page.insert_font(fontname="arial_uni", fontfile=fontfile)
+                return "arial_uni"
+            except Exception:
+                pass
+        return "helv"
+
     def _render_pdf_pages(self, file_path: str, doc_id: int) -> List[Dict[str, Any]]:
         pages = []
         try:
             import fitz
-            pdf_doc = fitz.open(file_path)
+            try:
+                pdf_doc = fitz.open(file_path)
+            except Exception:
+                # Tuyệt đối không tạo file PDF giả lập hay ảnh mới nếu file không phải là PDF thực tế
+                return []
 
             for page_num in range(len(pdf_doc)):
                 page = pdf_doc[page_num]
 
-                # Ưu tiên tái sử dụng ảnh trang đã render từ Shared Ingestion Router / Layout Extractor
-                shared_filename = f"pdf_page_{doc_id}_p{page_num+1}.png"
-                shared_path = self.output_img_dir / shared_filename
+                # 1. Tìm file PNG có sẵn trên toàn bộ hệ thống đĩa (PlanA & denso_demo) - LẤY LUÔN, TUYỆT ĐỐI KHÔNG TẠO MỚI!
+                search_dirs = [
+                    self.output_img_dir,
+                    Path(str(settings.BASE_DIR).replace('PlanAProject', 'denso_demo')) / "media" / "extracted_images",
+                    Path(str(settings.BASE_DIR).replace('PlanAProject', 'denso_demo')) / "media" / "visual_pages",
+                    self.output_img_dir.parent / "visual_pages"
+                ]
+                existing_candidates = [
+                    f"pdf_page_{doc_id}_p{page_num+1}.png",
+                    f"colpali_pdf_{doc_id}_p{page_num+1}.png",
+                    f"annotated_doc_{doc_id}_p{page_num+1}.png",
+                    f"img_doc_{doc_id}.png",
+                ]
 
-                if shared_path.exists():
-                    img_filename = shared_filename
-                    img_save_path = shared_path
-                else:
-                    img_filename = f"colpali_pdf_{doc_id}_p{page_num+1}.png"
-                    img_save_path = self.output_img_dir / img_filename
-                    if not img_save_path.exists():
-                        pix = page.get_pixmap(dpi=150)
-                        pix.save(str(img_save_path))
+                found_path = None
+                for s_dir in search_dirs:
+                    if not s_dir.exists():
+                        continue
+                    for cand in existing_candidates:
+                        p = s_dir / cand
+                        if p.exists() and p.stat().st_size > 0:
+                            found_path = p
+                            break
+                    if found_path:
+                        break
 
-                img_url = f"{settings.MEDIA_URL}extracted_images/{img_filename}"
-                pages.append({
-                    'page_number': page_num + 1,
-                    'image_url': img_url,
-                    'image_path': str(img_save_path)
-                })
+                if found_path:
+                    img_url = f"{settings.MEDIA_URL}extracted_images/{found_path.name}"
+                    pages.append({
+                        'page_number': page_num + 1,
+                        'image_url': img_url,
+                        'image_path': str(found_path)
+                    })
+                # Nếu không có ảnh sẵn trên đĩa: Tuyệt đối không tạo ảnh mới (không gọi pix.save)
 
             pdf_doc.close()
         except Exception as e:
             print(f"[ColPali Render Error] {e}")
 
         return pages
+
+    def _render_docx_pages(self, file_path: str, doc_id: int) -> List[Dict[str, Any]]:
+        """Lấy file PNG trang DOCX đã có sẵn trên đĩa, tuyệt đối không tạo ảnh mới"""
+        existing = sorted(self.output_img_dir.glob(f"docx_page_{doc_id}_p*.png"))
+        pages = []
+        for idx, p in enumerate(existing):
+            if p.stat().st_size > 0:
+                pages.append({
+                    'page_number': idx + 1,
+                    'image_url': f"{settings.MEDIA_URL}extracted_images/{p.name}",
+                    'image_path': str(p)
+                })
+        return pages
+
+    def _render_excel_pages(self, file_path: str, doc_id: int) -> List[Dict[str, Any]]:
+        """Lấy file PNG trang Excel đã có sẵn trên đĩa, tuyệt đối không tạo ảnh mới"""
+        existing = sorted(self.output_img_dir.glob(f"excel_page_{doc_id}_s*.png"))
+        pages = []
+        for idx, p in enumerate(existing):
+            if p.stat().st_size > 0:
+                pages.append({
+                    'page_number': idx + 1,
+                    'image_url': f"{settings.MEDIA_URL}extracted_images/{p.name}",
+                    'image_path': str(p)
+                })
+        return pages
+
+    def _render_text_pages(self, file_path: str, doc_id: int) -> List[Dict[str, Any]]:
+        """Tài liệu Text/Markdown: Tuyệt đối không tạo ảnh mới, hiển thị trực tiếp dạng văn bản"""
+        return []
+
 
     def colpali_maxsim_search(self, query_text: str, top_k: int = 5, doc_id_filter=None) -> List[Dict[str, Any]]:
         """
@@ -215,11 +305,11 @@ class ColPaliVisualIndexer:
                 f"{self.colpali_base_url}/embed_query",
                 json={"query": query_text},
                 headers=headers,
-                timeout=30
+                timeout=2.0
             )
 
             if res.status_code != 200:
-                print(f"[ColPali Query Embed Error] HTTP {res.status_code}: {res.text}")
+                print(f"[ColPali Query Embed Notice] Server offline (HTTP {res.status_code})")
                 return []
 
             query_multi_vector = res.json().get("embeddings", [])

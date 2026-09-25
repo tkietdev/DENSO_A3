@@ -18,10 +18,11 @@
     <thead>
       <tr>
         <th style="width: 100px;">Mã Tri thức</th>
+        <th style="width: 140px;">Danh mục</th>
         <th style="width: 250px;">Tiêu đề</th>
         <th>Nội dung Quy tắc / SOP</th>
-        <th style="width: 120px;">Loại</th>
-        <th style="width: 180px;">Người Phê Duyệt</th>
+        <th style="width: 110px;">Loại</th>
+        <th style="width: 160px;">Người Phê Duyệt</th>
         <th style="width: 100px;">Trạng thái</th>
       </tr>
     </thead>
@@ -29,6 +30,15 @@
       {% for k in knowledge_list %}
       <tr>
         <td style="font-family: var(--font-mono); font-weight: 700; color: #60a5fa;">{{ k.knowledge_code }}</td>
+        <td>
+          {% if k.category %}
+          <span class="badge" style="background: rgba(16, 185, 129, 0.15); color: #34d399; font-weight: 700; border: 1px solid rgba(16, 185, 129, 0.3);">
+            {{ k.category.name }}
+          </span>
+          {% else %}
+          <span style="color: var(--text-dim); font-size: 12px;">Chung (General)</span>
+          {% endif %}
+        </td>
         <td style="font-weight: 600;">{{ k.title }}</td>
         <td style="font-size: 13px; line-height: 1.5; color: var(--text-main);">{{ k.content }}</td>
         <td><span class="badge" style="background: rgba(37, 99, 235, 0.2); color: #60a5fa;">{{ k.knowledge_type }}</span></td>

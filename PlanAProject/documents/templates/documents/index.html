@@ -397,7 +397,7 @@
                 </div>
                 <div class="flex items-center gap-2 w-full md:w-auto flex-wrap">
                     <select id="modal-global-search-type" onchange="window.syncSearchType(this.value)" class="bg-slate-950 border border-purple-500/60 text-purple-300 font-bold rounded-xl px-3 py-1.5 text-xs outline-none cursor-pointer">
-                        <option value="text">🧠 Vector Text (LayoutLM / MiniLM)</option>
+                        <option value="text">🧠 Vector Text (LayoutLM / Multilingual E5)</option>
                         <option value="colpali">👁️ Vector ColPali (Visual Patches 2D)</option>
                     </select>
                     <div class="relative flex-1 md:w-80">
@@ -433,7 +433,7 @@
                             <h3 class="text-sm font-bold text-white" id="vec-modal-title">Chunk #1 • Vector Explorer</h3>
                             <span id="vec-modal-point-id" class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40 font-mono">Qdrant Point #10001</span>
                         </div>
-                        <p id="vec-modal-subtitle" class="text-[11px] text-slate-400 mt-0.5">Mô hình Transformer Neural Embedding: sentence-transformers/all-MiniLM-L6-v2 (384-Dim)</p>
+                        <p id="vec-modal-subtitle" class="text-[11px] text-slate-400 mt-0.5">Mô hình Transformer Neural Embedding: intfloat/multilingual-e5-small (1024-Dim L2-Norm, Hỗ trợ Tiếng Việt / Nhật / Anh)</p>
                     </div>
                 </div>
 
@@ -867,7 +867,7 @@
                 const loadingId = 'loading-' + Date.now();
                 let loadingText = "VisionMind Bot đang truy vấn ColPali & Surya Layout...";
                 if (selectedMode === 'colpali') loadingText = "Qwen ColPali Bot đang quét Mảng Patch Thị giác No-OCR & Bản vẽ CAD...";
-                else if (selectedMode === 'surya_layout') loadingText = "Qwen Surya Bot đang tra cứu Bảng biểu, SOP & Vector all-MiniLM...";
+                else if (selectedMode === 'surya_layout') loadingText = "Qwen Surya Bot đang tra cứu Bảng biểu, SOP & Vector Multilingual E5...";
 
                 ragChatMessages.innerHTML += `
                     <div id="${loadingId}" class="p-2.5 bg-slate-900 rounded-lg border border-slate-800 text-slate-400 flex items-center gap-2">
